@@ -1,8 +1,8 @@
-"""Shared helpers for CHI 2027 experiment scripts (E1–E7).
+"""Shared helpers for the target venue experiment scripts (E1–E7).
 
-Every experiment script loads the sentence cache written by chi27_repro_gate.py
+Every experiment script loads the sentence cache written by audit_repro_gate.py
 (single h5 parse), uses the same LOSO protocol as rerun_v5_corrected.py, and
-writes one json result file under result/chi2027/<exp>/.
+writes one json result file under result/audit/<exp>/.
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -45,7 +45,7 @@ NO_RATIO_DIM = 210
 def load_sentences():
     if not CACHE.exists():
         raise FileNotFoundError(
-            f"{CACHE} missing — run chi27_repro_gate.py first (gate before experiments)")
+            f"{CACHE} missing — run audit_repro_gate.py first (gate before experiments)")
     with open(CACHE, 'rb') as f:
         return pickle.load(f)
 

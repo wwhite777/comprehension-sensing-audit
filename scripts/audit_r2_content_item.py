@@ -14,7 +14,7 @@ Analyses (all CPU):
   ONESTOP paragraph-difficulty baseline under reader-grouped CV; AND the
          gaze LR under ITEM-GROUPED (unseen-paragraph) CV — the strongest
          generalization contract for the one solid signal.
-Output: result/chi2027/r2/r2_results.json
+Output: result/audit/r2/r2_results.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -41,7 +41,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 from sklearn.preprocessing import StandardScaler
 
-from chi27_common import load_corrected_labels, load_sentences, RESULT_ROOT
+from audit_common import load_corrected_labels, load_sentences, RESULT_ROOT
 
 OUT = RESULT_ROOT / "r2"
 OUT.mkdir(parents=True, exist_ok=True)

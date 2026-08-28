@@ -7,7 +7,7 @@ Checks:
   2. Pipeline label sanity: the dataset layer's positive rate matches the
      published mean accuracy (from the r1 sklearn artifact).
   3. ROAMM 220-run reconciliation (from roamm/label_audit.json).
-Output: result/chi2027/repro_gate_v2/gate_report.json
+Output: results/repro_gate_v2/gate_report.json
 """
 
 # --- repository-relative paths -------------------------------------------

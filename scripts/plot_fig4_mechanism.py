@@ -4,7 +4,7 @@ EXACT DATA:
   tables/t1_main.json (LR, Masked MLP, vanilla, tempered means)
   r1_qaonly/r1_results.json (QA-only MLP)
   e4_kl_ladder/{kl0,kl01,klanneal,vanilla_kl0}/e4_unified_eval.json
-Output: result/figure/chi2027/fig4_mechanism.{png,pdf}
+Output: figures/fig4_mechanism.{png,pdf}
 """
 
 # --- repository-relative paths -------------------------------------------

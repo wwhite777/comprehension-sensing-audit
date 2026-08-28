@@ -1,6 +1,6 @@
 """N-E7b: ROAMM page-level LOSO — the external multimodal replication.
 
-Reads result/chi2027/roamm/roamm_page_features.csv (from chi27_roamm_assemble).
+Reads result/audit/roamm/roamm_page_features.csv (from audit_roamm_assemble).
 44-subject LOSO, LR + GB, feature sets:
   eeg128   per-channel theta+alpha (64x2)
   eeg3     mean_theta, mean_alpha, theta_alpha_ratio (compact)
@@ -16,7 +16,7 @@ Leakage companion (cross-dataset replication of RQ3):
   probe — here we only report the trivial ceilings (no workload head exists).
 
 Also: paired one-sample vs chance per model (Wilcoxon over 44 folds), Holm.
-Output: result/chi2027/roamm/roamm_loso_results.json
+Output: result/audit/roamm/roamm_loso_results.json
 RUN IN the ROAMM venv.
 """
 

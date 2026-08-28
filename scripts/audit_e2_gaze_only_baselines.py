@@ -1,7 +1,7 @@
 """E2: gaze-only LR/GB baselines (9-dim input) — completes the modality matrix.
 
 Practitioner question: does the cheap, webcam-deployable modality alone match
-EEG+gaze fusion? Output: result/chi2027/e2_gaze_only/e2_results.json
+EEG+gaze fusion? Output: result/audit/e2_gaze_only/e2_results.json
 (also re-lists the frozen EEG-only / EEG+gaze reference numbers for the table).
 """
 
@@ -23,7 +23,7 @@ from pathlib import Path
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import GradientBoostingClassifier
 
-from chi27_common import (load_sentences, sklearn_loso, feat_gaze,
+from audit_common import (load_sentences, sklearn_loso, feat_gaze,
                           paired_wilcoxon_holm, RESULT_ROOT)
 
 OUT = RESULT_ROOT / "e2_gaze_only"

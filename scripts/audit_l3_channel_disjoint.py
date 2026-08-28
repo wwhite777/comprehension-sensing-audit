@@ -5,8 +5,8 @@ theta/alpha ratio over channels 53-104 ONLY. Zero feature overlap with the
 target's channels: removes direct AND functional leakage. The resulting
 EEG-only workload r is the honest "physiological generalization" number.
 
-Usage: python chi27_l3_channel_disjoint.py <tempered|masked_mlp> <cuda:N>
-Output: result/chi2027/l3_channel_disjoint/<model>/
+Usage: python audit_l3_channel_disjoint.py <tempered|masked_mlp> <cuda:N>
+Output: result/audit/l3_channel_disjoint/<model>/
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -35,7 +35,7 @@ from neurobelief.models.neurobelief import NeuroBelief
 from neurobelief.models.masked_mlp_baseline import MaskedMLPBaseline
 from neurobelief.training.trainer import TrainConfig, run_loso
 
-from chi27_common import (load_sentences, ChannelDisjointDataset, L3_DIM,
+from audit_common import (load_sentences, ChannelDisjointDataset, L3_DIM,
                           GAZE_FEAT_DIR, RESULT_ROOT, deterministic,
                           eval_fold_unified)
 

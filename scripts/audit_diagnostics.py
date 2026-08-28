@@ -7,7 +7,7 @@ Per model/variant, averaged over the 18 fold checkpoints on held-out data:
   - mean posterior variance
 Gradient-share breakdown is NOT computed post-hoc (would require retraining
 instrumentation) — stated as scope limit; nothing retro-fabricated.
-Output: result/chi2027/diagnostics/diagnostics.json
+Output: result/audit/diagnostics/diagnostics.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -35,7 +35,7 @@ from torch.utils.data import DataLoader
 
 from neurobelief.data.zuco_loader import ZuCoDataset
 from neurobelief.models.neurobelief import NeuroBelief
-from chi27_common import load_sentences, GAZE_FEAT_DIR, RESULT_ROOT
+from audit_common import load_sentences, GAZE_FEAT_DIR, RESULT_ROOT
 
 V5 = Path(f"{RESULTS_ROOT}/v5_corrected")
 E4 = RESULT_ROOT / "e4_kl_ladder"

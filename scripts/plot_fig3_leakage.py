@@ -2,11 +2,11 @@
 arithmetic at any rung.
 
 EXACT DATA:
-  L0 model r:  result/chi2027/e1_noratio/*/e1_unified_eval.json (reference_315dim.eeg_only)
+  L0 model r:  results/e1_noratio/*/e1_unified_eval.json (reference_315dim.eeg_only)
   L1 model r:  same files (eeg_only wl_r, 210-dim retrain)
-  L3 model r:  result/chi2027/l3_channel_disjoint/*/l3_unified_eval.json (eeg_only)
-  trivial:     result/chi2027/l5_trivial/l5_results.json (arith L0=1.0, L1, L3)
-Output: result/figure/chi2027/fig3_leakage_ladder.{png,pdf}
+  L3 model r:  results/l3_channel_disjoint/*/l3_unified_eval.json (eeg_only)
+  trivial:     results/l5_trivial/l5_results.json (arith L0=1.0, L1, L3)
+Output: figures/fig3_leakage_ladder.{png,pdf}
 """
 
 # --- repository-relative paths -------------------------------------------

@@ -11,8 +11,8 @@ Early-stopping note for the annealed variant: validation loss is computed at
 FIXED lambda_kl = 1.0 so epoch-to-epoch comparisons use one objective; only the
 training gradient uses the ramp.
 
-Usage: python chi27_e4_kl_ladder.py <kl0|kl01|klanneal> <cuda:N>
-Output: result/chi2027/e4_kl_ladder/<variant>/
+Usage: python audit_e4_kl_ladder.py <kl0|kl01|klanneal> <cuda:N>
+Output: result/audit/e4_kl_ladder/<variant>/
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -43,7 +43,7 @@ from neurobelief.data.zuco_loader import ZuCoDataset
 from neurobelief.models.neurobelief import NeuroBelief
 from neurobelief.training.trainer import Trainer, TrainConfig
 
-from chi27_common import (load_sentences, GAZE_FEAT_DIR, RESULT_ROOT,
+from audit_common import (load_sentences, GAZE_FEAT_DIR, RESULT_ROOT,
                           deterministic, eval_fold_unified)
 
 EEG_DIM, GAZE_DIM = 315, 9

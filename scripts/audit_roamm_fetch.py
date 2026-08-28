@@ -1,9 +1,9 @@
 """N-ROAMM fetch: download ROAMM processed data from OSF (node kmvgb).
 
 Recursive OSF API walk. Usage:
-  python chi27_roamm_fetch.py meta              # metadata + chanlocs + stories
-  python chi27_roamm_fetch.py subjects s10188 s10117 s10202   # named subjects
-  python chi27_roamm_fetch.py all               # every subject (check disk first)
+  python audit_roamm_fetch.py meta              # metadata + chanlocs + stories
+  python audit_roamm_fetch.py subjects s10188 s10117 s10202   # named subjects
+  python audit_roamm_fetch.py all               # every subject (check disk first)
 Target: test/neurobelief/data/raw/roamm/
 Stdlib-only (urllib), CPU/network — allowed in the Aug 20-29 window.
 """

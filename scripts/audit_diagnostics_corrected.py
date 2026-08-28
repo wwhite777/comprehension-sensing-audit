@@ -1,10 +1,10 @@
 """N6: β + KL/active-dims diagnostics on CORRECTED-ERA checkpoints
-(result/chi2027/r1/neural/<config>_seed<seed>/model_*.pt — 5 seeds × 18 folds
+(result/audit/r1/neural/<config>_seed<seed>/model_*.pt — 5 seeds × 18 folds
 per config; VAE configs only, Masked MLP has no PoE).
 
 β is read from state dicts (no data). KL/active-dims use a forward pass over
 each held-out fold with corrected labels irrelevant (posterior stats are
-label-free). Output: result/chi2027/diagnostics_corrected/diagnostics.json
+label-free). Output: result/audit/diagnostics_corrected/diagnostics.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -32,7 +32,7 @@ sys.path.insert(0, f'{REPO_ROOT}/src')
 sys.path.insert(0, f'{SCRIPTS_ROOT}')
 
 from neurobelief.models.neurobelief import NeuroBelief
-from chi27_common import (load_sentences, GAZE_FEAT_DIR, RESULT_ROOT)
+from audit_common import (load_sentences, GAZE_FEAT_DIR, RESULT_ROOT)
 
 D = RESULT_ROOT / "r1/neural"
 OUT = RESULT_ROOT / "diagnostics_corrected"

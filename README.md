@@ -210,7 +210,7 @@ or did not help.
 ## Datasets
 
 All public; none redistributed here. `scripts/download_*` and
-`scripts/chi27_roamm_fetch.py` fetch them.
+`scripts/audit_roamm_fetch.py` fetch them.
 
 | corpus | readers | granularity | modalities | source |
 |---|---|---|---|---|
@@ -224,8 +224,8 @@ All public; none redistributed here. `scripts/download_*` and
 | path | contents |
 |---|---|
 | `src/neurobelief/` | model package: PoE-VAE, masked-MLP and GRU-D baselines, ZuCo loader, EEG preprocessing, text-complexity features, trainer |
-| `scripts/chi27_*.py` | every experiment behind a frozen artifact: repro gate, label correction, LOSO runs, content baselines, leakage ladder, equivalence bounds, burden analysis, ROAMM/OneStop replications |
-| `scripts/plot_*.py`, `make_fig1_matrix_standalone.py`, `chi27_make_tables*.py` | figures and tables, reading only from `results/` |
+| `scripts/audit_*.py` | every experiment behind a frozen artifact: repro gate, label correction, LOSO runs, content baselines, leakage ladder, equivalence bounds, burden analysis, ROAMM/OneStop replications |
+| `scripts/plot_*.py`, `make_fig1_matrix_standalone.py`, `audit_make_tables*.py` | figures and tables, reading only from `results/` |
 | `results/labels_corrected/` | the corrected ZuCo QA labels (the P0 fix) |
 | `results/repro_gate_v2/` | the external-ground-truth gate: per-subject accuracy vs the published ZuCo 2.0 table |
 | `results/r1/ r2/ r4/ r5/` | prediction, content baselines, equivalence bounds, intervention burden |
@@ -241,7 +241,7 @@ survives in `src/neurobelief/models/neurobelief.py` from an earlier framing and
 is **not used by any experiment here**.
 
 ```bash
-REPO_ROOT=$PWD DATA_ROOT=/path/to/corpora python scripts/chi27_r2_content_item.py
+REPO_ROOT=$PWD DATA_ROOT=/path/to/corpora python scripts/audit_r2_content_item.py
 ```
 
 ## Limitations
@@ -267,12 +267,11 @@ REPO_ROOT=$PWD DATA_ROOT=/path/to/corpora python scripts/chi27_r2_content_item.p
 
 ## Status
 
-Prepared for **CHI 2027**. Built and gate-passed; **not yet submitted**. The
-manuscript is kept private during anonymous review and is not in this repository.
-An earlier version, framed as a proposed model rather than an audit, was
-submitted to NeurIPS 2026 and rejected; the label bug above was found afterwards,
-and the reframe followed from it. The package name `neurobelief` in `src/` is a
-holdover from that framing — **this work proposes no system**.
+Research code and frozen result artifacts for an unpublished manuscript, which is
+not included in this repository. An earlier version of this work was framed as a
+proposed model rather than an audit; the label bug described above was found
+afterwards, and the reframe followed from it. The package name `neurobelief` in
+`src/` is a holdover from that earlier framing — **this work proposes no system**.
 
 ## Author and license
 

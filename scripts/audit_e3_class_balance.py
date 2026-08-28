@@ -1,11 +1,11 @@
 """E3: per-fold QA class distribution — reporting only.
 
-Output: result/chi2027/e3_class_balance/e3_results.json
+Output: result/audit/e3_class_balance/e3_results.json
 """
 import json
 from collections import defaultdict
 
-from chi27_common import load_sentences, RESULT_ROOT
+from audit_common import load_sentences, RESULT_ROOT
 
 OUT = RESULT_ROOT / "e3_class_balance"
 OUT.mkdir(parents=True, exist_ok=True)

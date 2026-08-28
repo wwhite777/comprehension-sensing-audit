@@ -1,10 +1,10 @@
 """Figure 2: main feasibility results — ZuCo LOSO (left) + ROAMM replication (right).
 
 EXACT DATA from frozen artifacts (research-figures rules; no hand-typed values):
-  left:  result/chi2027/tables/t1_main.json  (means + bootstrap CIs)
-         result/chi2027/e6_wordgru/e6_results{,_seed123,_seed7}.json
-  right: result/chi2027/roamm/roamm_loso_results.json
-Output: result/figure/chi2027/fig2_main_auc.{png,pdf}
+  left:  results/tables/t1_main.json  (means + bootstrap CIs)
+         results/e6_wordgru/e6_results{,_seed123,_seed7}.json
+  right: results/roamm/roamm_loso_results.json
+Output: figures/fig2_main_auc.{png,pdf}
 Run: main venv python, individually.
 """
 

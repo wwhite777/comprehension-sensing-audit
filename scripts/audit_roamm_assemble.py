@@ -14,8 +14,8 @@ Per page (44 subj x 5 runs x 10 pages ~ 2,200):
         per-run accuracy must equal the metadata's story_accuracy column.
 
 Resumable: skips (sub, run) already in the output CSV.
-Output: result/chi2027/roamm/roamm_page_features.csv
-Usage: python chi27_roamm_assemble.py [--subjects sub-10014 ...]
+Output: result/audit/roamm/roamm_page_features.csv
+Usage: python audit_roamm_assemble.py [--subjects sub-10014 ...]
 """
 
 # --- repository-relative paths -------------------------------------------

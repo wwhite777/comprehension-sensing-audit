@@ -9,7 +9,7 @@ regime, predict the target with plain arithmetic or a 2-parameter linear fit:
        channels 53-104 (cross-channel redundancy ceiling, no learning)
 
 Also 2-param linear regression mean(theta),mean(alpha) -> w, fit per LOSO fold.
-Zero GPU. Output: result/chi2027/l5_trivial/l5_results.json
+Zero GPU. Output: result/audit/l5_trivial/l5_results.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -33,7 +33,7 @@ import numpy as np
 from scipy.stats import pearsonr
 from sklearn.linear_model import LinearRegression
 
-from chi27_common import load_sentences, RESULT_ROOT
+from audit_common import load_sentences, RESULT_ROOT
 
 sys.path.insert(0, f'{REPO_ROOT}/src')
 from neurobelief.data.zuco_loader import _ensure_feature_vector

@@ -2,7 +2,7 @@
 """Figure 1: dataset x evaluation-contract matrix. Self-contained matplotlib
 (no external toolkit). EXACT DATA from frozen artifacts.
 
-Output: result/figure/chi2027/v4_fig1_matrix.png
+Output: figures/v4_fig1_matrix.png
 """
 
 # --- repository-relative paths -------------------------------------------

@@ -5,10 +5,10 @@ inter-fixation gap] -> 1-layer GRU -> page comprehension label (is_correct
 from the validated metadata mapping). 44-subject LOSO, CPU.
 
 Stages (RUN IN the ROAMM venv for extract; train uses main venv):
-  python chi27_roamm_temporal.py extract     # pickles -> per-subject npz
-  python chi27_roamm_temporal.py train       # LOSO GRU -> results json
+  python audit_roamm_temporal.py extract     # pickles -> per-subject npz
+  python audit_roamm_temporal.py train       # LOSO GRU -> results json
 Extraction is resumable per subject; skips subjects with missing pickles.
-Output: result/chi2027/roamm/roamm_fixseq_cache/*.npz, roamm_temporal_results.json
+Output: result/audit/roamm/roamm_fixseq_cache/*.npz, roamm_temporal_results.json
 """
 
 # --- repository-relative paths -------------------------------------------

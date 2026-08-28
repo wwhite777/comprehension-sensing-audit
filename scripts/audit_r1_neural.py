@@ -2,11 +2,11 @@
 
 Configs: tempered | vanilla | masked_mlp | tempered_kl0 | vanilla_kl0 |
          tempered_kl01 | tempered_klanneal
-Usage: python chi27_r1_neural.py <config> <seed> <device>
+Usage: python audit_r1_neural.py <config> <seed> <device>
 Training protocol identical to the frozen runs (epochs 50, batch 32, patience
 10, warmup 100, lr 3e-4, modality dropout .3); only labels + seed differ.
 Deterministic unified eval ('both'). Output:
-result/chi2027/r1/neural/<config>_seed<seed>/
+result/audit/r1/neural/<config>_seed<seed>/
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -38,9 +38,9 @@ from neurobelief.models.neurobelief import NeuroBelief
 from neurobelief.models.masked_mlp_baseline import MaskedMLPBaseline
 from neurobelief.training.trainer import Trainer, TrainConfig
 
-from chi27_common import (CorrectedZuCoDataset, load_sentences, GAZE_FEAT_DIR,
+from audit_common import (CorrectedZuCoDataset, load_sentences, GAZE_FEAT_DIR,
                           RESULT_ROOT, deterministic, eval_fold_unified)
-from chi27_e4_kl_ladder import KLAnnealTrainer, VanillaPoENeuroBelief
+from audit_e4_kl_ladder import KLAnnealTrainer, VanillaPoENeuroBelief
 
 EEG_DIM, GAZE_DIM = 315, 9
 

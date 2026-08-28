@@ -5,7 +5,7 @@ Sources:
     deterministic inference, 'both' condition
   - logreg / gradient_boosting: refit per LOSO fold with the exact frozen
     protocol (validated by the reproduction gate)
-Output: result/chi2027/predictions/predictions.csv with columns
+Output: result/audit/predictions/predictions.csv with columns
   subject, sentence_idx, label, prob_<model>...
 Feeds N-CAL (PR-AUC/Brier/calibration), N-BURD (intervention budgets), N-POW.
 CPU-friendly; run any time.
@@ -40,7 +40,7 @@ from sklearn.preprocessing import StandardScaler
 from neurobelief.data.zuco_loader import ZuCoDataset
 from neurobelief.models.neurobelief import NeuroBelief
 from neurobelief.models.masked_mlp_baseline import MaskedMLPBaseline
-from chi27_common import load_sentences, GAZE_FEAT_DIR, RESULT_ROOT, deterministic
+from audit_common import load_sentences, GAZE_FEAT_DIR, RESULT_ROOT, deterministic
 
 V5 = Path(f"{RESULTS_ROOT}/v5_corrected")
 OUT = RESULT_ROOT / "predictions"

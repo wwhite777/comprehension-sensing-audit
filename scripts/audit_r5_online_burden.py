@@ -19,7 +19,7 @@ n_excluded_few_labels, n_prompted.
 
 Corpora: ROAMM (page) and ZuCo corrected (sentence). Failure = label 0.
 Policies: content difficulty | gaze | gaze+difficulty.
-Output: result/chi2027/r5/online_burden.json (v2 schema:
+Output: result/audit/r5/online_burden.json (v2 schema:
 {corpus: {matched: {...}, transfer: {...}}}).
 """
 
@@ -44,7 +44,7 @@ import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-from chi27_common import (CorrectedZuCoDataset, load_sentences, RESULT_ROOT)
+from audit_common import (CorrectedZuCoDataset, load_sentences, RESULT_ROOT)
 
 OUT = RESULT_ROOT / "r5"
 OUT.mkdir(parents=True, exist_ok=True)

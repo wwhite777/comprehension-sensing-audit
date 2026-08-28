@@ -5,8 +5,8 @@ The (1, 1) cell is the frozen main run — not retrained.
 Question: is the negative result an artifact of loss weighting? Report the AUC
 surface; any cell rescuing AUC would qualify the conclusion (and be reported).
 
-Usage: python chi27_e5_loss_weights.py <qa> <wl> <cuda:N>   # one cell per run
-Output: result/chi2027/e5_loss_weights/qa<qa>_wl<wl>/
+Usage: python audit_e5_loss_weights.py <qa> <wl> <cuda:N>   # one cell per run
+Output: result/audit/e5_loss_weights/qa<qa>_wl<wl>/
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -35,7 +35,7 @@ from neurobelief.data.zuco_loader import ZuCoDataset
 from neurobelief.models.neurobelief import NeuroBelief
 from neurobelief.training.trainer import TrainConfig, run_loso
 
-from chi27_common import (load_sentences, GAZE_FEAT_DIR, RESULT_ROOT,
+from audit_common import (load_sentences, GAZE_FEAT_DIR, RESULT_ROOT,
                           deterministic, eval_fold_unified)
 
 EEG_DIM, GAZE_DIM = 315, 9

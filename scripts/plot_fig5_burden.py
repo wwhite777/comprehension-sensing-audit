@@ -1,9 +1,9 @@
 """Figure 5: intervention-burden analysis — what AUC ~0.5 means for an adaptive reader.
 
-EXACT DATA: result/chi2027/burden/burden_results.json
+EXACT DATA: results/burden/burden_results.json
 Panels: (a) precision at budget (with cluster-bootstrap CIs) vs failure base
 rate; (b) recall at budget; annotated with participants-worse-than-baserate.
-Output: result/figure/chi2027/fig5_burden.{png,pdf}
+Output: figures/fig5_burden.{png,pdf}
 """
 
 # --- repository-relative paths -------------------------------------------

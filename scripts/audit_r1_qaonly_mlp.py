@@ -7,8 +7,8 @@ Masked MLP multitask (0.472).
   R1 ~= LR      -> nets fine; multitask objective competition is the next drop.
   R1 << LR      -> sparse-label neural optimization is itself the problem.
 
-Usage: python chi27_r1_qaonly_mlp.py <cuda:N>
-Output: result/chi2027/r1_qaonly/r1_results.json
+Usage: python audit_r1_qaonly_mlp.py <cuda:N>
+Output: result/audit/r1_qaonly/r1_results.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -35,7 +35,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 from sklearn.metrics import roc_auc_score
 
-from chi27_common import load_sentences, GAZE_FEAT_DIR, RESULT_ROOT
+from audit_common import load_sentences, GAZE_FEAT_DIR, RESULT_ROOT
 from neurobelief.data.zuco_loader import ZuCoDataset
 
 OUT = RESULT_ROOT / "r1_qaonly"

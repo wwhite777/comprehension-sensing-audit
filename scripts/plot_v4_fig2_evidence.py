@@ -5,7 +5,7 @@ EXACT DATA from frozen artifacts (corrected labels throughout):
   e6_wordgru_corrected/five_seed_summary.json, roamm/roamm_loso_results.json
 LEGEND RULE: legends live OUTSIDE the axes (above), never over bars.
 Caption must state values are not comparable across datasets.
-Output: result/figure/chi2027/v4_fig2_evidence.{png,pdf}
+Output: figures/v4_fig2_evidence.{png,pdf}
 """
 
 # --- repository-relative paths -------------------------------------------

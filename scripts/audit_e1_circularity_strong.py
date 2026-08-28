@@ -8,9 +8,9 @@ Prediction under the circularity hypothesis: EEG-only workload r (0.81–0.95 wi
 315-dim input) collapses when the input no longer contains the target-defining
 feature. We report whatever the data shows.
 
-Usage: python chi27_e1_circularity_strong.py <tempered|vanilla|masked_mlp> <cuda:N>
+Usage: python audit_e1_circularity_strong.py <tempered|vanilla|masked_mlp> <cuda:N>
 One model per invocation (per-item runs).
-Output: result/chi2027/e1_noratio/<model>/ (checkpoints, folds, unified eval)
+Output: result/audit/e1_noratio/<model>/ (checkpoints, folds, unified eval)
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -40,7 +40,7 @@ from neurobelief.models.neurobelief import NeuroBelief
 from neurobelief.models.masked_mlp_baseline import MaskedMLPBaseline
 from neurobelief.training.trainer import TrainConfig, run_loso
 
-from chi27_common import (load_sentences, NoRatioDataset, GAZE_FEAT_DIR,
+from audit_common import (load_sentences, NoRatioDataset, GAZE_FEAT_DIR,
                           RESULT_ROOT, NO_RATIO_DIM, deterministic,
                           eval_fold_unified)
 

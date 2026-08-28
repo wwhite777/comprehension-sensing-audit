@@ -16,7 +16,7 @@ Analyses (frozen artifacts only, no new training except the tuning check):
   D. LR/GB nested-tuning check on ZuCo (corrected labels) + ROAMM: inner
      3-fold training-only grid (LR C in {.01,.1,1,10}; GB depth {2,3},
      n_est {50,100,200}) — does tuning move any conclusion?
-Output: result/chi2027/r4/equivalence.json
+Output: result/audit/r4/equivalence.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -44,7 +44,7 @@ from sklearn.model_selection import GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from chi27_common import (CorrectedZuCoDataset, load_sentences, RESULT_ROOT)
+from audit_common import (CorrectedZuCoDataset, load_sentences, RESULT_ROOT)
 
 OUT = RESULT_ROOT / "r4"
 OUT.mkdir(parents=True, exist_ok=True)

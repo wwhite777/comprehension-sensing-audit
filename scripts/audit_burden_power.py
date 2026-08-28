@@ -1,7 +1,7 @@
 """N-CAL + N-BURD + N-POW: decision-space translation of the feasibility result.
 
-Reads result/chi2027/predictions/predictions.csv. Produces
-result/chi2027/burden/burden_results.json with three blocks:
+Reads result/audit/predictions/predictions.csv. Produces
+result/audit/burden/burden_results.json with three blocks:
 
 CAL   per model: ROC-AUC, PR-AUC (positive class = comprehension FAILURE =
       label 0, the event an adaptive reader intervenes on), balanced accuracy
@@ -42,7 +42,7 @@ from sklearn.metrics import (roc_auc_score, average_precision_score,
                              balanced_accuracy_score, brier_score_loss)
 from sklearn.linear_model import LogisticRegression
 
-from chi27_common import RESULT_ROOT
+from audit_common import RESULT_ROOT
 
 PRED = RESULT_ROOT / "predictions" / "predictions.csv"
 OUT = RESULT_ROOT / "burden"

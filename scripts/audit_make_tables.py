@@ -1,10 +1,10 @@
-"""Assemble ALL CHI 2027 result tables from frozen + new result files.
+"""Assemble ALL the result tables from frozen + new result files.
 
 Single source of truth for every number in the paper. Reads:
   frozen: result/v5_corrected/{v5_corrected_results.json, unified_eval.json}
-  new:    result/chi2027/{e1_noratio,e2_gaze_only,e3_class_balance,
+  new:    results/{e1_noratio,e2_gaze_only,e3_class_balance,
                           e4_kl_ladder,e5_loss_weights,e6_wordgru}
-Writes result/chi2027/tables/ :
+Writes results/tables/ :
   t1_main.json        RQ1 ladder (per-model AUC + bootstrap CI + one-sample tests)
   t2_modality.json    RQ2 modality matrix incl. gaze-only sklearn + E6 GRU
   t3_circularity.json RQ3 315-dim vs 210-dim workload r + QA AUC
@@ -36,7 +36,7 @@ from pathlib import Path
 from scipy.stats import wilcoxon
 
 R = Path(f"{RESULTS_ROOT}")
-NEW = R / "chi2027"
+NEW = R / "results"
 OUT = NEW / "tables"
 OUT.mkdir(parents=True, exist_ok=True)
 

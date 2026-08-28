@@ -2,7 +2,7 @@
 
 LR/GB x {eeg+gaze, eeg-only, gaze-only}, 18-fold LOSO, per-fold AUCs,
 one-sample Wilcoxon vs chance (Holm within this 6-model family).
-Output: result/chi2027/r1/sklearn.json
+Output: result/audit/r1/sklearn.json
 """
 import json
 from pathlib import Path
@@ -12,7 +12,7 @@ from scipy.stats import wilcoxon
 from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 
-from chi27_common import (CorrectedZuCoDataset, load_sentences, sklearn_loso,
+from audit_common import (CorrectedZuCoDataset, load_sentences, sklearn_loso,
                           feat_eeg_gaze, feat_eeg, feat_gaze, RESULT_ROOT)
 
 OUT = RESULT_ROOT / "r1"

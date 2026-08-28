@@ -1,4 +1,4 @@
-"""CHI 2027 Phase-1 REPRODUCTION GATE.
+"""the Phase-1 REPRODUCTION GATE.
 
 Must pass before any new experiment (root-cause before proceeding).
 
@@ -11,7 +11,7 @@ under both / eeg_only / gaze_only, and diff against the frozen unified_eval.json
 Part B (sklearn): rerun LR / GB (+ EEG-only variants) with the identical protocol
 from rerun_v5_corrected.py and diff against v5_corrected_results.json.
 
-Output: result/chi2027/repro_gate/gate_report.json + PASS/FAIL per line.
+Output: results/repro_gate/gate_report.json + PASS/FAIL per line.
 """
 
 # --- repository-relative paths -------------------------------------------

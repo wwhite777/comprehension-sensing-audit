@@ -1,7 +1,7 @@
 """v4 Figure 4: matched-budget prompting — (a) precision by policy with 95%
 cluster-bootstrap CIs vs failure base rates; (b) per-reader precision spread.
 
-EXACT DATA: result/chi2027/r5/online_burden.json (v2 schema, matched block).
+EXACT DATA: results/r5/online_burden.json (v2 schema, matched block).
 LEGEND RULE: legends outside the axes. Output: v4_fig4_burden.{png,pdf}
 """
 

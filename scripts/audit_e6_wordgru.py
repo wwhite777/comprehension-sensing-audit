@@ -11,9 +11,9 @@ Per-word features (7 + valid flag):
 Skipped words (empty MATLAB refs) -> zeros with valid=0.
 
 Stages (run individually):
-  python chi27_e6_wordgru.py parse             # mats -> per-subject npz cache
-  python chi27_e6_wordgru.py train <cuda:N>    # LOSO GRU, results json
-Output: result/chi2027/e6_wordgru/
+  python audit_e6_wordgru.py parse             # mats -> per-subject npz cache
+  python audit_e6_wordgru.py train <cuda:N>    # LOSO GRU, results json
+Output: result/audit/e6_wordgru/
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -39,7 +39,7 @@ import torch.nn as nn
 from pathlib import Path
 from torch.utils.data import Dataset, DataLoader
 
-from chi27_common import RESULT_ROOT
+from audit_common import RESULT_ROOT
 
 MAT_DIR = Path(f"{DATA_ROOT}/raw/zuco_raw/NR")
 ANSWER_DIR = Path(f"{DATA_ROOT}/raw/zuco_raw/answers")
@@ -102,7 +102,7 @@ class WordSeqDataset(Dataset):
     720-label runs (e6_wordgru/) are INVALID."""
 
     def __init__(self, subjects):
-        from chi27_common import load_corrected_labels
+        from audit_common import load_corrected_labels
         label_map = {k: float(v) for k, v in load_corrected_labels().items()}
         self.items = []
         for subj in subjects:

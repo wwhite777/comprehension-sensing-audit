@@ -16,7 +16,7 @@ GATES (all must pass or the script exits nonzero):
   G2 per-subject accuracy == published Table 1 within 0.5pp.
   G3 every question maps to exactly one global sentence.
 
-Output: result/chi2027/labels_corrected/corrected_labels.json
+Output: result/audit/labels_corrected/corrected_labels.json
         {subject: {global_idx(str): 0|1}} + audit metadata.
 """
 
@@ -43,7 +43,7 @@ import numpy as np
 from scipy.io import loadmat
 
 sys.path.insert(0, f'{SCRIPTS_ROOT}')
-from chi27_common import load_sentences  # noqa: E402
+from audit_common import load_sentences  # noqa: E402
 
 TM = Path(f'{DATA_ROOT}/raw/zuco_raw/task_materials')
 ANS = Path(f'{DATA_ROOT}/raw/zuco_raw/answers')

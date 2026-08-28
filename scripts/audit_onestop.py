@@ -11,10 +11,10 @@ Protocol (subject-independent, mirrors the paper's disciplines):
   - pooled features per trial (9 gaze aggregates, no linguistic features);
   - temporal probe: word-ordered sequence (7 dims) -> 1-layer GRU (CPU).
 
-Stages:  python chi27_onestop.py assemble
-         python chi27_onestop.py pooled
-         python chi27_onestop.py temporal
-Outputs: result/chi2027/onestop/{onestop_trials.parquet, onestop_seqs.npz,
+Stages:  python audit_onestop.py assemble
+         python audit_onestop.py pooled
+         python audit_onestop.py temporal
+Outputs: result/audit/onestop/{onestop_trials.parquet, onestop_seqs.npz,
          onestop_results.json}
 """
 

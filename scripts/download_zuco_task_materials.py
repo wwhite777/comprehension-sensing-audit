@@ -3,7 +3,7 @@ answer keys) from the dataset's OSF project. Stdlib-only.
 
 Target: test/neurobelief/data/raw/zuco_raw/task_materials/
 These files define the canonical answer key used by the label
-reconstruction (chi27_labels_corrected.py).
+reconstruction (audit_labels_corrected.py).
 """
 
 # --- repository-relative paths -------------------------------------------

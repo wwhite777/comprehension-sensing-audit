@@ -1,7 +1,7 @@
 """Emit LaTeX tables for the POST-RECOVERY manuscript (v4) from frozen
 corrected-label artifacts. Never hand-edit the outputs.
 
-Outputs (chi2027/tables_gen/):
+Outputs (results/tables_gen/):
   t_harmonization.tex  dataset x estimand table (constants maintained here,
                        cross-checked against artifacts by the audit passes)
   t_zuco_main.tex      ZuCo corrected: models, hierarchical CIs, T1 bounds
