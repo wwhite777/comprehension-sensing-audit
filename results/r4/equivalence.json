@@ -1,0 +1,189 @@
+{
+  "predeclared_thresholds": {
+    "T1_auto_trigger_auc": 0.6,
+    "T2_modality_gain": 0.03,
+    "T3_precision_lift": 0.1
+  },
+  "zuco_upper_bounds": {
+    "tempered": {
+      "mean": 0.5357257431182098,
+      "ci95": [
+        0.4839821845405536,
+        0.5890813024486944
+      ],
+      "rules_out_T1": true
+    },
+    "vanilla": {
+      "mean": 0.5408582278357,
+      "ci95": [
+        0.49484837826358286,
+        0.5893430340611662
+      ],
+      "rules_out_T1": true
+    },
+    "masked_mlp": {
+      "mean": 0.5128707150481686,
+      "ci95": [
+        0.46103017920566125,
+        0.5614731620193143
+      ],
+      "rules_out_T1": true
+    },
+    "tempered_kl0": {
+      "mean": 0.533853386084221,
+      "ci95": [
+        0.4874943550719406,
+        0.5800642752628885
+      ],
+      "rules_out_T1": true
+    },
+    "vanilla_kl0": {
+      "mean": 0.5165508592010811,
+      "ci95": [
+        0.4692035532044081,
+        0.5646432582523095
+      ],
+      "rules_out_T1": true
+    },
+    "tempered_kl01": {
+      "mean": 0.5297849347291431,
+      "ci95": [
+        0.487198688587611,
+        0.5735658900176703
+      ],
+      "rules_out_T1": true
+    },
+    "tempered_klanneal": {
+      "mean": 0.5449109234347289,
+      "ci95": [
+        0.5034800464078866,
+        0.5886765061393961
+      ],
+      "rules_out_T1": true
+    },
+    "lr_both": {
+      "mean": 0.5217983113195854,
+      "ci95": [
+        0.4298850246314414,
+        0.616048073914018
+      ],
+      "rules_out_T1": false
+    },
+    "gb_both": {
+      "mean": 0.5489083726078829,
+      "ci95": [
+        0.4879985733051493,
+        0.6097240323090103
+      ],
+      "rules_out_T1": false
+    },
+    "lr_eeg": {
+      "mean": 0.5243876287149734,
+      "ci95": [
+        0.43744112734920526,
+        0.6228664765732855
+      ],
+      "rules_out_T1": false
+    },
+    "gb_eeg": {
+      "mean": 0.5464442629681161,
+      "ci95": [
+        0.49039488045659896,
+        0.6009048831723426
+      ],
+      "rules_out_T1": false
+    },
+    "lr_gaze": {
+      "mean": 0.5215634249632686,
+      "ci95": [
+        0.49077669730670204,
+        0.5550700193817729
+      ],
+      "rules_out_T1": true
+    },
+    "gb_gaze": {
+      "mean": 0.500617187078749,
+      "ci95": [
+        0.4470136487437687,
+        0.5541471510367451
+      ],
+      "rules_out_T1": true
+    },
+    "word_gru": {
+      "mean": 0.5629686156144642,
+      "ci95": [
+        0.49859328464205177,
+        0.6304090660182575
+      ],
+      "rules_out_T1": false
+    }
+  },
+  "roamm_gaze_minus_difficulty": {
+    "mean": 0.04840512536917201,
+    "ci95": [
+      0.003904040662264468,
+      0.09399991502884215
+    ],
+    "exceeds_T2_lower_bound": true,
+    "reaches_T2": false
+  },
+  "roamm_eeg_increment_over_gaze": {
+    "mean": -0.04594824259831534,
+    "ci95": [
+      -0.06877101345667821,
+      -0.02306683064711197
+    ],
+    "rules_out_T2": true
+  },
+  "r5_lift_gaze_minus_difficulty": {
+    "roamm": {
+      "analysis": "matched-budget primary, paired per-reader, cluster bootstrap",
+      "lift_mean": 0.17272727272727273,
+      "lift_ci95": [
+        0.0909090909090909,
+        0.2590909090909091
+      ],
+      "reaches_T3_lower_bound": false,
+      "positive_lift_established": true
+    },
+    "zuco": {
+      "analysis": "matched-budget primary, paired per-reader, cluster bootstrap",
+      "lift_mean": -0.2555555555555556,
+      "lift_ci95": [
+        -0.3777777777777777,
+        -0.14444444444444446
+      ],
+      "reaches_T3_lower_bound": false,
+      "positive_lift_established": false
+    }
+  },
+  "threshold_sensitivity": {
+    "models_excluded_at_bar": {
+      "0.55": 0,
+      "0.60": 9,
+      "0.65": 14,
+      "n_models": 14
+    },
+    "roamm_gaze_increment_vs_thresholds": {
+      "ci95": [
+        0.003904040662264468,
+        0.09399991502884215
+      ],
+      "exceeds_0": true,
+      "reaches_0.02": false,
+      "reaches_0.03": false,
+      "reaches_0.05": false
+    }
+  },
+  "tuning_check_roamm_gaze": {
+    "fixed_mean": 0.579248769930704,
+    "tuned_mean": 0.5738723261652661,
+    "delta": -0.005376443765437888
+  },
+  "tuning_check_zuco_gaze": {
+    "fixed_mean": 0.5202084114131329,
+    "tuned_mean": 0.5018174209634361,
+    "delta": -0.01839099044969683
+  },
+  "eeg_claim_decision": "NARROW per the external audit minimum option: claims restricted to the evaluated pooled spectral-feature representations; temporal-EEG probe deferred (requires 33 GB raw re-download + word-EEG parse; stated as untested in limitations)."
+}

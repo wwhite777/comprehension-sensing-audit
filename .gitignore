@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Corpora — public datasets, fetched by scripts/download_*, never committed
+data/
+*.h5
+*.mat
+*.npz
+*.parquet
+*.pkl
+
+# Model weights — never committed
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Encrypted material — never committed
+*.gpg
+*.asc
+
+# Manuscript sources — kept private during anonymous review
+*.tex
+*.bib
+*.cls
+*.pdf
+*.docx
+*.pptx
+tables_gen/
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

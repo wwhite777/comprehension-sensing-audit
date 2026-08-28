@@ -1,0 +1,146 @@
+{
+ "tempered": {
+  "n_checkpoints": 90,
+  "beta_E_range": [
+   0.7865709662437439,
+   0.7983568906784058
+  ],
+  "beta_G_range": [
+   0.7846624255180359,
+   0.8016563057899475
+  ],
+  "beta_mean": [
+   0.7937252157264285,
+   0.7925506816969977
+  ],
+  "active_dims_mean": 61.22222222222222,
+  "active_dims_range": [
+   41,
+   64
+  ],
+  "kl_per_dim_mean": 2.2544308573007585,
+  "posterior_var_mean": 48.47405713399251
+ },
+ "vanilla": {
+  "n_checkpoints": 90,
+  "beta_E_range": [
+   0.9999591112136841,
+   0.9999591112136841
+  ],
+  "beta_G_range": [
+   0.9999591112136841,
+   0.9999591112136841
+  ],
+  "beta_mean": [
+   0.9999591112136841,
+   0.9999591112136841
+  ],
+  "active_dims_mean": 61.355555555555554,
+  "active_dims_range": [
+   46,
+   64
+  ],
+  "kl_per_dim_mean": 2.3136304603682625,
+  "posterior_var_mean": 47.66164026260376
+ },
+ "tempered_kl0": {
+  "n_checkpoints": 90,
+  "beta_E_range": [
+   0.8123462200164795,
+   0.8200229406356812
+  ],
+  "beta_G_range": [
+   0.8219947218894958,
+   0.8290367722511292
+  ],
+  "beta_mean": [
+   0.816682767868042,
+   0.8254225757386949
+  ],
+  "active_dims_mean": 59.077777777777776,
+  "active_dims_range": [
+   42,
+   64
+  ],
+  "kl_per_dim_mean": 47092.13679352601,
+  "posterior_var_mean": 0.15251027449137636
+ },
+ "vanilla_kl0": {
+  "n_checkpoints": 90,
+  "beta_E_range": [
+   0.9999591112136841,
+   0.9999591112136841
+  ],
+  "beta_G_range": [
+   0.9999591112136841,
+   0.9999591112136841
+  ],
+  "beta_mean": [
+   0.9999591112136841,
+   0.9999591112136841
+  ],
+  "active_dims_mean": 59.78888888888889,
+  "active_dims_range": [
+   47,
+   64
+  ],
+  "kl_per_dim_mean": 46746.38266775873,
+  "posterior_var_mean": 0.1449295746576455
+ },
+ "tempered_kl01": {
+  "n_checkpoints": 90,
+  "beta_E_range": [
+   0.7777825593948364,
+   0.8080547451972961
+  ],
+  "beta_G_range": [
+   0.8009838461875916,
+   0.8427654504776001
+  ],
+  "beta_mean": [
+   0.7933535397052764,
+   0.8220885217189788
+  ],
+  "active_dims_mean": 62.5,
+  "active_dims_range": [
+   59,
+   64
+  ],
+  "kl_per_dim_mean": 5.998914835188124,
+  "posterior_var_mean": 5.075576812691159
+ },
+ "tempered_klanneal": {
+  "n_checkpoints": 90,
+  "beta_E_range": [
+   0.7874141335487366,
+   0.799749493598938
+  ],
+  "beta_G_range": [
+   0.787536084651947,
+   0.8003902435302734
+  ],
+  "beta_mean": [
+   0.79462474849489,
+   0.7935159034199185
+  ],
+  "active_dims_mean": 61.577777777777776,
+  "active_dims_range": [
+   55,
+   64
+  ],
+  "kl_per_dim_mean": 2.169899597764015,
+  "posterior_var_mean": 50.365528159671356
+ },
+ "_summary": {
+  "tempered_family_beta_min": 0.7925506816969977,
+  "tempered_family_beta_max": 0.8254225757386949,
+  "active_dims_config_means": {
+   "tempered": 61.22222222222222,
+   "vanilla": 61.355555555555554,
+   "tempered_kl0": 59.077777777777776,
+   "vanilla_kl0": 59.78888888888889,
+   "tempered_kl01": 62.5,
+   "tempered_klanneal": 61.577777777777776
+  }
+ }
+}
