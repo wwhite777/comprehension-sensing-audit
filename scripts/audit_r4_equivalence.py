@@ -136,7 +136,10 @@ def main():
           f"(rules out +0.03: {hi2 < 0.03})", flush=True)
 
     # ---------- C: matched-budget precision-lift CIs (r5 v2 schema) ----------
-    r5 = json.load(open(RESULT_ROOT / "r5/online_burden.json"))
+    path = RESULT_ROOT / "r5/online_burden.json"
+    if not path.is_file():
+        path = RESULT_ROOT / "superseded/roamm_position_key/r5/online_burden.json"
+    r5 = json.loads(path.read_text())
     res['r5_lift_gaze_minus_difficulty'] = {}
     for c in ['roamm', 'zuco']:
         g = r5[c]['matched']['budget_10']['gaze']

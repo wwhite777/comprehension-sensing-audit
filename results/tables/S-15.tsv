@@ -1,0 +1,211 @@
+quantity	measure	A	B	C0	C min	C max
+Difficulty AUC / raw chance p (Table 4)	AUC	0.72520	0.72520	0.72520	0.72520	0.72520
+Difficulty AUC / raw chance p (Table 4)	Raw chance p	1.14e-13	1.14e-13	1.14e-13	1.14e-13	1.14e-13
+Gaze AUC / raw chance p, saved comparator	AUC	0.57925	0.57925	0.57925	0.57925	0.57925
+Gaze AUC / raw chance p, saved comparator	Raw chance p	2.12e-06	2.12e-06	2.12e-06	2.12e-06	2.12e-06
+Fixed combined AUC, Table 4 interval (bootstrap seed 0)	Estimate	0.72448	0.72343	0.72294	0.72252	0.72345
+Fixed combined AUC, Table 4 interval (bootstrap seed 0)	Lower limit	0.70559	0.70399	0.70364	0.70321	0.70407
+Fixed combined AUC, Table 4 interval (bootstrap seed 0)	Upper limit	0.74324	0.74249	0.74193	0.74152	0.74252
+Fixed combined minus difficulty / raw paired p (Table 4)	Difference	-0.00073	-0.00177	-0.00226	-0.00268	-0.00176
+Fixed combined minus difficulty / raw paired p (Table 4)	Raw paired p	0.66378	0.69863	0.82452	0.82175	0.94934
+Gaze alone minus difficulty / raw paired p (Fig. 2b, pp. 37, 42)	Difference	-0.14595	-0.14595	-0.14595	-0.14595	-0.14595
+Gaze alone minus difficulty / raw paired p (Fig. 2b, pp. 37, 42)	Lower limit	-0.18027	-0.18027	-0.18027	-0.18027	-0.18027
+Gaze alone minus difficulty / raw paired p (Fig. 2b, pp. 37, 42)	Upper limit	-0.11117	-0.11117	-0.11117	-0.11117	-0.11117
+Gaze alone minus difficulty / raw paired p (Fig. 2b, pp. 37, 42)	Raw paired p	3.17e-09	3.17e-09	3.17e-09	3.17e-09	3.17e-09
+Material difficulty	Estimate	0.72520	0.72520	0.72520	0.72520	0.72520
+Material difficulty	Lower limit	0.70682	0.70682	0.70682	0.70682	0.70682
+Material difficulty	Upper limit	0.74341	0.74341	0.74341	0.74341	0.74341
+Fixed gaze + difficulty LR	Estimate	0.72448	0.72343	0.72294	0.72252	0.72345
+Fixed gaze + difficulty LR	Lower limit	0.70602	0.70476	0.70424	0.70380	0.70468
+Fixed gaze + difficulty LR	Upper limit	0.74343	0.74266	0.74222	0.74181	0.74269
+Fixed residual gaze + difficulty LR	Estimate	0.72276	0.72167	0.72172	0.72111	0.72172
+Fixed residual gaze + difficulty LR	Lower limit	0.70411	0.70279	0.70273	0.70203	0.70281
+Fixed residual gaze + difficulty LR	Upper limit	0.74194	0.74104	0.74117	0.74042	0.74117
+Fixed residual gaze LR	Estimate	0.55735	0.55735	0.55735	0.55735	0.55735
+Fixed residual gaze LR	Lower limit	0.52762	0.52762	0.52762	0.52762	0.52762
+Fixed residual gaze LR	Upper limit	0.58794	0.58794	0.58794	0.58794	0.58794
+Tuned residual gaze + difficulty LR	Estimate	0.72350	0.72253	0.72260	0.72202	0.72312
+Tuned residual gaze + difficulty LR	Lower limit	0.70497	0.70376	0.70389	0.70286	0.70418
+Tuned residual gaze + difficulty LR	Upper limit	0.74256	0.74189	0.74204	0.74178	0.74276
+Tuned high-dimensional fusion LR − gaze LR	Difference	-0.03588	-0.03588	-0.03588	-0.03588	-0.03588
+Tuned high-dimensional fusion LR − gaze LR	Lower limit	-0.06266	-0.06266	-0.06266	-0.06266	-0.06266
+Tuned high-dimensional fusion LR − gaze LR	Upper limit	-0.01011	-0.01011	-0.01011	-0.01011	-0.01011
+Tuned high-dimensional fusion LR − gaze LR	Raw p	0.00261	0.00261	0.00261	0.00261	0.00261
+Tuned high-dimensional fusion LR − gaze LR	Holm p	0.01565	0.01565	0.01565	0.01565	0.01565
+Tuned high-dimensional fusion GB − gaze GB	Difference	-0.04493	-0.04493	-0.04493	-0.04493	-0.04493
+Tuned high-dimensional fusion GB − gaze GB	Lower limit	-0.06910	-0.06910	-0.06910	-0.06910	-0.06910
+Tuned high-dimensional fusion GB − gaze GB	Upper limit	-0.01984	-0.01984	-0.01984	-0.01984	-0.01984
+Tuned high-dimensional fusion GB − gaze GB	Raw p	0.00079	0.00079	0.00079	0.00079	0.00079
+Tuned high-dimensional fusion GB − gaze GB	Holm p	0.00631	0.00631	0.00631	0.00631	0.00631
+Tuned compact fusion LR − gaze LR	Difference	-0.00206	-0.00206	-0.00206	-0.00206	-0.00206
+Tuned compact fusion LR − gaze LR	Lower limit	-0.01446	-0.01446	-0.01446	-0.01446	-0.01446
+Tuned compact fusion LR − gaze LR	Upper limit	0.00915	0.00915	0.00915	0.00915	0.00915
+Tuned compact fusion LR − gaze LR	Raw p	0.80706	0.80706	0.80706	0.80706	0.80706
+Tuned compact fusion LR − gaze LR	Holm p	1	1	1	1	1
+Fixed compact fusion LR − gaze LR	Difference	-0.00111	-0.00111	-0.00111	-0.00111	-0.00111
+Fixed compact fusion LR − gaze LR	Lower limit	-0.01364	-0.01364	-0.01364	-0.01364	-0.01364
+Fixed compact fusion LR − gaze LR	Upper limit	0.01018	0.01018	0.01018	0.01018	0.01018
+Fixed compact fusion LR − gaze LR	Raw p	0.91536	0.91536	0.91536	0.91536	0.91536
+Fixed compact fusion LR − gaze LR	Holm p	1	1	1	1	1
+Fixed gaze + difficulty − difficulty	Difference	-0.00073	-0.00177	-0.00226	-0.00268	-0.00176
+Fixed gaze + difficulty − difficulty	Lower limit	-0.01076	-0.01365	-0.01436	-0.01473	-0.01383
+Fixed gaze + difficulty − difficulty	Upper limit	0.00766	0.00825	0.00796	0.00741	0.00845
+Fixed gaze + difficulty − difficulty	Raw p	0.66378	0.69863	0.82452	0.82175	0.94934
+Fixed gaze + difficulty − difficulty	Holm p	1	1	1	1	1
+Fixed residual gaze + difficulty − difficulty	Difference	-0.00244	-0.00353	-0.00348	-0.00409	-0.00348
+Fixed residual gaze + difficulty − difficulty	Lower limit	-0.01320	-0.01578	-0.01592	-0.01658	-0.01592
+Fixed residual gaze + difficulty − difficulty	Upper limit	0.00656	0.00671	0.00717	0.00637	0.00727
+Fixed residual gaze + difficulty − difficulty	Raw p	0.92178	0.98603	0.98603	0.83736	0.98603
+Fixed residual gaze + difficulty − difficulty	Holm p	1	1	1	1	1
+Tuned residual gaze + difficulty − difficulty	Difference	-0.00171	-0.00267	-0.00261	-0.00318	-0.00208
+Tuned residual gaze + difficulty − difficulty	Lower limit	-0.01194	-0.01482	-0.01471	-0.01577	-0.01465
+Tuned residual gaze + difficulty − difficulty	Upper limit	0.00709	0.00759	0.00774	0.00740	0.00871
+Tuned residual gaze + difficulty − difficulty	Raw p	0.77941	0.86697	0.93096	0.77711	0.94015
+Tuned residual gaze + difficulty − difficulty	Holm p	1	1	1	1	1
+Fixed residual gaze − chance	Difference	0.05735	0.05735	0.05735	0.05735	0.05735
+Fixed residual gaze − chance	Lower limit	0.02762	0.02762	0.02762	0.02762	0.02762
+Fixed residual gaze − chance	Upper limit	0.08794	0.08794	0.08794	0.08794	0.08794
+Fixed residual gaze − chance	Raw p	0.00113	0.00113	0.00113	0.00113	0.00113
+Fixed residual gaze − chance	Holm p	0.00791	0.00791	0.00791	0.00791	0.00791
+Tuned high-dimensional fusion LR − gaze LR (frozen)	Difference	-0.03588	-0.03588	-0.03588	-0.03588	-0.03588
+Tuned high-dimensional fusion LR − gaze LR (frozen)	Lower limit	-0.06266	-0.06266	-0.06266	-0.06266	-0.06266
+Tuned high-dimensional fusion LR − gaze LR (frozen)	Upper limit	-0.01011	-0.01011	-0.01011	-0.01011	-0.01011
+Tuned high-dimensional fusion LR − gaze LR (frozen)	Raw p	0.00261	0.00261	0.00261	0.00261	0.00261
+Tuned high-dimensional fusion LR − gaze LR (frozen)	Holm p	0.01565	0.01565	0.01565	0.01565	0.01565
+Tuned high-dimensional fusion LR − gaze LR (unfloored)	Difference	-0.03291	-0.03291	-0.03291	-0.03291	-0.03291
+Tuned high-dimensional fusion LR − gaze LR (unfloored)	Lower limit	-0.05894	-0.05894	-0.05894	-0.05894	-0.05894
+Tuned high-dimensional fusion LR − gaze LR (unfloored)	Upper limit	-0.00774	-0.00774	-0.00774	-0.00774	-0.00774
+Tuned high-dimensional fusion LR − gaze LR (unfloored)	Raw p	0.00683	0.00683	0.00683	0.00683	0.00683
+Tuned high-dimensional fusion LR − gaze LR (unfloored)	Holm p	0.04101	0.04101	0.04101	0.04101	0.04101
+Tuned high-dimensional fusion GB − gaze GB (frozen)	Difference	-0.04493	-0.04493	-0.04493	-0.04493	-0.04493
+Tuned high-dimensional fusion GB − gaze GB (frozen)	Lower limit	-0.06910	-0.06910	-0.06910	-0.06910	-0.06910
+Tuned high-dimensional fusion GB − gaze GB (frozen)	Upper limit	-0.01984	-0.01984	-0.01984	-0.01984	-0.01984
+Tuned high-dimensional fusion GB − gaze GB (frozen)	Raw p	0.00079	0.00079	0.00079	0.00079	0.00079
+Tuned high-dimensional fusion GB − gaze GB (frozen)	Holm p	0.00631	0.00631	0.00631	0.00631	0.00631
+Tuned high-dimensional fusion GB − gaze GB (unfloored)	Difference	-0.04161	-0.04161	-0.04161	-0.04161	-0.04161
+Tuned high-dimensional fusion GB − gaze GB (unfloored)	Lower limit	-0.06751	-0.06751	-0.06751	-0.06751	-0.06751
+Tuned high-dimensional fusion GB − gaze GB (unfloored)	Upper limit	-0.01471	-0.01471	-0.01471	-0.01471	-0.01471
+Tuned high-dimensional fusion GB − gaze GB (unfloored)	Raw p	0.00170	0.00170	0.00170	0.00170	0.00170
+Tuned high-dimensional fusion GB − gaze GB (unfloored)	Holm p	0.01188	0.01188	0.01188	0.01188	0.01188
+Tuned compact fusion LR − gaze LR (frozen)	Difference	-0.00206	-0.00206	-0.00206	-0.00206	-0.00206
+Tuned compact fusion LR − gaze LR (frozen)	Lower limit	-0.01446	-0.01446	-0.01446	-0.01446	-0.01446
+Tuned compact fusion LR − gaze LR (frozen)	Upper limit	0.00915	0.00915	0.00915	0.00915	0.00915
+Tuned compact fusion LR − gaze LR (frozen)	Raw p	0.80706	0.80706	0.80706	0.80706	0.80706
+Tuned compact fusion LR − gaze LR (frozen)	Holm p	1	1	1	1	1
+Tuned compact fusion LR − gaze LR (unfloored)	Difference	-0.00031	-0.00031	-0.00031	-0.00031	-0.00031
+Tuned compact fusion LR − gaze LR (unfloored)	Lower limit	-0.01071	-0.01071	-0.01071	-0.01071	-0.01071
+Tuned compact fusion LR − gaze LR (unfloored)	Upper limit	0.00982	0.00982	0.00982	0.00982	0.00982
+Tuned compact fusion LR − gaze LR (unfloored)	Raw p	0.82907	0.82907	0.82907	0.82907	0.82907
+Tuned compact fusion LR − gaze LR (unfloored)	Holm p	1	1	1	1	1
+Fixed compact fusion LR − gaze LR (frozen)	Difference	-0.00111	-0.00111	-0.00111	-0.00111	-0.00111
+Fixed compact fusion LR − gaze LR (frozen)	Lower limit	-0.01364	-0.01364	-0.01364	-0.01364	-0.01364
+Fixed compact fusion LR − gaze LR (frozen)	Upper limit	0.01018	0.01018	0.01018	0.01018	0.01018
+Fixed compact fusion LR − gaze LR (frozen)	Raw p	0.91536	0.91536	0.91536	0.91536	0.91536
+Fixed compact fusion LR − gaze LR (frozen)	Holm p	1	1	1	1	1
+Fixed compact fusion LR − gaze LR (unfloored)	Difference	0.00107	0.00107	0.00107	0.00107	0.00107
+Fixed compact fusion LR − gaze LR (unfloored)	Lower limit	-0.00970	-0.00970	-0.00970	-0.00970	-0.00970
+Fixed compact fusion LR − gaze LR (unfloored)	Upper limit	0.01134	0.01134	0.01134	0.01134	0.01134
+Fixed compact fusion LR − gaze LR (unfloored)	Raw p	0.61629	0.61629	0.61629	0.61629	0.61629
+Fixed compact fusion LR − gaze LR (unfloored)	Holm p	1	1	1	1	1
+Fixed gaze + difficulty − difficulty (frozen)	Difference	-0.00073	-0.00177	-0.00226	-0.00268	-0.00176
+Fixed gaze + difficulty − difficulty (frozen)	Lower limit	-0.01076	-0.01365	-0.01436	-0.01473	-0.01383
+Fixed gaze + difficulty − difficulty (frozen)	Upper limit	0.00766	0.00825	0.00796	0.00741	0.00845
+Fixed gaze + difficulty − difficulty (frozen)	Raw p	0.66378	0.69863	0.82452	0.82175	0.94934
+Fixed gaze + difficulty − difficulty (frozen)	Holm p	1	1	1	1	1
+Fixed gaze + difficulty − difficulty (unfloored)	Difference	-0.00073	-0.00177	-0.00226	-0.00268	-0.00176
+Fixed gaze + difficulty − difficulty (unfloored)	Lower limit	-0.01076	-0.01365	-0.01436	-0.01473	-0.01383
+Fixed gaze + difficulty − difficulty (unfloored)	Upper limit	0.00766	0.00825	0.00796	0.00741	0.00845
+Fixed gaze + difficulty − difficulty (unfloored)	Raw p	0.66378	0.69863	0.82452	0.82175	0.94934
+Fixed gaze + difficulty − difficulty (unfloored)	Holm p	1	1	1	1	1
+Fixed residual gaze + difficulty − difficulty (frozen)	Difference	-0.00244	-0.00353	-0.00348	-0.00409	-0.00348
+Fixed residual gaze + difficulty − difficulty (frozen)	Lower limit	-0.01320	-0.01578	-0.01592	-0.01658	-0.01592
+Fixed residual gaze + difficulty − difficulty (frozen)	Upper limit	0.00656	0.00671	0.00717	0.00637	0.00727
+Fixed residual gaze + difficulty − difficulty (frozen)	Raw p	0.92178	0.98603	0.98603	0.83736	0.98603
+Fixed residual gaze + difficulty − difficulty (frozen)	Holm p	1	1	1	1	1
+Fixed residual gaze + difficulty − difficulty (unfloored)	Difference	-0.00244	-0.00353	-0.00348	-0.00409	-0.00348
+Fixed residual gaze + difficulty − difficulty (unfloored)	Lower limit	-0.01320	-0.01578	-0.01592	-0.01658	-0.01592
+Fixed residual gaze + difficulty − difficulty (unfloored)	Upper limit	0.00656	0.00671	0.00717	0.00637	0.00727
+Fixed residual gaze + difficulty − difficulty (unfloored)	Raw p	0.92178	0.98603	0.98603	0.83736	0.98603
+Fixed residual gaze + difficulty − difficulty (unfloored)	Holm p	1	1	1	1	1
+Tuned residual gaze + difficulty − difficulty (frozen)	Difference	-0.00171	-0.00267	-0.00261	-0.00318	-0.00208
+Tuned residual gaze + difficulty − difficulty (frozen)	Lower limit	-0.01194	-0.01482	-0.01471	-0.01577	-0.01465
+Tuned residual gaze + difficulty − difficulty (frozen)	Upper limit	0.00709	0.00759	0.00774	0.00740	0.00871
+Tuned residual gaze + difficulty − difficulty (frozen)	Raw p	0.77941	0.86697	0.93096	0.77711	0.94015
+Tuned residual gaze + difficulty − difficulty (frozen)	Holm p	1	1	1	1	1
+Tuned residual gaze + difficulty − difficulty (unfloored)	Difference	-0.00171	-0.00267	-0.00261	-0.00318	-0.00208
+Tuned residual gaze + difficulty − difficulty (unfloored)	Lower limit	-0.01194	-0.01482	-0.01471	-0.01577	-0.01465
+Tuned residual gaze + difficulty − difficulty (unfloored)	Upper limit	0.00709	0.00759	0.00774	0.00740	0.00871
+Tuned residual gaze + difficulty − difficulty (unfloored)	Raw p	0.77941	0.86697	0.93096	0.77711	0.94015
+Tuned residual gaze + difficulty − difficulty (unfloored)	Holm p	1	1	1	1	1
+Fixed residual gaze − chance (frozen)	Difference	0.05735	0.05735	0.05735	0.05735	0.05735
+Fixed residual gaze − chance (frozen)	Lower limit	0.02762	0.02762	0.02762	0.02762	0.02762
+Fixed residual gaze − chance (frozen)	Upper limit	0.08794	0.08794	0.08794	0.08794	0.08794
+Fixed residual gaze − chance (frozen)	Raw p	0.00113	0.00113	0.00113	0.00113	0.00113
+Fixed residual gaze − chance (frozen)	Holm p	0.00791	0.00791	0.00791	0.00791	0.00791
+Fixed residual gaze − chance (unfloored)	Difference	0.05735	0.05735	0.05735	0.05735	0.05735
+Fixed residual gaze − chance (unfloored)	Lower limit	0.02762	0.02762	0.02762	0.02762	0.02762
+Fixed residual gaze − chance (unfloored)	Upper limit	0.08794	0.08794	0.08794	0.08794	0.08794
+Fixed residual gaze − chance (unfloored)	Raw p	0.00113	0.00113	0.00113	0.00113	0.00113
+Fixed residual gaze − chance (unfloored)	Holm p	0.00904	0.00904	0.00904	0.00904	0.00904
+Same interval-sign class and Holm decision across ratio definitions	Concordant contrasts (of eight)	8	8	8	8	8
+Material precision	Estimate	0.65455	0.65455	0.65455	0.65455	0.65455
+Material precision	Lower limit	0.59545	0.59545	0.59545	0.59545	0.59545
+Material precision	Upper limit	0.70909	0.70909	0.70909	0.70909	0.70909
+Material coverage	Estimate	0.18046	0.18046	0.18046	0.18046	0.18046
+Material coverage	Lower limit	0.16390	0.16390	0.16390	0.16390	0.16390
+Material coverage	Upper limit	0.19779	0.19779	0.19779	0.19779	0.19779
+Material precision minus reader prevalence	Estimate	0.27273	0.27273	0.27273	0.27273	0.27273
+Material precision minus reader prevalence	Lower limit	0.22682	0.22682	0.22682	0.22682	0.22682
+Material precision minus reader prevalence	Upper limit	0.31864	0.31864	0.31864	0.31864	0.31864
+Gaze precision	Estimate	0.51818	0.51818	0.51818	0.51818	0.51818
+Gaze precision	Lower limit	0.45455	0.45455	0.45455	0.45455	0.45455
+Gaze precision	Upper limit	0.58636	0.58636	0.58636	0.58636	0.58636
+Gaze coverage	Estimate	0.14445	0.14445	0.14445	0.14445	0.14445
+Gaze coverage	Lower limit	0.12531	0.12531	0.12531	0.12531	0.12531
+Gaze coverage	Upper limit	0.16584	0.16584	0.16584	0.16584	0.16584
+Gaze precision minus reader prevalence	Estimate	0.13636	0.13636	0.13636	0.13636	0.13636
+Gaze precision minus reader prevalence	Lower limit	0.07545	0.07545	0.07545	0.07545	0.07545
+Gaze precision minus reader prevalence	Upper limit	0.19864	0.19864	0.19864	0.19864	0.19864
+Gaze precision minus material	Estimate	-0.13636	-0.13636	-0.13636	-0.13636	-0.13636
+Gaze precision minus material	Lower limit	-0.21818	-0.21818	-0.21818	-0.21818	-0.21818
+Gaze precision minus material	Upper limit	-0.04989	-0.04989	-0.04989	-0.04989	-0.04989
+Gaze + difficulty precision	Estimate	0.70000	0.69091	0.69545	0.69545	0.70000
+Gaze + difficulty precision	Lower limit	0.64091	0.63182	0.64080	0.63636	0.64091
+Gaze + difficulty precision	Upper limit	0.75909	0.75000	0.75455	0.75455	0.75909
+Gaze + difficulty coverage	Estimate	0.19509	0.19301	0.19529	0.19415	0.19662
+Gaze + difficulty coverage	Lower limit	0.17466	0.17200	0.17462	0.17314	0.17576
+Gaze + difficulty coverage	Upper limit	0.21931	0.21776	0.21938	0.21901	0.22073
+Gaze + difficulty precision minus reader prevalence	Estimate	0.31818	0.30909	0.31364	0.31364	0.31818
+Gaze + difficulty precision minus reader prevalence	Lower limit	0.26773	0.25636	0.26227	0.26135	0.26682
+Gaze + difficulty precision minus reader prevalence	Upper limit	0.37137	0.36500	0.36774	0.36774	0.37273
+Gaze + difficulty precision minus material	Estimate	0.04545	0.03636	0.04091	0.04091	0.04545
+Gaze + difficulty precision minus material	Lower limit	0.00455	-0.01364	-0.00909	-0.00909	-0.00455
+Gaze + difficulty precision minus material	Upper limit	0.09091	0.08636	0.09091	0.09091	0.10000
+Supplement §7, largest independent vs shared-stream interval endpoint difference across both corpora	Estimate	0.01111	0.01111	0.01111	0.01111	0.01111
+Supplement §7, decision-relevant classifications differing on independent resampling	Estimate	0	0	0	0	0
+Material achieved fraction / prompted readers	Fraction flagged	0.08818	0.10091	0.09545	0.09136	0.09545
+Material achieved fraction / prompted readers	Readers flagged	44	44	44	44	44
+Material achieved fraction / prompted readers	Eligible readers	44	44	44	44	44
+Material precision among prompted readers	Estimate	0.68523	0.66250	0.65866	0.65114	0.66667
+Material precision among prompted readers	Lower limit	0.62386	0.59773	0.59356	0.58788	0.60454
+Material precision among prompted readers	Upper limit	0.74773	0.72539	0.72338	0.71326	0.72918
+Material same-population prevalence	Estimate	0.38182	0.38182	0.38182	0.38182	0.38182
+Material precision minus same-population prevalence	Estimate	0.30341	0.28068	0.27684	0.26932	0.28485
+Material precision minus same-population prevalence	Lower limit	0.25364	0.23287	0.22659	0.22197	0.23712
+Material precision minus same-population prevalence	Upper limit	0.35455	0.33061	0.32826	0.31879	0.33492
+Gaze achieved fraction / prompted readers	Fraction flagged	0.09818	0.09818	0.09818	0.09818	0.09818
+Gaze achieved fraction / prompted readers	Readers flagged	33	33	33	33	33
+Gaze achieved fraction / prompted readers	Eligible readers	44	44	44	44	44
+Gaze precision among prompted readers	Estimate	0.51994	0.51994	0.51994	0.51994	0.51994
+Gaze precision among prompted readers	Lower limit	0.42846	0.42846	0.42846	0.42846	0.42846
+Gaze precision among prompted readers	Upper limit	0.61301	0.61301	0.61301	0.61301	0.61301
+Gaze same-population prevalence	Estimate	0.38667	0.38667	0.38667	0.38667	0.38667
+Gaze + difficulty achieved fraction / prompted readers	Fraction flagged	0.09818	0.09773	0.09727	0.09409	0.09864
+Gaze + difficulty achieved fraction / prompted readers	Readers flagged	44	44	44	44	44
+Gaze + difficulty achieved fraction / prompted readers	Eligible readers	44	44	44	44	44
+Gaze + difficulty precision among prompted readers	Estimate	0.75866	0.77489	0.77589	0.77589	0.78950
+Gaze + difficulty precision among prompted readers	Lower limit	0.69826	0.71006	0.71060	0.71060	0.72500
+Gaze + difficulty precision among prompted readers	Upper limit	0.81872	0.83912	0.84096	0.84096	0.85373
+Gaze + difficulty same-population prevalence	Estimate	0.38182	0.38182	0.38182	0.38182	0.38182
+Achieved budget range across both corpora (%)	Minimum percent	6.88406	6.88406	6.88406	6.88406	6.88406
+Achieved budget range across both corpora (%)	Maximum percent	9.81818	10.09091	9.81818	9.81818	9.86364

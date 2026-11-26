@@ -1,9 +1,9 @@
-result	record	qualification
-Census and labels	Corpus-specific response checks	ZuCo reconstruction, ROAMM run agreement, OneStop release field
-ZuCo classification	Retained reader scores from corrected fits	YMS gaze LR trial scores unavailable
-Material and item holdout	Retained ZuCo and ROAMM. Corrected OneStop key recomputation	No ROAMM word-count feature or comparable OneStop unseen-item material model
-Fixed ROAMM models and temporal probes	Saved reader results	Coarse temporal probes use a single seed. OneStop partitions differ
-ROAMM controls	Refit from page features with released outcomes	Nested or fixed as indicated
-Learned workload ladder	Earlier jointly trained answer and workload heads	Earlier answer labels influenced training. No corrected-label ladder
-Corrected multitask workload	Training-fold errors and correlations	Later deterministic evaluations contain answer AUC only
-Arithmetic and linear workload controls	Stored aggregate arithmetic and reader-level linear fits	Matching disjoint arithmetic reader correlations unavailable
+Result	Recomputed / retained	Answer labels	Missing records or qualification
+Corpus counts and label checks	Retained; previously recomputed label checks	Corrected ZuCo; released ROAMM; official OneStop	Checks differ by corpus; no common external label-by-label validation claimed.
+ZuCo sensor AUCs, intervals, chance tests and variability	Retained fixed models and uncertainty summaries	Corrected	YMS gaze LR 0.524 is incompatible with tied inputs (0.500). Historical full-sample summary. Sensitivity: 0.523 [0.488, 0.559].
+Material baselines and separate reader/item contracts	Retained ZuCo. Recomputed ROAMM using article and page and OneStop using the full item key.	Corrected ZuCo; released ROAMM; official OneStop	No direct ROAMM length feature; no matched OneStop unseen-item material comparator.
+ROAMM fixed models and sequence probe	Retained	Released	Coarse sequence probes have one seed; OneStop sequence partitions differ from the pooled comparator.
+ROAMM additional control tables	Refitted article-page controls after reproducing the earlier run-page results.	Released	Fixed and nested logistic regressions use out-of-fold training difficulty. Fusion uses saved reader scores. No raw-signal EEG or direct length control.
+ZuCo workload ladder, learned heads	Retained illustrative single-run probes	Superseded initial ZuCo answer labels in joint training	Target formula does not use answer labels; no corrected-label removal ladder.
+Corrected-label multitask workload outputs	Retained fold-evaluation errors/correlations; not used for the ladder	Corrected	Later posterior-mean evaluation summaries contain answer AUC only; fold metrics do not supply the matched removal ladder.
+Workload arithmetic and fitted linear controls	Retained	Answer labels not required	Arithmetic uses all cached sentence rows; third-rung matching reader correlations and raw arrays unavailable.

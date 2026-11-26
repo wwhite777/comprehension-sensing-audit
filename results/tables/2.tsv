@@ -1,27 +1,4 @@
-term	meaning
-EEG and passive BCI	Scalp electroencephalography and state monitoring without an intentional command
-Reader AUC	Ranking accuracy within a reader, with equal weight per reader
-CI and LOSO	Confidence interval and leave-one-subject-out validation
-LR and GB	Logistic regression and gradient boosting
-GRU and MLP	Gated recurrent unit and multilayer perceptron
-PoE, VAE and KL	Product of experts, variational autoencoder and Kullback–Leibler divergence
-Material difficulty	Fraction of other training readers who answered incorrectly on an item
-Target derivability	Availability of a fixed computation for a target from the model inputs
-Prompt precision	Incorrect answers among the selected readings, divided by selections
-Failure coverage	Selected incorrect answers divided by the reader's incorrect answers
-Matched budget	Identical selection counts for all policies for a particular reader
-Item and trial	A piece of reading material and an individual response to it
-Material comparator	Prediction based on prior readers' responses to the same item
-Item-demeaned gaze	Each gaze measurement minus its page mean in the training split
-Fusion and compact EEG	Side-by-side feature vectors. Compact EEG includes the band means and their floored ratio
-Retained, fixed and tuned	Previously saved estimates, predetermined settings and settings optimized on training readers
-Pooled features	One feature vector per sentence, page or paragraph
-Channel-disjoint	Input and target use separate electrode subsets
-Latent and posterior mean	Internal representation and its conditional expected value
-Masked multitask MLP	Mask unavailable inputs and predict comprehension and workload together
-Corrected-label models	ZuCo fits with reconstructed and checked response labels
-Nested tuning	Hyperparameter selection on readers inside an outer training fold
-Policy eligibility	A reader contributes both answer classes and at least four labeled trials
-Policy and burden	A rule for choosing readings and the fraction it selects
-Fitted linear model	Estimate workload from mean input-channel band powers using training readers
-p-value	Tail probability for the observed or more extreme test statistic under the null
+Corpus	Unit	Modalities	Readers	Items	Trials	Correct	Split	Label provenance
+ZuCo 2.0	sentence	EEG+gaze	18	46	828	86.4%	LOSO (18)	reconstructed from released keys; gated on published per-subject scores
+ROAMM	page	EEG+gaze	44	50	2,200	61.8%	LOSO (44)	released scores; recomputed accuracies match 220/220 runs
+OneStop (ordinary)	paragraph version	gaze	180	330ᵃ	10,078	80.7%	reader-grouped 10-fold	official is_correct field

@@ -1,0 +1,7 @@
+Corpus	Policy	Achieved budget	Precision	Base, same population	Prompted/eligible
+ROAMM (page)	material difficulty	0.095	0.659	0.382	44/44
+	gaze	0.098	0.520	0.387	33/44
+	gaze + difficulty	0.097	0.776	0.382	44/44
+ZuCo (sentence)	material difficulty	0.077	0.319	0.136	18/18
+	gaze	0.069	0.095	0.140	13/18
+	gaze + difficulty	0.095	0.330	0.139	17/18

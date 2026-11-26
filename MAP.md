@@ -1,62 +1,130 @@
 # Map of paper elements
 
-Use the first two indexes to go from a PDF page to the code and the unrounded data. Each table has a tab-separated export. Empty cells denote unavailable or inapplicable quantities. Supplement page numbers refer to Additional file 1.
+Page numbers in this index refer to the final article and Supplementary Information 1, each starting on page 1. Table files give the displayed rows. The underlying JSON and reader records preserve the precision used for paired comparisons. For ROAMM, the primary block in \`results/roamm/results_rekey.json\` is \`C0\`. The earlier position-key results have a separate index below.
 
-## Tables
+## Current tables
+
+| Paper element | PDF page | Analysis or export code | Displayed values and underlying records |
+|---|---:|---|---|
+| Table 1. Participant characteristics | 16 | [participant_characteristics.py](scripts/participant_characteristics.py) | [1.tsv](results/tables/1.tsv), [derived.json](results/cohorts/derived.json), [release.json](results/cohorts/release.json) |
+| Table 2. Corpora, reading units and labels | 17 | [check_results.py](scripts/check_results.py), [audit_labels_corrected.py](scripts/audit_labels_corrected.py), [audit_roamm_assemble.py](scripts/audit_roamm_assemble.py), [onestop_item_keys.py](scripts/onestop_item_keys.py) | [2.tsv](results/tables/2.tsv), [accuracy_gate.json](results/labels_corrected/accuracy_gate.json), [label_audit.json](results/roamm/label_audit.json), [item_keys.json](results/onestop/item_keys.json) |
+| Table 3. Operational glossary | 27 | [report_tables.py](scripts/report_tables.py) | [3.tsv](results/tables/3.tsv), [glossary.json](results/protocol/glossary.json), [design.json](results/protocol/design.json) |
+| Table 4. Answer histories, sensors and holdout splits | 36 | [rekey.py](scripts/roamm_rekey/rekey.py), [tables.py](scripts/roamm_rekey/tables.py), [onestop_practice.py](scripts/onestop_practice.py) | [4.tsv](results/tables/4.tsv), [table body](results/tables/rows/table_4.tex), [results_rekey.json](results/roamm/results_rekey.json), [r2_results.json](results/superseded/roamm_position_key/r2/r2_results.json), [practice.json](results/onestop/practice.json) (models, table4_combined_ci, difficulty_chance_p, family) |
+| Table 5. ZuCo ranking and missing-gaze sensitivity | 39 | [reader_sensitivity.py](scripts/reader_sensitivity.py), [audit_r1_sklearn.py](scripts/audit_r1_sklearn.py) | [5.tsv](results/tables/5.tsv), [reader_sensitivity.json](results/superseded/roamm_position_key/zuco/reader_sensitivity.json), [chance_tests.json](results/zuco/chance_tests.json) |
+| Table 6. Reader and seed variability | 42 | [reader_sensitivity.py](scripts/reader_sensitivity.py) | [6.tsv](results/tables/6.tsv), [variability.json](results/zuco/variability.json) |
+| Table 7. Fixed page classifiers | 44 | [audit_roamm_loso.py](scripts/audit_roamm_loso.py), [audit_roamm_temporal.py](scripts/audit_roamm_temporal.py) | [7.tsv](results/tables/7.tsv), [roamm_loso_results.json](results/roamm/roamm_loso_results.json) |
+| Table 8. Paired ROAMM controls | 45 | [rekey.py](scripts/roamm_rekey/rekey.py), [tables.py](scripts/roamm_rekey/tables.py) | [8.tsv](results/tables/8.tsv), [table body](results/tables/rows/table_8.tex), [results_rekey.json](results/roamm/results_rekey.json) (family (raw and Holm-adjusted paired tests)) |
+| Table 9. Single-seed sequences and pooled gaze | 46 | [audit_roamm_temporal.py](scripts/audit_roamm_temporal.py), [audit_onestop.py](scripts/audit_onestop.py) | [9.tsv](results/tables/9.tsv), [roamm_loso_results.json](results/roamm/roamm_loso_results.json), [onestop_results.json](results/onestop/onestop_results.json) |
+| Table 10. Workload by target and aggregation | 49 | [workload_ladder.py](scripts/workload_ladder.py), [audit_l5_trivial_baseline.py](scripts/audit_l5_trivial_baseline.py) | [10.tsv](results/tables/10.tsv), [ladder.json](results/workload/ladder.json), [l5_results.json](results/l5_trivial/l5_results.json) |
+| Table 11. Five-flag selection | 50 | [rekey.py](scripts/roamm_rekey/rekey.py), [tables.py](scripts/roamm_rekey/tables.py), [audit_r5_online_burden.py](scripts/audit_r5_online_burden.py) | [11.tsv](results/tables/11.tsv), [table body](results/tables/rows/table_11.tex), [results_rekey.json](results/roamm/results_rekey.json), [online_burden.json](results/superseded/roamm_position_key/r5/online_burden.json) (selection) |
+| Table 12. Transferred cutoffs | 54 | [rekey.py](scripts/roamm_rekey/rekey.py), [tables.py](scripts/roamm_rekey/tables.py) | [12.tsv](results/tables/12.tsv), [table body](results/tables/rows/table_12.tex), [results_rekey.json](results/roamm/results_rekey.json), [online_burden.json](results/superseded/roamm_position_key/r5/online_burden.json) (transfer, transfer_by_reader) |
+| Table S-1. All ZuCo configurations | 2 | [reader_sensitivity.py](scripts/reader_sensitivity.py) | [S-1.tsv](results/tables/S-1.tsv), [equivalence.json](results/superseded/roamm_position_key/r4/equivalence.json), [chance_tests.json](results/zuco/chance_tests.json) |
+| Table S-2. Additional ROAMM model means | 3 | [rekey.py](scripts/roamm_rekey/rekey.py), [tables.py](scripts/roamm_rekey/tables.py) | [S-2.tsv](results/tables/S-2.tsv), [table body](results/tables/rows/table_S-2.tex), [results_rekey.json](results/roamm/results_rekey.json), [controls.json](results/superseded/roamm_position_key/roamm/controls.json) (models and archived key-independent scores) |
+| ZuCo training specifications (unnumbered) | 3 | [audit_r1_neural.py](scripts/audit_r1_neural.py), [audit_e6_wordgru.py](scripts/audit_e6_wordgru.py) | [training-settings.tsv](results/tables/training-settings.tsv), [design.json](results/protocol/design.json) |
+| Table S-3. Per-result provenance and label qualifications | 6 | [tables.py](scripts/roamm_rekey/tables.py) | [S-3.tsv](results/tables/S-3.tsv), [table body](results/tables/rows/table_S-3.tex), [provenance.json](results/protocol/provenance.json), [results_rekey.json](results/roamm/results_rekey.json) (join, models) |
+| Table S-4. Per-result provenance and replay limits | 7 | [tables.py](scripts/roamm_rekey/tables.py) | [S-4.tsv](results/tables/S-4.tsv), [table body](results/tables/rows/table_S-4.tex), [provenance.json](results/protocol/provenance.json), [results_rekey.json](results/roamm/results_rekey.json) (selection, transfer_by_reader) |
+| Table S-5. Eligibility and exclusions | 8 | [check_results.py](scripts/check_results.py), [reader_sensitivity.py](scripts/reader_sensitivity.py) | [S-5.tsv](results/tables/S-5.tsv), [label_audit.json](results/roamm/label_audit.json), [item_keys.json](results/onestop/item_keys.json), [results_rekey.json](results/roamm/results_rekey.json) (join and eligible readers) |
+| Table S-6. Refits under two ratio definitions | 10 | [roamm_ratio_sensitivity.py](scripts/roamm_ratio_sensitivity.py) | [S-6.tsv](results/tables/S-6.tsv), [ratio_floor.json](results/superseded/roamm_position_key/roamm/ratio_floor.json) |
+| Table S-7. All paired contrasts under both ratio definitions | 11 | [rekey.py](scripts/roamm_rekey/rekey.py), [tables.py](scripts/roamm_rekey/tables.py) | [S-7.tsv](results/tables/S-7.tsv), [table body](results/tables/rows/table_S-7.tex), [results_rekey.json](results/roamm/results_rekey.json) (family, family_unfloored) |
+| Table S-8. Neural chance tests and reader sensitivity | 13 | [reader_sensitivity.py](scripts/reader_sensitivity.py) | [S-8.tsv](results/tables/S-8.tsv), [chance_tests.json](results/zuco/chance_tests.json) |
+| Table S-9. OneStop key estimates | 15 | [onestop_item_keys.py](scripts/onestop_item_keys.py) | [S-9.tsv](results/tables/S-9.tsv), [item_keys.json](results/onestop/item_keys.json) |
+| Table S-10. OneStop key decisions | 16 | [onestop_item_keys.py](scripts/onestop_item_keys.py) | [S-10.tsv](results/tables/S-10.tsv), [item_keys.json](results/onestop/item_keys.json) |
+| Table S-11. Identities merged under the earlier key | 17 | [onestop_item_keys.py](scripts/onestop_item_keys.py) | [S-11.tsv](results/tables/S-11.tsv), [item_keys.json](results/onestop/item_keys.json) |
+| Table S-12. Fold overlap on earlier paragraph labels | 17 | [onestop_item_keys.py](scripts/onestop_item_keys.py) | [S-12.tsv](results/tables/S-12.tsv), [item_keys.json](results/onestop/item_keys.json) |
+| Table S-13. Practice exclusion | 19 | [onestop_practice.py](scripts/onestop_practice.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-13.tsv](results/tables/S-13.tsv), [practice.json](results/onestop/practice.json), [practice_reader_auc.json](results/onestop/practice_reader_auc.json) |
+| Table S-14. Practice-exclusion shifts | 20 | [onestop_practice.py](scripts/onestop_practice.py) | [S-14.tsv](results/tables/S-14.tsv), [practice.json](results/onestop/practice.json) |
+| Table S-15. Article-page training encodings | 22–29 | [rekey.py](scripts/roamm_rekey/rekey.py), [report.py](scripts/roamm_rekey/report.py) | [S-15.tsv](results/tables/S-15.tsv), [results_rekey.json](results/roamm/results_rekey.json) (reported_quantities.rows: A, B, C0, C_seed_ranges) |
+| Table S-16. Seed-specific paired estimates | 29 | [rekey.py](scripts/roamm_rekey/rekey.py), [report.py](scripts/roamm_rekey/report.py) | [S-16.tsv](results/tables/S-16.tsv), [results_rekey.json](results/roamm/results_rekey.json) (reported_quantities.rows: C0 through C4) |
+| Table S-17. Earlier run-and-page analysis | 30–33 | [rekey.py](scripts/roamm_rekey/rekey.py), [report.py](scripts/roamm_rekey/report.py) | [S-17.tsv](results/tables/S-17.tsv), [results_rekey.json](results/roamm/results_rekey.json) (reported_quantities.rows: old_as_printed) |
+
+## Current figures and equation
+
+| Paper element | Article page | Script | Figure and result |
+|---|---:|---|---|
+| Figure 1. Reading units, shared items and selection | 5 | [generate_figures.py](scripts/generate_figures.py) | [fig1_overview.pdf](figures/fig1_overview.pdf), [design.json](results/protocol/design.json) |
+| Figure 2a. Within-reader ranking | 37 | [figures.py](scripts/roamm_rekey/figures.py), [generate_figures.py](scripts/generate_figures.py) | [fig2_evidence_a.pdf](figures/fig2_evidence_a.pdf), [figure_2a.csv](results/plots/roamm_rekey/figure_2a.csv) |
+| Figure 2b. Paired differences | 38 | [figures.py](scripts/roamm_rekey/figures.py), [generate_figures.py](scripts/generate_figures.py) | [fig2_evidence_b.pdf](figures/fig2_evidence_b.pdf), [figure_2b.csv](results/plots/roamm_rekey/figure_2b.csv) |
+| Figure 3. Workload inputs and targets | 48 | [generate_figures.py](scripts/generate_figures.py), [workload_ladder.py](scripts/workload_ladder.py) | [fig3_ladder.pdf](figures/fig3_ladder.pdf), [ladder.json](results/workload/ladder.json) |
+| Figure 4a–b. Policy precision and reader points | 53 | [figures.py](scripts/roamm_rekey/figures.py), [generate_figures.py](scripts/generate_figures.py) | [fig4_prompting.pdf](figures/fig4_prompting.pdf), [figure_4.csv](results/plots/roamm_rekey/figure_4.csv) |
+| Equation 1. Guarded mean theta/alpha ratio | 28 | [zuco_loader.py](src/neurobelief/data/zuco_loader.py), [audit_l5_trivial_baseline.py](scripts/audit_l5_trivial_baseline.py) | [design.json](results/protocol/design.json), [l5_results.json](results/l5_trivial/l5_results.json) |
+
+## Run the current analyses
+
+From the repository root, \`./scripts/check_results.py\` checks the headline results with the standard library. \`python3 scripts/report_tables.py 4\` prints the displayed rows of Table 4. All main and supplementary table identifiers in the index work the same way.
+
+The commands below use NumPy, pandas, SciPy, scikit-learn (with shuffled reader-group folds), threadpoolctl, Matplotlib and PyMuPDF. Run the first two to refit the eight analysis variants and assemble the old-to-new report from the new output. The refit checks the earlier key before fitting the article-page controls. Rebuilt files go under \`recomputed/\`. Set \`ANALYSIS_OUTPUT\` to change the output root.
+
+\`\`\`sh
+python3 scripts/roamm_rekey/rekey.py
+python3 scripts/roamm_rekey/report.py --results recomputed/roamm/results_rekey.json
+python3 scripts/roamm_rekey/tables.py --results recomputed/roamm/results_rekey.json
+python3 scripts/roamm_rekey/figures.py --results recomputed/roamm/results_rekey.json
+python3 scripts/roamm_rekey/verify.py
+\`\`\`
+
+The verifier independently reconstructs the donor groups, outer model scores, both Holm families, selected errors and transferred cutoffs from the shipped features, key map and reader exports. The full refit selects the nested regularization strength again. Its runtime fields vary. The raw gaze, EEG and fusion score vectors used as comparators are archived. To verify the link against the original release, set \`ROAMM_ITEM_FILE\` to the fetched behavioral CSV before running either script. The [input inventory](results/roamm/DEPENDENCY_INVENTORY.md) identifies the checksums, the archived inputs and the transfer-stream reconstruction.
+
+For Figures 2 and 4, \`python3 scripts/generate_figures.py fig2\` and \`python3 scripts/generate_figures.py fig4\` redraw from the shipped plotting CSVs. Figures 1 and 3 render the supplied figure-only vector masters. Outputs go to \`recomputed/figures/\` or \`FIGURE_OUTPUT\`. In the CSV source column, \`C0/\` names a path within the primary result block. Older source identifiers refer to paths relative to \`results/\` in the earlier index. Relocated records are under \`results/superseded/roamm_position_key/\`; other sources keep their listed paths.
+
+## Earlier analysis and numerical concordance
+
+The rest of this map documents the earlier numbering, source lines and estimates. Its ROAMM difficulty and item-demeaned gaze use run and page position. The current article reports those estimates only as the earlier analysis. The historical command flag selects that numbering explicitly.
+
+### Earlier tables
 
 | Paper element | PDF page | Analysis code | Export and underlying records | Interpretation |
 |---|---|---|---|---|
-| Participant characteristics (unnumbered) | 8–9 | [report_tables.py](scripts/report_tables.py), [participant_characteristics.py](scripts/participant_characteristics.py) | [cohorts.tsv](results/tables/cohorts.tsv), [derived.json](results/cohorts/derived.json), [release.json](results/cohorts/release.json) | Aggregate re-extraction for the OneStop subset and ROAMM metadata. ZuCo and the full OneStop release use published cohort descriptions. |
-| Table 1. Corpus units, counts and correctness | 10 | [report_tables.py](scripts/report_tables.py), [check_results.py](scripts/check_results.py), [audit_labels_corrected.py](scripts/audit_labels_corrected.py), [audit_roamm_assemble.py](scripts/audit_roamm_assemble.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [1.tsv](results/tables/1.tsv), [corrected_labels.json](results/labels_corrected/corrected_labels.json), [accuracy_gate.json](results/labels_corrected/accuracy_gate.json), [label_audit.json](results/roamm/label_audit.json), [item_keys.json](results/onestop/item_keys.json) | Different label checks across corpora. |
-| Table 2. Operational glossary | 16 | [report_tables.py](scripts/report_tables.py) | [2.tsv](results/tables/2.tsv), [design.json](results/protocol/design.json), [glossary.json](results/protocol/glossary.json) | Definitions and eligibility rules. |
-| Table 3. ZuCo sensor AUCs and reporting sensitivity | 26 | [report_tables.py](scripts/report_tables.py), [reader_sensitivity.py](scripts/reader_sensitivity.py) | [3.tsv](results/tables/3.tsv), [S-1.tsv](results/tables/S-1.tsv), [equivalence.json](results/r4/equivalence.json), [chance_tests.json](results/zuco/chance_tests.json), [reader_sensitivity.json](results/zuco/reader_sensitivity.json) | Primary intervals are the named originals. The reduced population keeps the original fits. See also the configurations in the caption. |
-| Table 4. Material, reader and item generalization | 27 | [report_tables.py](scripts/report_tables.py), [onestop_practice.py](scripts/onestop_practice.py), [onestop_replay.py](scripts/onestop_replay.py) | [4.tsv](results/tables/4.tsv), [r2_results.json](results/r2/r2_results.json), [reader_sensitivity.json](results/zuco/reader_sensitivity.json), [practice.json](results/onestop/practice.json), [practice_reader_auc.json](results/onestop/practice_reader_auc.json) | Different test populations, feature sets and material keys. The combined-model interval in this table uses the new seed-zero analysis. |
-| Table 5. Configuration variability | 27 | [report_tables.py](scripts/report_tables.py), [reader_sensitivity.py](scripts/reader_sensitivity.py) | [5.tsv](results/tables/5.tsv), [variability.json](results/zuco/variability.json) | Population SD across seeds and across seed-averaged readers. |
-| Table 6. Saved page-level classifiers | 28 | [report_tables.py](scripts/report_tables.py), [audit_roamm_loso.py](scripts/audit_roamm_loso.py), [audit_roamm_temporal.py](scripts/audit_roamm_temporal.py), [audit_onestop.py](scripts/audit_onestop.py) | [6.tsv](results/tables/6.tsv), [roamm_loso_results.json](results/roamm/roamm_loso_results.json), [8.tsv](results/tables/8.tsv), [feature_census.json](results/roamm/feature_census.json) | Six fixed models share one Holm family. The temporal probe has a single seed. |
-| Table 7. Paired page-level controls | 29 | [report_tables.py](scripts/report_tables.py), [roamm_controls.py](scripts/roamm_controls.py), [roamm_fixed_refit.py](scripts/roamm_fixed_refit.py) | [7.tsv](results/tables/7.tsv), [controls.json](results/roamm/controls.json), [float_parse.json](results/roamm/float_parse.json), [fixed_gb_refit.json](results/roamm/fixed_gb_refit.json) | Two-sided paired signed-rank tests. Holm family of eight. |
-| Table 8. Temporal and pooled gaze comparisons | 30 | [report_tables.py](scripts/report_tables.py), [audit_roamm_temporal.py](scripts/audit_roamm_temporal.py), [audit_onestop.py](scripts/audit_onestop.py) | [8.tsv](results/tables/8.tsv), [feature_census.json](results/roamm/feature_census.json) | Single-seed temporal probes. OneStop reader partitions differ. |
-| Table 9. Workload-target dependence | 31 | [report_tables.py](scripts/report_tables.py), [workload_ladder.py](scripts/workload_ladder.py), [audit_l5_trivial_baseline.py](scripts/audit_l5_trivial_baseline.py), [audit_e1_circularity_strong.py](scripts/audit_e1_circularity_strong.py), [audit_l3_channel_disjoint.py](scripts/audit_l3_channel_disjoint.py) | [9.tsv](results/tables/9.tsv), [ladder.json](results/workload/ladder.json), [tempered.json](results/workload/tempered.json), [vanilla.json](results/workload/vanilla.json), [masked_mlp.json](results/workload/masked_mlp.json), [l5_results.json](results/l5_trivial/l5_results.json), [design.json](results/protocol/design.json) | Earlier joint-training answer labels. Learned and fitted-linear entries average within-reader correlations. Arithmetic entries pool rows. |
-| Table 10. Primary matched selection | 35 | [report_tables.py](scripts/report_tables.py), [audit_r5_online_burden.py](scripts/audit_r5_online_burden.py), [reader_sensitivity.py](scripts/reader_sensitivity.py), [interval_checks.py](scripts/interval_checks.py) | [10.tsv](results/tables/10.tsv), [online_burden.json](results/r5/online_burden.json), [reader_sensitivity.json](results/zuco/reader_sensitivity.json), [chance_tests.json](results/zuco/chance_tests.json), [independent_intervals.json](results/r5/independent_intervals.json) | Equal counts within reader. Original intervals retained. Includes a reporting-only reduced ZuCo row. |
-| Table 11. Transferred thresholds | 37 | [report_tables.py](scripts/report_tables.py), [audit_r5_online_burden.py](scripts/audit_r5_online_burden.py) | [11.tsv](results/tables/11.tsv), [online_burden.json](results/r5/online_burden.json) | Aggregate precision is conditional on selection. Each policy can select a different population. |
-| Table S-1. All ZuCo sensor configurations | 2 | [report_tables.py](scripts/report_tables.py), [reader_sensitivity.py](scripts/reader_sensitivity.py), [interval_checks.py](scripts/interval_checks.py) | [S-1.tsv](results/tables/S-1.tsv), [3.tsv](results/tables/3.tsv), [equivalence.json](results/r4/equivalence.json), [five_seed_summary.json](results/e6_wordgru_corrected/five_seed_summary.json), [interval_replay.json](results/zuco/interval_replay.json) | Threshold flag compares the named upper endpoint with 0.60. |
-| Table S-2. Fixed and nested ROAMM model means | 3 | [report_tables.py](scripts/report_tables.py), [roamm_controls.py](scripts/roamm_controls.py) | [S-2.tsv](results/tables/S-2.tsv), [controls.json](results/roamm/controls.json) | Each held-out reader receives equal weight. |
-| Table S-3. Origins of prediction and workload evidence | 5 | [report_tables.py](scripts/report_tables.py), [audit_labels_corrected.py](scripts/audit_labels_corrected.py), [check_results.py](scripts/check_results.py), [workload_ladder.py](scripts/workload_ladder.py), [audit_l5_trivial_baseline.py](scripts/audit_l5_trivial_baseline.py), [audit_e1_circularity_strong.py](scripts/audit_e1_circularity_strong.py), [audit_l3_channel_disjoint.py](scripts/audit_l3_channel_disjoint.py) | [S-3.tsv](results/tables/S-3.tsv), [corrected_labels.json](results/labels_corrected/corrected_labels.json), [accuracy_gate.json](results/labels_corrected/accuracy_gate.json), [ladder.json](results/workload/ladder.json), [tempered.json](results/workload/tempered.json), [vanilla.json](results/workload/vanilla.json), [masked_mlp.json](results/workload/masked_mlp.json), [l5_results.json](results/l5_trivial/l5_results.json), [design.json](results/protocol/design.json) | Descriptive inventory of saved and recomputed results and their label histories. |
-| Table S-4. Origins of selection and sensitivity evidence | 6 | [report_tables.py](scripts/report_tables.py), [audit_r5_online_burden.py](scripts/audit_r5_online_burden.py), [reader_sensitivity.py](scripts/reader_sensitivity.py) | [S-4.tsv](results/tables/S-4.tsv), [online_burden.json](results/r5/online_burden.json), [10.tsv](results/tables/10.tsv), [reader_sensitivity.json](results/zuco/reader_sensitivity.json), [chance_tests.json](results/zuco/chance_tests.json) | Descriptive inventory including unavailable records. |
-| Table S-5. Comparison-specific inclusion | 7 | [report_tables.py](scripts/report_tables.py), [check_results.py](scripts/check_results.py) | [S-5.tsv](results/tables/S-5.tsv), [practice.json](results/onestop/practice.json), [feature_census.json](results/roamm/feature_census.json) | Counts follow from labels, class counts and complete scoring. Evaluator trial masks are unavailable. |
-| Table S-6. Six ratio-dependent refits | 9 | [report_tables.py](scripts/report_tables.py), [roamm_ratio_sensitivity.py](scripts/roamm_ratio_sensitivity.py) | [S-6.tsv](results/tables/S-6.tsv), [ratio_floor.json](results/roamm/ratio_floor.json), [feature_census.json](results/roamm/feature_census.json) | Frozen and unfloored columns. The reader change is unfloored minus frozen. |
-| Table S-7. Paired contrasts under both ratio definitions | 10 | [report_tables.py](scripts/report_tables.py), [roamm_ratio_sensitivity.py](scripts/roamm_ratio_sensitivity.py), [roamm_controls.py](scripts/roamm_controls.py) | [S-7.tsv](results/tables/S-7.tsv), [ratio_floor.json](results/roamm/ratio_floor.json), [feature_census.json](results/roamm/feature_census.json), [controls.json](results/roamm/controls.json) | Same planned eight-contrast Holm family within each definition. |
-| Table S-8. Neural chance tests in two reporting populations | 12 | [report_tables.py](scripts/report_tables.py), [reader_sensitivity.py](scripts/reader_sensitivity.py) | [S-8.tsv](results/tables/S-8.tsv), [chance_tests.json](results/zuco/chance_tests.json) | Unadjusted reader-level signed-rank tests, then Holm across seven reduced-population tests. |
-| Table S-9. OneStop short-key and corrected estimates | 14 | [report_tables.py](scripts/report_tables.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-9.tsv](results/tables/S-9.tsv), [item_keys.json](results/onestop/item_keys.json), [onestop_short_key.json](results/superseded/onestop_short_key.json) | Full-version and level-pooled contracts each compared with the earlier key. |
-| Table S-10. Item-key test and threshold decisions | 15 | [report_tables.py](scripts/report_tables.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-10.tsv](results/tables/S-10.tsv), [item_keys.json](results/onestop/item_keys.json), [onestop_short_key.json](results/superseded/onestop_short_key.json) | Raw signed-rank decision and interval sign have different meanings. No Holm family here. |
-| Table S-11. Paragraph identities per earlier key | 16 | [report_tables.py](scripts/report_tables.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-11.tsv](results/tables/S-11.tsv), [item_keys.json](results/onestop/item_keys.json), [onestop_short_key.json](results/superseded/onestop_short_key.json) | Count distinct identities in each grouping. |
-| Table S-12. Overlap for earlier item-grouped folds | 16 | [report_tables.py](scripts/report_tables.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-12.tsv](results/tables/S-12.tsv), [item_keys.json](results/onestop/item_keys.json), [onestop_short_key.json](results/superseded/onestop_short_key.json) | Short-key folds. The primary full-key cross-level diagnostic is a different join. |
-| Table S-13. OneStop with and without practice | 18 | [report_tables.py](scripts/report_tables.py), [onestop_practice.py](scripts/onestop_practice.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-13.tsv](results/tables/S-13.tsv), [practice.json](results/onestop/practice.json), [practice_reader_auc.json](results/onestop/practice_reader_auc.json) | Same preprocessing and folds procedure. No practice-excluded temporal fit. |
-| Table S-14. Changes after practice exclusion | 19 | [report_tables.py](scripts/report_tables.py), [onestop_practice.py](scripts/onestop_practice.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-14.tsv](results/tables/S-14.tsv), [practice.json](results/onestop/practice.json), [practice_reader_auc.json](results/onestop/practice_reader_auc.json) | Differences of point estimates, with descriptive changes in decisions. No shift test. |
+| Participant characteristics (unnumbered) | 8–9 | [report_tables.py](scripts/report_tables.py), [participant_characteristics.py](scripts/participant_characteristics.py) | [cohorts.tsv](results/superseded/roamm_position_key/tables/cohorts.tsv), [derived.json](results/cohorts/derived.json), [release.json](results/cohorts/release.json) | Aggregate re-extraction for the OneStop subset and ROAMM metadata. ZuCo and the full OneStop release use published cohort descriptions. |
+| Table 1. Corpus units, counts and correctness | 10 | [report_tables.py](scripts/report_tables.py), [check_results.py](scripts/check_results.py), [audit_labels_corrected.py](scripts/audit_labels_corrected.py), [audit_roamm_assemble.py](scripts/audit_roamm_assemble.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [1.tsv](results/superseded/roamm_position_key/tables/1.tsv), [corrected_labels.json](results/labels_corrected/corrected_labels.json), [accuracy_gate.json](results/labels_corrected/accuracy_gate.json), [label_audit.json](results/roamm/label_audit.json), [item_keys.json](results/onestop/item_keys.json) | Different label checks across corpora. |
+| Table 2. Operational glossary | 16 | [report_tables.py](scripts/report_tables.py) | [2.tsv](results/superseded/roamm_position_key/tables/2.tsv), [design.json](results/superseded/roamm_position_key/protocol/design.json), [glossary.json](results/superseded/roamm_position_key/protocol/glossary.json) | Definitions and eligibility rules. |
+| Table 3. ZuCo sensor AUCs and reporting sensitivity | 26 | [report_tables.py](scripts/report_tables.py), [reader_sensitivity.py](scripts/reader_sensitivity.py) | [3.tsv](results/superseded/roamm_position_key/tables/3.tsv), [S-1.tsv](results/superseded/roamm_position_key/tables/S-1.tsv), [equivalence.json](results/superseded/roamm_position_key/r4/equivalence.json), [chance_tests.json](results/zuco/chance_tests.json), [reader_sensitivity.json](results/superseded/roamm_position_key/zuco/reader_sensitivity.json) | Primary intervals are the named originals. The reduced population keeps the original fits. See also the configurations in the caption. |
+| Table 4. Material, reader and item generalization | 27 | [report_tables.py](scripts/report_tables.py), [onestop_practice.py](scripts/onestop_practice.py), [onestop_replay.py](scripts/onestop_replay.py) | [4.tsv](results/superseded/roamm_position_key/tables/4.tsv), [r2_results.json](results/superseded/roamm_position_key/r2/r2_results.json), [reader_sensitivity.json](results/superseded/roamm_position_key/zuco/reader_sensitivity.json), [practice.json](results/onestop/practice.json), [practice_reader_auc.json](results/onestop/practice_reader_auc.json) | Different test populations, feature sets and material keys. The combined-model interval in this table uses the new seed-zero analysis. |
+| Table 5. Configuration variability | 27 | [report_tables.py](scripts/report_tables.py), [reader_sensitivity.py](scripts/reader_sensitivity.py) | [5.tsv](results/superseded/roamm_position_key/tables/5.tsv), [variability.json](results/zuco/variability.json) | Population SD across seeds and across seed-averaged readers. |
+| Table 6. Saved page-level classifiers | 28 | [report_tables.py](scripts/report_tables.py), [audit_roamm_loso.py](scripts/audit_roamm_loso.py), [audit_roamm_temporal.py](scripts/audit_roamm_temporal.py), [audit_onestop.py](scripts/audit_onestop.py) | [6.tsv](results/superseded/roamm_position_key/tables/6.tsv), [roamm_loso_results.json](results/roamm/roamm_loso_results.json), [8.tsv](results/superseded/roamm_position_key/tables/8.tsv), [feature_census.json](results/roamm/feature_census.json) | Six fixed models share one Holm family. The temporal probe has a single seed. |
+| Table 7. Paired page-level controls | 29 | [report_tables.py](scripts/report_tables.py), [roamm_controls.py](scripts/roamm_controls.py), [roamm_fixed_refit.py](scripts/roamm_fixed_refit.py) | [7.tsv](results/superseded/roamm_position_key/tables/7.tsv), [controls.json](results/superseded/roamm_position_key/roamm/controls.json), [float_parse.json](results/roamm/float_parse.json), [fixed_gb_refit.json](results/roamm/fixed_gb_refit.json) | Two-sided paired signed-rank tests. Holm family of eight. |
+| Table 8. Temporal and pooled gaze comparisons | 30 | [report_tables.py](scripts/report_tables.py), [audit_roamm_temporal.py](scripts/audit_roamm_temporal.py), [audit_onestop.py](scripts/audit_onestop.py) | [8.tsv](results/superseded/roamm_position_key/tables/8.tsv), [feature_census.json](results/roamm/feature_census.json) | Single-seed temporal probes. OneStop reader partitions differ. |
+| Table 9. Workload-target dependence | 31 | [report_tables.py](scripts/report_tables.py), [workload_ladder.py](scripts/workload_ladder.py), [audit_l5_trivial_baseline.py](scripts/audit_l5_trivial_baseline.py), [audit_e1_circularity_strong.py](scripts/audit_e1_circularity_strong.py), [audit_l3_channel_disjoint.py](scripts/audit_l3_channel_disjoint.py) | [9.tsv](results/superseded/roamm_position_key/tables/9.tsv), [ladder.json](results/workload/ladder.json), [tempered.json](results/workload/tempered.json), [vanilla.json](results/workload/vanilla.json), [masked_mlp.json](results/workload/masked_mlp.json), [l5_results.json](results/l5_trivial/l5_results.json), [design.json](results/superseded/roamm_position_key/protocol/design.json) | Earlier joint-training answer labels. Learned and fitted-linear entries average within-reader correlations. Arithmetic entries pool rows. |
+| Table 10. Primary matched selection | 35 | [report_tables.py](scripts/report_tables.py), [audit_r5_online_burden.py](scripts/audit_r5_online_burden.py), [reader_sensitivity.py](scripts/reader_sensitivity.py), [interval_checks.py](scripts/interval_checks.py) | [10.tsv](results/superseded/roamm_position_key/tables/10.tsv), [online_burden.json](results/superseded/roamm_position_key/r5/online_burden.json), [reader_sensitivity.json](results/superseded/roamm_position_key/zuco/reader_sensitivity.json), [chance_tests.json](results/zuco/chance_tests.json), [independent_intervals.json](results/superseded/roamm_position_key/r5/independent_intervals.json) | Equal counts within reader. Original intervals retained. Includes a reporting-only reduced ZuCo row. |
+| Table 11. Transferred thresholds | 37 | [report_tables.py](scripts/report_tables.py), [audit_r5_online_burden.py](scripts/audit_r5_online_burden.py) | [11.tsv](results/superseded/roamm_position_key/tables/11.tsv), [online_burden.json](results/superseded/roamm_position_key/r5/online_burden.json) | Aggregate precision is conditional on selection. Each policy can select a different population. |
+| Table S-1. All ZuCo sensor configurations | 2 | [report_tables.py](scripts/report_tables.py), [reader_sensitivity.py](scripts/reader_sensitivity.py), [interval_checks.py](scripts/interval_checks.py) | [S-1.tsv](results/superseded/roamm_position_key/tables/S-1.tsv), [3.tsv](results/superseded/roamm_position_key/tables/3.tsv), [equivalence.json](results/superseded/roamm_position_key/r4/equivalence.json), [five_seed_summary.json](results/e6_wordgru_corrected/five_seed_summary.json), [interval_replay.json](results/zuco/interval_replay.json) | Threshold flag compares the named upper endpoint with 0.60. |
+| Table S-2. Fixed and nested ROAMM model means | 3 | [report_tables.py](scripts/report_tables.py), [roamm_controls.py](scripts/roamm_controls.py) | [S-2.tsv](results/superseded/roamm_position_key/tables/S-2.tsv), [controls.json](results/superseded/roamm_position_key/roamm/controls.json) | Each held-out reader receives equal weight. |
+| Table S-3. Origins of prediction and workload evidence | 5 | [report_tables.py](scripts/report_tables.py), [audit_labels_corrected.py](scripts/audit_labels_corrected.py), [check_results.py](scripts/check_results.py), [workload_ladder.py](scripts/workload_ladder.py), [audit_l5_trivial_baseline.py](scripts/audit_l5_trivial_baseline.py), [audit_e1_circularity_strong.py](scripts/audit_e1_circularity_strong.py), [audit_l3_channel_disjoint.py](scripts/audit_l3_channel_disjoint.py) | [S-3.tsv](results/superseded/roamm_position_key/tables/S-3.tsv), [corrected_labels.json](results/labels_corrected/corrected_labels.json), [accuracy_gate.json](results/labels_corrected/accuracy_gate.json), [ladder.json](results/workload/ladder.json), [tempered.json](results/workload/tempered.json), [vanilla.json](results/workload/vanilla.json), [masked_mlp.json](results/workload/masked_mlp.json), [l5_results.json](results/l5_trivial/l5_results.json), [design.json](results/superseded/roamm_position_key/protocol/design.json) | Descriptive inventory of saved and recomputed results and their label histories. |
+| Table S-4. Origins of selection and sensitivity evidence | 6 | [report_tables.py](scripts/report_tables.py), [audit_r5_online_burden.py](scripts/audit_r5_online_burden.py), [reader_sensitivity.py](scripts/reader_sensitivity.py) | [S-4.tsv](results/superseded/roamm_position_key/tables/S-4.tsv), [online_burden.json](results/superseded/roamm_position_key/r5/online_burden.json), [10.tsv](results/superseded/roamm_position_key/tables/10.tsv), [reader_sensitivity.json](results/superseded/roamm_position_key/zuco/reader_sensitivity.json), [chance_tests.json](results/zuco/chance_tests.json) | Descriptive inventory including unavailable records. |
+| Table S-5. Comparison-specific inclusion | 7 | [report_tables.py](scripts/report_tables.py), [check_results.py](scripts/check_results.py) | [S-5.tsv](results/superseded/roamm_position_key/tables/S-5.tsv), [practice.json](results/onestop/practice.json), [feature_census.json](results/roamm/feature_census.json) | Counts follow from labels, class counts and complete scoring. Evaluator trial masks are unavailable. |
+| Table S-6. Six ratio-dependent refits | 9 | [report_tables.py](scripts/report_tables.py), [roamm_ratio_sensitivity.py](scripts/roamm_ratio_sensitivity.py) | [S-6.tsv](results/superseded/roamm_position_key/tables/S-6.tsv), [ratio_floor.json](results/superseded/roamm_position_key/roamm/ratio_floor.json), [feature_census.json](results/roamm/feature_census.json) | Frozen and unfloored columns. The reader change is unfloored minus frozen. |
+| Table S-7. Paired contrasts under both ratio definitions | 10 | [report_tables.py](scripts/report_tables.py), [roamm_ratio_sensitivity.py](scripts/roamm_ratio_sensitivity.py), [roamm_controls.py](scripts/roamm_controls.py) | [S-7.tsv](results/superseded/roamm_position_key/tables/S-7.tsv), [ratio_floor.json](results/superseded/roamm_position_key/roamm/ratio_floor.json), [feature_census.json](results/roamm/feature_census.json), [controls.json](results/superseded/roamm_position_key/roamm/controls.json) | Same planned eight-contrast Holm family within each definition. |
+| Table S-8. Neural chance tests in two reporting populations | 12 | [report_tables.py](scripts/report_tables.py), [reader_sensitivity.py](scripts/reader_sensitivity.py) | [S-8.tsv](results/superseded/roamm_position_key/tables/S-8.tsv), [chance_tests.json](results/zuco/chance_tests.json) | Unadjusted reader-level signed-rank tests, then Holm across seven reduced-population tests. |
+| Table S-9. OneStop short-key and corrected estimates | 14 | [report_tables.py](scripts/report_tables.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-9.tsv](results/superseded/roamm_position_key/tables/S-9.tsv), [item_keys.json](results/onestop/item_keys.json), [onestop_short_key.json](results/superseded/onestop_short_key.json) | Full-version and level-pooled contracts each compared with the earlier key. |
+| Table S-10. Item-key test and threshold decisions | 15 | [report_tables.py](scripts/report_tables.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-10.tsv](results/superseded/roamm_position_key/tables/S-10.tsv), [item_keys.json](results/onestop/item_keys.json), [onestop_short_key.json](results/superseded/onestop_short_key.json) | Raw signed-rank decision and interval sign have different meanings. No Holm family here. |
+| Table S-11. Paragraph identities per earlier key | 16 | [report_tables.py](scripts/report_tables.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-11.tsv](results/superseded/roamm_position_key/tables/S-11.tsv), [item_keys.json](results/onestop/item_keys.json), [onestop_short_key.json](results/superseded/onestop_short_key.json) | Count distinct identities in each grouping. |
+| Table S-12. Overlap for earlier item-grouped folds | 16 | [report_tables.py](scripts/report_tables.py), [onestop_item_keys.py](scripts/onestop_item_keys.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-12.tsv](results/superseded/roamm_position_key/tables/S-12.tsv), [item_keys.json](results/onestop/item_keys.json), [onestop_short_key.json](results/superseded/onestop_short_key.json) | Short-key folds. The primary full-key cross-level diagnostic is a different join. |
+| Table S-13. OneStop with and without practice | 18 | [report_tables.py](scripts/report_tables.py), [onestop_practice.py](scripts/onestop_practice.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-13.tsv](results/superseded/roamm_position_key/tables/S-13.tsv), [practice.json](results/onestop/practice.json), [practice_reader_auc.json](results/onestop/practice_reader_auc.json) | Same preprocessing and folds procedure. No practice-excluded temporal fit. |
+| Table S-14. Changes after practice exclusion | 19 | [report_tables.py](scripts/report_tables.py), [onestop_practice.py](scripts/onestop_practice.py), [onestop_replay.py](scripts/onestop_replay.py) | [S-14.tsv](results/superseded/roamm_position_key/tables/S-14.tsv), [practice.json](results/onestop/practice.json), [practice_reader_auc.json](results/onestop/practice_reader_auc.json) | Differences of point estimates, with descriptive changes in decisions. No shift test. |
 
-## Figures
+### Earlier figures
 
 | Paper element | Main PDF page | Drawing code | Delivered image | Plot values and supporting records |
 |---|---|---|---|---|
-| Figure 1. Study design | 20–21 | [generate_figures.py](scripts/generate_figures.py) | [fig1.png](fig1.png) | [figure_values.json](results/plots/figure_values.json), [1.tsv](results/tables/1.tsv), [item_keys.json](results/onestop/item_keys.json), [practice.json](results/onestop/practice.json), [practice_reader_auc.json](results/onestop/practice_reader_auc.json) |
-| Figure 2. Absolute AUC and paired model differences | 23–25 | [generate_figures.py](scripts/generate_figures.py) | [fig2_evidence.png](figures/fig2_evidence.png) · [Panel a](figures/fig2_evidence_a.png) · [Panel b](figures/fig2_evidence_b.png) | [figure_values.json](results/plots/figure_values.json), [reader_sensitivity.json](results/zuco/reader_sensitivity.json) |
-| Figure 3. EEG workload-target ladder | 32 | [generate_figures.py](scripts/generate_figures.py) | [fig3_ladder.png](figures/fig3_ladder.png) | [figure_values.json](results/plots/figure_values.json), [ladder.json](results/workload/ladder.json), [tempered.json](results/workload/tempered.json), [vanilla.json](results/workload/vanilla.json), [masked_mlp.json](results/workload/masked_mlp.json), [l5_results.json](results/l5_trivial/l5_results.json), [design.json](results/protocol/design.json) |
-| Figure 4. Retrospective matched-count selection | 33–34 | [generate_figures.py](scripts/generate_figures.py) | [fig4_prompting.png](figures/fig4_prompting.png) | [prompting_values.json](results/plots/prompting_values.json), [online_burden.json](results/r5/online_burden.json), [10.tsv](results/tables/10.tsv) |
+| Figure 1. Study design | 20–21 | [generate_figures.py](scripts/generate_figures.py) | [fig1.png](results/superseded/roamm_position_key/fig1.png) | [figure_values.json](results/superseded/roamm_position_key/plots/figure_values.json), [1.tsv](results/superseded/roamm_position_key/tables/1.tsv), [item_keys.json](results/onestop/item_keys.json), [practice.json](results/onestop/practice.json), [practice_reader_auc.json](results/onestop/practice_reader_auc.json) |
+| Figure 2. Absolute AUC and paired model differences | 23–25 | [generate_figures.py](scripts/generate_figures.py) | [fig2_evidence.png](results/superseded/roamm_position_key/figures/fig2_evidence.png) · [Panel a](results/superseded/roamm_position_key/figures/fig2_evidence_a.png) · [Panel b](results/superseded/roamm_position_key/figures/fig2_evidence_b.png) | [figure_values.json](results/superseded/roamm_position_key/plots/figure_values.json), [reader_sensitivity.json](results/superseded/roamm_position_key/zuco/reader_sensitivity.json) |
+| Figure 3. EEG workload-target ladder | 32 | [generate_figures.py](scripts/generate_figures.py) | [fig3_ladder.png](results/superseded/roamm_position_key/figures/fig3_ladder.png) | [figure_values.json](results/superseded/roamm_position_key/plots/figure_values.json), [ladder.json](results/workload/ladder.json), [tempered.json](results/workload/tempered.json), [vanilla.json](results/workload/vanilla.json), [masked_mlp.json](results/workload/masked_mlp.json), [l5_results.json](results/l5_trivial/l5_results.json), [design.json](results/superseded/roamm_position_key/protocol/design.json) |
+| Figure 4. Retrospective matched-count selection | 33–34 | [generate_figures.py](scripts/generate_figures.py) | [fig4_prompting.png](results/superseded/roamm_position_key/figures/fig4_prompting.png) | [prompting_values.json](results/superseded/roamm_position_key/plots/prompting_values.json), [online_burden.json](results/superseded/roamm_position_key/r5/online_burden.json), [10.tsv](results/superseded/roamm_position_key/tables/10.tsv) |
 
-## Equation
+### Earlier equation
 
 | Paper element | Main PDF page | Implementation | Parameters and result |
 |---|---|---|---|
-| Equation 1. Mean of guarded channel-wise theta/alpha ratios | 15 | [Workload target loader](src/neurobelief/data/zuco_loader.py) and [arithmetic and linear controls](scripts/audit_l5_trivial_baseline.py) | [Target and arithmetic guards](results/protocol/design.json) and [pooled and reader-level results](results/l5_trivial/l5_results.json) |
+| Equation 1. Mean of guarded channel-wise theta/alpha ratios | 15 | [Workload target loader](src/neurobelief/data/zuco_loader.py) and [arithmetic and linear controls](scripts/audit_l5_trivial_baseline.py) | [Target and arithmetic guards](results/superseded/roamm_position_key/protocol/design.json) and [pooled and reader-level results](results/l5_trivial/l5_results.json) |
 
-## Reading and running the analyses
+### Running the earlier analyses
 
 The paper defines an item as material shared by readers. A trial is one reader’s response to that item. All paths below are relative to the repository root. The examples use system Python.
 
 ```sh
-./scripts/check_results.py
-python3 scripts/report_tables.py 3
-python3 scripts/report_tables.py S-7
-python3 scripts/generate_figures.py fig2
+./scripts/check_results.py --historical
+python3 scripts/report_tables.py --historical 3
+python3 scripts/report_tables.py --historical S-7
+python3 scripts/generate_figures.py --historical fig2
 python3 scripts/reader_sensitivity.py
 python3 scripts/workload_ladder.py
 python3 scripts/onestop_replay.py
@@ -73,11 +141,11 @@ The two ROAMM control commands recalculate the eight paired contrasts from archi
 | Input from corpus provider | Placement and sequence | Historical replay limit |
 |---|---|---|
 | ZuCo task materials, natural-reading matrices and answers, and the released pooled gaze feature files | Put the matrices, answers and task CSV files in `data/raw/zuco_raw/{NR,answers,task_materials}/`, respectively, and the gaze files in `data/raw/zuco_data/features/features/`. Run `python3 scripts/cache_zuco.py` and `python3 scripts/audit_labels_corrected.py` before `python3 scripts/audit_r1_sklearn.py` or, for example, `python3 scripts/audit_r1_neural.py tempered 42 cpu`. For the workload fits use `audit_e1_circularity_strong.py tempered cpu` (add `--full` to retain ratios) or `audit_l3_channel_disjoint.py tempered cpu` from the scripts directory. The download helpers document provider file identifiers. The loader requires h5py, SciPy, NumPy and PyTorch. | Reported answer scores and fold metrics are archived. Exact historical checkpoints and the YMS gaze LR trial vector are unavailable. |
-| ROAMM synchronized reading data and reading metadata | Place the synchronized files under `data/raw/roamm/synced/` and the metadata at `data/raw/roamm/reading_metadata.csv`. Run `scripts/audit_roamm_assemble.py` to rebuild page features. The fixation extraction and sequence training stages are in `scripts/audit_roamm_temporal.py`. The archived page CSV already supports the fixed and nested models. | The shared (run, page) identity is an analysis assumption. The release does not establish a per-reader run-to-text mapping. |
+| ROAMM synchronized reading data and reading metadata | Place the synchronized files under `data/raw/roamm/synced/` and the metadata at `data/raw/roamm/reading_metadata.csv`. Run `scripts/audit_roamm_assemble.py` to rebuild page features. The fixation extraction and sequence training stages are in `scripts/audit_roamm_temporal.py`. The archived page CSV already supports the fixed and nested models. | These scripts use the earlier position key. The behavioral derivative supplies article identity for the corrected analysis above. |
 | OneStop ordinary-reading word interest-area report | Place `ia_Paragraph_ordinary.csv` under `data/raw/onestop/`. Run `scripts/onestop_item_keys.py` or `scripts/onestop_practice.py`. Both accept an explicit CSV or single-member ZIP path. The original pooled and sequence analysis is in `scripts/audit_onestop.py` and its parquet stage needs a pandas parquet engine. | No temporal fit with practice excluded. The held-out-text comparison with levels pooled was run on the retained-practice population only. |
 | Participant metadata | Give `scripts/participant_characteristics.py` the OneStop questionnaire and session directory with `--onestop`, and the released ROAMM participants TSV with `--roamm`. The full-cohort descriptions in the table come from the cited corpus publications. | Only aggregates of demographics are distributed. |
 
-## Numerical concordance
+### Earlier numerical concordance
 
 Each entry identifies a printed quantity by source line and, for table cells, row and column. M denotes the main article and S the additional file. Main source line numbers are shared by the compact and line-numbered sources. Figure entries also cover quantities represented by markers, their bounds and individual reader points. Values in a row with multiple source records follow the analysis and population identified by the paper element. The code links below open in this tree.
 
@@ -2423,23 +2491,23 @@ The concordance covers analytical quantities, protocol settings, release descrip
 | Figure 4 · zuco · gaze_plus_difficulty · YTL | 0.6 | [generate_figures.py][d68] | [prompting_values.json][d79] |
 
 [d1]: scripts/report_tables.py
-[d2]: results/protocol/design.json
+[d2]: results/superseded/roamm_position_key/protocol/design.json
 [d3]: scripts/check_results.py
-[d4]: results/tables/1.tsv
+[d4]: results/superseded/roamm_position_key/tables/1.tsv
 [d5]: scripts/audit_r4_equivalence.py
-[d6]: results/r4/equivalence.json
+[d6]: results/superseded/roamm_position_key/r4/equivalence.json
 [d7]: scripts/audit_r2_content_item.py
-[d8]: results/r2/r2_results.json
-[d9]: results/tables/4.tsv
+[d8]: results/superseded/roamm_position_key/r2/r2_results.json
+[d9]: results/superseded/roamm_position_key/tables/4.tsv
 [d10]: scripts/reader_sensitivity.py
 [d11]: scripts/interval_checks.py
 [d12]: results/e6_wordgru_corrected/five_seed_summary.json
 [d13]: results/zuco/interval_replay.json
-[d14]: results/protocol/glossary.json
-[d15]: results/tables/3.tsv
-[d16]: results/tables/S-1.tsv
+[d14]: results/superseded/roamm_position_key/protocol/glossary.json
+[d15]: results/superseded/roamm_position_key/tables/3.tsv
+[d16]: results/superseded/roamm_position_key/tables/S-1.tsv
 [d17]: scripts/roamm_controls.py
-[d18]: results/roamm/controls.json
+[d18]: results/superseded/roamm_position_key/roamm/controls.json
 [d19]: scripts/workload_ladder.py
 [d20]: scripts/audit_l5_trivial_baseline.py
 [d21]: scripts/audit_e1_circularity_strong.py
@@ -2450,8 +2518,8 @@ The concordance covers analytical quantities, protocol settings, release descrip
 [d26]: results/workload/masked_mlp.json
 [d27]: results/l5_trivial/l5_results.json
 [d28]: scripts/audit_r5_online_burden.py
-[d29]: results/r5/online_burden.json
-[d30]: results/tables/10.tsv
+[d29]: results/superseded/roamm_position_key/r5/online_burden.json
+[d30]: results/superseded/roamm_position_key/tables/10.tsv
 [d31]: scripts/onestop_item_keys.py
 [d32]: scripts/onestop_replay.py
 [d33]: results/onestop/item_keys.json
@@ -2463,17 +2531,17 @@ The concordance covers analytical quantities, protocol settings, release descrip
 [d39]: scripts/participant_characteristics.py
 [d40]: results/cohorts/derived.json
 [d41]: results/cohorts/release.json
-[d42]: results/tables/cohorts.tsv
+[d42]: results/superseded/roamm_position_key/tables/cohorts.tsv
 [d43]: scripts/audit_labels_corrected.py
 [d44]: results/labels_corrected/corrected_labels.json
 [d45]: results/labels_corrected/accuracy_gate.json
 [d46]: results/roamm/label_audit.json
-[d47]: results/zuco/reader_sensitivity.json
+[d47]: results/superseded/roamm_position_key/zuco/reader_sensitivity.json
 [d48]: scripts/worked_examples.py
 [d49]: scripts/audit_r1_sklearn.py
 [d50]: scripts/audit_r1_neural.py
 [d51]: results/r1/sklearn.json
-[d52]: results/tables/S-5.tsv
+[d52]: results/superseded/roamm_position_key/tables/S-5.tsv
 [d53]: results/roamm/feature_census.json
 [d54]: scripts/roamm_fixed_refit.py
 [d55]: results/roamm/float_parse.json
@@ -2481,38 +2549,38 @@ The concordance covers analytical quantities, protocol settings, release descrip
 [d57]: results/zuco/gaze_coverage.json
 [d58]: results/zuco/chance_tests.json
 [d59]: scripts/roamm_ratio_sensitivity.py
-[d60]: results/roamm/ratio_floor.json
+[d60]: results/superseded/roamm_position_key/roamm/ratio_floor.json
 [d61]: scripts/audit_roamm_temporal.py
 [d62]: scripts/audit_onestop.py
-[d63]: results/tables/8.tsv
-[d64]: results/tables/2.tsv
-[d65]: results/tables/11.tsv
+[d63]: results/superseded/roamm_position_key/tables/8.tsv
+[d64]: results/superseded/roamm_position_key/tables/2.tsv
+[d65]: results/superseded/roamm_position_key/tables/11.tsv
 [d66]: scripts/audit_roamm_loso.py
 [d67]: results/roamm/roamm_loso_results.json
 [d68]: scripts/generate_figures.py
-[d69]: results/plots/figure_values.json
+[d69]: results/superseded/roamm_position_key/plots/figure_values.json
 [d70]: results/zuco/variability.json
-[d71]: results/tables/5.tsv
-[d72]: results/tables/6.tsv
-[d73]: results/tables/7.tsv
+[d71]: results/superseded/roamm_position_key/tables/5.tsv
+[d72]: results/superseded/roamm_position_key/tables/6.tsv
+[d73]: results/superseded/roamm_position_key/tables/7.tsv
 [d74]: results/superseded/onestop_short_key.json
 [d75]: results/onestop/overlap.json
 [d76]: results/onestop/version_counts.json
-[d77]: results/tables/9.tsv
-[d78]: results/r5/independent_intervals.json
-[d79]: results/plots/prompting_values.json
+[d77]: results/superseded/roamm_position_key/tables/9.tsv
+[d78]: results/superseded/roamm_position_key/r5/independent_intervals.json
+[d79]: results/superseded/roamm_position_key/plots/prompting_values.json
 [d80]: scripts/audit_diagnostics_corrected.py
 [d81]: results/diagnostics_corrected/diagnostics.json
 [d82]: results/diagnostics_corrected/paired_tests.json
-[d83]: results/tables/S-2.tsv
-[d84]: results/tables/S-3.tsv
-[d85]: results/tables/S-4.tsv
-[d86]: results/tables/S-6.tsv
-[d87]: results/tables/S-7.tsv
-[d88]: results/tables/S-8.tsv
-[d89]: results/tables/S-9.tsv
-[d90]: results/tables/S-10.tsv
-[d91]: results/tables/S-11.tsv
-[d92]: results/tables/S-12.tsv
-[d93]: results/tables/S-13.tsv
-[d94]: results/tables/S-14.tsv
+[d83]: results/superseded/roamm_position_key/tables/S-2.tsv
+[d84]: results/superseded/roamm_position_key/tables/S-3.tsv
+[d85]: results/superseded/roamm_position_key/tables/S-4.tsv
+[d86]: results/superseded/roamm_position_key/tables/S-6.tsv
+[d87]: results/superseded/roamm_position_key/tables/S-7.tsv
+[d88]: results/superseded/roamm_position_key/tables/S-8.tsv
+[d89]: results/superseded/roamm_position_key/tables/S-9.tsv
+[d90]: results/superseded/roamm_position_key/tables/S-10.tsv
+[d91]: results/superseded/roamm_position_key/tables/S-11.tsv
+[d92]: results/superseded/roamm_position_key/tables/S-12.tsv
+[d93]: results/superseded/roamm_position_key/tables/S-13.tsv
+[d94]: results/superseded/roamm_position_key/tables/S-14.tsv

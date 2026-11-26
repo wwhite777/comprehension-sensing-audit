@@ -14,7 +14,7 @@ from sklearn.model_selection import GroupKFold
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-from archive_paths import RESULTS, read_result, write_result
+from archive_paths import RESULTS, read_archived_result as read_result, write_result
 
 GAZE = ["n_fix", "mean_fix_dur", "mean_pupil", "n_sacc", "mean_sacc_amp",
         "mean_sacc_vpeak", "n_blink", "page_dur", "fix_per_sec"]

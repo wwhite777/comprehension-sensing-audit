@@ -1,15 +1,15 @@
-corpus	predictor_or_contrast	estimate	ci_low	ci_high	p
-ZuCo	item_difficulty_baseline	0.6992957429226251			1.52587890625e-05
-ZuCo	sentence_length_baseline	0.6174798055849136			0.0182342529296875
-ZuCo	word_gru	0.5629686156144642			0.1083831787109375
-ZuCo	word_gru_observed_gaze	0.5617581376882235	0.4893940508148602	0.6366934499866254	
-ROAMM	difficulty_baseline	0.530843644561532			0.07803060091171674
-ROAMM	gaze_lr	0.579248769930704			2.1235524627627456e-06
-ROAMM	gaze_plus_difficulty	0.5697864855476866	0.5411129141812117	0.6012724236374771	
-ROAMM	combined_minus_difficulty	0.03894284098615466			0.0017728529220448763
-OneStop	difficulty_baseline_readerCV	0.6441012258891636	0.6284202022542353	0.6599402261319909	1.3686317695254976e-28
-OneStop	gaze_readerCV	0.533485802827951	0.5178426750943795	0.5487403439386067	3.631407612486543e-05
-OneStop	pooled_gb	0.5113813835144492	0.49657886245541705	0.5263335917962493	0.17827231965675217
-OneStop	gaze_itemgrouped	0.5264244633455192	0.5106988066551769	0.5419098937059718	0.0006382761623281779
-OneStop	gaze_itemgrouped_without_practice	0.5161543457708889	0.4986864424573695	0.5334381383642486	0.11461919681552453
-OneStop	gaze_vs_difficulty_paired	-0.11061542306121268	-0.1321014024430814	-0.0898203141282809	6.610370593777697e-17
+Corpus	Predictor	AUC / Δ	p
+ZuCo	item difficulty (no sensors)	0.699	<.001
+ZuCo	sentence length only	0.617	0.018
+ZuCo	best sensing model (word-sequence GRU), 18 readers	0.563	0.108
+ZuCo	same gaze GRU, 16-reader sensitivity [95% CI]	0.562 [0.489, 0.637]	—
+ROAMM	item difficulty	0.725	<.001
+ROAMM	gaze	0.579	<.001
+ROAMM	gaze + difficulty AUC [95% CI]	0.723 [0.704, 0.742]	—
+ROAMM	gaze+difficulty - difficulty	-0.002	0.825
+OneStop	full-key item difficulty [95% CI]	0.644 [0.628, 0.660]	<.001
+OneStop	gaze (reader-grouped)	0.533	<.001
+OneStop	pooled gaze GB, reader-grouped [95% CI]	0.511 [0.497, 0.526]	0.178
+OneStop	gaze (full-key item holdout) [95% CI]	0.526 [0.511, 0.542]	0.0006
+OneStop	same split, practice trials excluded	0.516 [0.499, 0.533]	0.115
+OneStop	paired gaze minus full-key difficulty	-0.111 [-0.132, -0.090]	<.001

@@ -1,8 +1,8 @@
-key	identities_per_old_label	number_of_old_labels
-with_level	2	8
-with_level	3	2
-with_level	4	11
-with_level	6	44
-without_level	1	8
-without_level	2	11
-without_level	3	46
+Identity definition	Identities per label	Number of labels
+With level	2	8
+With level	3	2
+With level	4	11
+With level	6	44
+Without level	1	8
+Without level	2	11
+Without level	3	46

@@ -1,15 +1,15 @@
-population	metric	estimate	low	high	p_raw	interval_sign	threshold_class	reject_raw
-unique_with_practice	difficulty_baseline_readerCV	0.6441012258891636	0.6284202022542353	0.6599402261319909	1.3686317695254976e-28	positive	at_or_above_0.60	True
-unique_with_practice	gaze_readerCV	0.533485802827951	0.5178426750943795	0.5487403439386067	3.631407612486543e-05	positive	below_0.60	True
-unique_with_practice	gaze_vs_difficulty_paired	-0.11061542306121268	-0.1321014024430814	-0.0898203141282809	6.610370593777697e-17	negative		True
-unique_with_practice	gaze_itemgrouped	0.5264244633455192	0.5106988066551769	0.5419098937059718	0.0006382761623281779	positive	below_0.60	True
-unique_with_practice	pooled_lr	0.533485802827951	0.5178426750943795	0.5487403439386067	3.631407612486543e-05	positive	below_0.60	True
-unique_with_practice	pooled_gb	0.5113813835144492	0.49657886245541705	0.5263335917962493	0.17827231965675217	includes_zero	below_0.60	False
-unique_with_practice	temporal_gru	0.5276945875598013	0.5119881466209407	0.5432613815187862	0.0011375331861877178	positive	below_0.60	True
-unique_without_practice	difficulty_baseline_readerCV	0.6417603467102532	0.6248992668494602	0.6588110307086119	2.0072364184924806e-27	positive	at_or_above_0.60	True
-unique_without_practice	gaze_readerCV	0.5295905842270479	0.5128304540180872	0.5463588413129306	0.0008381658582537846	positive	below_0.60	True
-unique_without_practice	gaze_vs_difficulty_paired	-0.11216976248320529	-0.13499475520247994	-0.08972737045811419	4.4276477931052433e-16	negative		True
-unique_without_practice	gaze_itemgrouped	0.5161543457708889	0.4986864424573695	0.5334381383642486	0.11461919681552453	includes_zero	below_0.60	False
-unique_without_practice	pooled_lr	0.5295905842270479	0.5128304540180872	0.5463588413129306	0.0008381658582537846	positive	below_0.60	True
-unique_without_practice	pooled_gb	0.5110054957938488	0.49542952860410633	0.526360560529156	0.10372654736538935	includes_zero	below_0.60	False
-unique_without_practice	temporal_gru							
+Analysis	Population	Estimate [95% CI]	Raw p	CI sign	0.60 class	Raw decision
+Pooled LR, reader grouped	Practice retained	0.533 [0.518, 0.549]	3.63×10^{-5}	positive	below 0.60	reject
+Pooled LR, reader grouped	Practice excluded	0.530 [0.513, 0.546]	0.0008	positive	below 0.60	reject
+Pooled GB, reader grouped	Practice retained	0.511 [0.497, 0.526]	0.178	includes null	below 0.60	do not reject
+Pooled GB, reader grouped	Practice excluded	0.511 [0.495, 0.526]	0.104	includes null	below 0.60	do not reject
+Temporal GRU (single seed)	Practice retained	0.528 [0.512, 0.543]	0.001	positive	below 0.60	reject
+Temporal GRU (single seed)	Practice excluded	not recomputed without /  practice trials	N/A	N/A	N/A	N/A
+Difficulty, reader grouped	Practice retained	0.644 [0.628, 0.660]	1.37×10^{-28}	positive	≥0.60	reject
+Difficulty, reader grouped	Practice excluded	0.642 [0.625, 0.659]	2.01×10^{-27}	positive	≥0.60	reject
+Gaze LR, reader grouped	Practice retained	0.533 [0.518, 0.549]	3.63×10^{-5}	positive	below 0.60	reject
+Gaze LR, reader grouped	Practice excluded	0.530 [0.513, 0.546]	0.0008	positive	below 0.60	reject
+Paired gaze minus difficulty	Practice retained	-0.111 [-0.132, -0.090]	6.61×10^{-17}	negative	N/A	reject
+Paired gaze minus difficulty	Practice excluded	-0.112 [-0.135, -0.090]	4.43×10^{-16}	negative	N/A	reject
+Gaze LR, item grouped	Practice retained	0.526 [0.511, 0.542]	0.0006	positive	below 0.60	reject
+Gaze LR, item grouped	Practice excluded	0.516 [0.499, 0.533]	0.115	includes null	below 0.60	do not reject

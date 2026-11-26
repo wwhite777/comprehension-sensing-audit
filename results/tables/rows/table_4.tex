@@ -1,0 +1,16 @@
+ZuCo & item difficulty (no sensors) & 0.699 & $<.001$ \\
+ZuCo & sentence length only & 0.617 & 0.018 \\
+ZuCo & best sensing model (word-sequence GRU), 18 readers & 0.563 & 0.108 \\
+ZuCo & same gaze GRU, 16-reader sensitivity [95\% CI] & 0.562 [0.489, 0.637] & --- \\
+\midrule
+ROAMM & item difficulty & 0.725 & $<.001$ \\
+ROAMM & gaze & 0.579 & $<.001$ \\
+ROAMM & gaze + difficulty AUC [95\% CI] & 0.723 [0.704, 0.742] & --- \\
+ROAMM & gaze+difficulty $-$ difficulty & -0.002 & 0.825 \\
+\midrule
+OneStop & full-key item difficulty [95\% CI] & 0.644 [0.628, 0.660] & $<.001$ \\
+OneStop & gaze (reader-grouped) & 0.533 & $<.001$ \\
+OneStop & pooled gaze GB, reader-grouped [95\% CI] & 0.511 [0.497, 0.526] & 0.178 \\
+OneStop & gaze (full-key item holdout) [95\% CI] & 0.526 [0.511, 0.542] & 0.0006 \\
+OneStop & same split, practice trials excluded & 0.516 [0.499, 0.533] & 0.115 \\
+OneStop & paired gaze minus full-key difficulty & -0.111 [-0.132, -0.090] & $<.001$ \\

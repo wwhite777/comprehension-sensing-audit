@@ -1,0 +1,11 @@
+group,label,mean,ci_low,ci_high,kind,source
+effects,ROAMM: gaze + difficulty − difficulty,-0.0022622225083927931,-0.014359594967865704,0.0079579480003680175,gaze,C0/family/gaze9_difficulty_lr_minus_difficulty
+effects,ROAMM: gaze − difficulty,-0.14595448438578623,-0.18026501500790096,-0.111165568020825,gaze,C0/gaze_minus_difficulty
+effects,ROAMM: fixed fusion LR − gaze LR,-0.045948242598315342,-0.068771013456678215,-0.023066830647111972,eeg,r4/equivalence.json::roamm_eeg_increment_over_gaze
+effects,ROAMM: tuned fusion LR − tuned gaze LR,-0.035879553516560553,-0.062664679443500862,-0.01010695009699656,fusion,roamm/controls.json::contrasts.tuned_both_lr_minus_tuned_gaze9_lr
+effects,ROAMM: tuned fusion GB − tuned gaze GB,-0.044927217792871503,-0.069100202359754434,-0.019839967859158706,fusion,roamm/controls.json::contrasts.tuned_both_gb_minus_tuned_gaze9_gb
+effects,ROAMM: low-dim. fusion − gaze,-0.0011091893284127532,-0.013640105206811356,0.010176459138300382,fusion,roamm/controls.json::contrasts.eeg3gaze9_lr_minus_gaze9_lr
+effects,ROAMM: tuned low-dim. − tuned gaze LR,-0.0020579683713643632,-0.014456831833975279,0.0091531219423248312,fusion,roamm/controls.json::contrasts.tuned_eeg3gaze9_lr_minus_tuned_gaze9_lr
+effects,ROAMM: demeaned gaze + difficulty − difficulty,-0.0034848741986148279,-0.015916945386674233,0.0071704286668949823,gaze,C0/family/demeaned_gaze9_difficulty_lr_minus_difficulty
+effects,OneStop: gaze − difficulty,-0.11061542306121268,-0.13210140244308141,-0.089820314128280898,gaze,onestop/item_keys.json::inferences.unique_with_level.gaze_vs_difficulty_paired
+effects,ZuCo: best sensing (gaze GRU) − difficulty,-0.13632712730816079,-0.19309562945650446,-0.082250868278926956,temporal,e6_wordgru_corrected/e6_results*.json + r2/r2_results.json::zuco.item_difficulty_baseline.per_fold (original plotted interval)

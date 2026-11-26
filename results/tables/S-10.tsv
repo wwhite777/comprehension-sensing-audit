@@ -1,9 +1,9 @@
-key	metric	p_short	p_revised	p_holm	sign_short	sign_revised	threshold_short	threshold_revised	same_raw_decision	same_conclusion
-unique_with_level	difficulty_baseline_readerCV	4.565424831222096e-21	1.3686317695254976e-28		positive	positive	below_0.60	at_or_above_0.60	True	False
-unique_with_level	gaze_readerCV	3.631407612486543e-05	3.631407612486543e-05		positive	positive	below_0.60	below_0.60	True	True
-unique_with_level	gaze_vs_difficulty_paired	1.2768792320763856e-05	6.610370593777697e-17		negative	negative			True	True
-unique_with_level	gaze_itemgrouped	0.008160110309324384	0.0006382761623281779		positive	positive	below_0.60	below_0.60	True	True
-unique_without_level	difficulty_baseline_readerCV	4.565424831222096e-21	7.232238418695903e-30		positive	positive	below_0.60	at_or_above_0.60	True	False
-unique_without_level	gaze_readerCV	3.631407612486543e-05	3.631407612486543e-05		positive	positive	below_0.60	below_0.60	True	True
-unique_without_level	gaze_vs_difficulty_paired	1.2768792320763856e-05	6.997225306683411e-22		negative	negative			True	True
-unique_without_level	gaze_itemgrouped	0.008160110309324384	0.0495099772895817		positive	positive	below_0.60	below_0.60	True	True
+Key	Metric	Raw p: old → unique	Holm p/decision	CI sign	0.60 class	Raw decision	All classes
+Full key	Difficulty, reader grouped	4.57×10^{-21} → 1.37×10^{-28}	N/A	positive → positive	below 0.60 → ≥0.60	unchanged	changed
+Full key	Gaze LR, reader grouped	3.63×10^{-5} → 3.63×10^{-5}	N/A	positive → positive	below 0.60 → below 0.60	unchanged	unchanged
+Full key	Paired gaze minus difficulty	1.28×10^{-5} → 6.61×10^{-17}	N/A	negative → negative	N/A → N/A	unchanged	unchanged
+Full key	Gaze LR, item grouped	0.008 → 0.0006	N/A	positive → positive	below 0.60 → below 0.60	unchanged	unchanged
+Level pooled	Difficulty, reader grouped	4.57×10^{-21} → 7.23×10^{-30}	N/A	positive → positive	below 0.60 → ≥0.60	unchanged	changed
+Level pooled	Gaze LR, reader grouped	3.63×10^{-5} → 3.63×10^{-5}	N/A	positive → positive	below 0.60 → below 0.60	unchanged	unchanged
+Level pooled	Paired gaze minus difficulty	1.28×10^{-5} → 7.00×10^{-22}	N/A	negative → negative	N/A → N/A	unchanged	unchanged
+Level pooled	Gaze LR, item grouped	0.008 → 0.0495	N/A	positive → positive	below 0.60 → below 0.60	unchanged	unchanged

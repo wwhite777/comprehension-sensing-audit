@@ -48,11 +48,12 @@
     "classical_lr_C": 1,
     "classical_lr_max_iter": 1000,
     "classical_gb_estimators": 100,
-    "classical_gb_depth": 3
+    "classical_gb_depth": 3,
+    "training_difficulty": "Includes the row reader’s own answer in training. Held-out difficulty uses training answers only."
   },
   "roamm": {
     "shared_item": [
-      "run",
+      "reading",
       "page"
     ],
     "runs_per_reader": 5,
@@ -77,7 +78,26 @@
     "fixed_C": 1,
     "fixed_lr_max_iter": 1000,
     "sampling_hz": 256,
-    "channels": 64
+    "channels": 64,
+    "join_key": [
+      "sub",
+      "run",
+      "page"
+    ],
+    "training_difficulty": {
+      "primary": "Out of fold by training reader group within each fitting partition",
+      "folds": 5,
+      "primary_seed": 0,
+      "sensitivity_seeds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "A": "Own answer included",
+      "B": "Omit the training reader",
+      "test": "Use all readers in the corresponding fitting partition"
+    }
   },
   "onestop": {
     "reader_group_folds": 10,
@@ -88,7 +108,8 @@
       "article_id",
       "paragraph_id",
       "difficulty_level"
-    ]
+    ],
+    "training_difficulty": "Includes the row reader’s own answer in training. Held-out difficulty uses training answers only."
   },
   "prompting": {
     "budget": 0.1,

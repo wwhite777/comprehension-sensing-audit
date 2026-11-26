@@ -4,7 +4,7 @@ from itertools import combinations
 import numpy as np
 from scipy.stats import wilcoxon
 
-from archive_paths import read_result, write_result
+from archive_paths import read_archived_result as read_result, write_result
 
 SEEDS = [42, 123, 7, 2026, 31415]
 DRAWS = 10000

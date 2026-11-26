@@ -5,7 +5,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from archive_paths import RESULTS, read_result, write_result
+from archive_paths import RESULTS, read_archived_result as read_result, write_result
 from reader_sensitivity import DRAWS, SEEDS, interval
 
 

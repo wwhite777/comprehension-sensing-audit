@@ -1,0 +1,23 @@
+group,label,mean,ci_low,ci_high,kind,source
+zuco,Difficulty,0.69929574292262509,0.64836549130457544,0.74807554863783543,content,r2/r2_results.json::zuco.item_difficulty_baseline
+zuco,Length,0.61747980558491355,0.53982010302863037,0.69671602516029674,content,r2/r2_results.json::zuco.sentence_length_baseline
+zuco,Gaze LR,0.52156342496326857,0.49077669730670204,0.55507001938177292,gaze,r1/sklearn.json::lr_gaze; r4/equivalence.json::zuco_upper_bounds
+zuco,EEG LR,0.52438762871497335,0.43744112734920526,0.62286647657328553,eeg,r1/sklearn.json::lr_eeg; r4/equivalence.json::zuco_upper_bounds
+zuco,Fusion LR,0.52179831131958543,0.4298850246314414,0.61604807391401795,fusion,r1/sklearn.json::lr_both; r4/equivalence.json::zuco_upper_bounds
+zuco,Fusion GB,0.54890837260788294,0.48799857330514929,0.60972403230901029,fusion,r1/sklearn.json::gb_both; r4/equivalence.json::zuco_upper_bounds
+zuco,Gaze GRU (5 seeds),0.56296861561446421,0.49859328464205177,0.63040906601825752,temporal,e6_wordgru_corrected/five_seed_summary.json
+roamm,Difficulty,0.72520325431649013,0.70682341512596747,0.74340761062171445,content,C0/models/difficulty
+roamm,Gaze LR,0.57924876993070396,0.55060543277999807,0.60869688237568353,gaze,roamm/controls.json::models.gaze9_lr
+roamm,EEG LR,0.49743139443507084,0.47006511339272777,0.52446013447493123,eeg,roamm/roamm_loso_results.json::models.eeg128_lr
+roamm,Fusion LR,0.53330052733238853,0.50434538855087963,0.56227190675726257,fusion,roamm/controls.json::models.both_lr
+roamm,Tuned gaze LR,0.57915848452511953,0.55012726191273287,0.60900378016515266,gaze,roamm/controls.json::models.tuned_gaze9_lr
+roamm,Tuned fusion LR,0.54327893100855884,0.50858249435101655,0.57799377604344782,fusion,roamm/controls.json::models.tuned_both_lr
+roamm,Low-dim. fusion,0.5781395806022912,0.54637572383906963,0.60949470742607004,fusion,roamm/controls.json::models.eeg3gaze9_lr
+roamm,Tuned low-dim.,0.57710051615375513,0.54514832815941772,0.60871633480059839,fusion,roamm/controls.json::models.tuned_eeg3gaze9_lr
+roamm,Tuned gaze GB,0.58183134939554604,0.55424338877202017,0.61059457656441274,gaze,roamm/controls.json::models.tuned_gaze9_gb
+roamm,Tuned fusion GB,0.53690413160267447,0.50659107041198703,0.56695169096390929,fusion,roamm/controls.json::models.tuned_both_gb
+roamm,Gaze GRU†,0.55829223073696577,0.52795361875316771,0.58791833431268248,temporal,roamm/roamm_loso_results.json::temporal_gru
+onestop,Difficulty,0.64410122588916363,0.62842020225423534,0.65994022613199088,content,onestop/item_keys.json::inferences.unique_with_level.difficulty_baseline_readerCV
+onestop,Gaze LR,0.53348580282795099,0.51784267509437953,0.54874034393860671,gaze,onestop/onestop_results.json::pooled_lr
+onestop,Full-key item gaze‡,0.52642446334551918,0.51069880665517686,0.54190989370597176,gaze,onestop/item_keys.json::inferences.unique_with_level.gaze_itemgrouped
+onestop,Gaze GRU†,0.52769458755980125,0.51198814662094072,0.54326138151878622,temporal,onestop/onestop_results.json::temporal_gru

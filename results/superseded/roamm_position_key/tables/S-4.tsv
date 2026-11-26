@@ -1,0 +1,8 @@
+result	record	qualification
+Matched prompting	Stored reader precisions	Retrospective ranking with complete held-out scores
+Threshold transfer	Stored policy summaries	Prompted reader identities and individual precision unavailable
+Older tuning	Stored aggregate AUCs	Tuned folds unavailable. The ZuCo fixed comparator differs
+Latent diagnostics	Configuration means and checkpoint ranges	Individual measurements unavailable
+Reduced ZuCo reporting population	Recomputed from saved reader vectors	Omit YMS and YRH from reporting
+ROAMM joint model AUC	Reconstructed from the difficulty and increment vectors	Seed-zero interval is distinct from the recorded interval
+Excluded test sets and paired estimates	Census of labels and scored vectors	Practice sensitivity includes reader trial counts. Evaluator masks unavailable

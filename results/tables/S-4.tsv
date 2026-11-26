@@ -1,8 +1,8 @@
-result	record	qualification
-Matched prompting	Stored reader precisions	Retrospective ranking with complete held-out scores
-Threshold transfer	Stored policy summaries	Prompted reader identities and individual precision unavailable
-Older tuning	Stored aggregate AUCs	Tuned folds unavailable. The ZuCo fixed comparator differs
-Latent diagnostics	Configuration means and checkpoint ranges	Individual measurements unavailable
-Reduced ZuCo reporting population	Recomputed from saved reader vectors	Omit YMS and YRH from reporting
-ROAMM joint model AUC	Reconstructed from the difficulty and increment vectors	Seed-zero interval is distinct from the recorded interval
-Excluded test sets and paired estimates	Census of labels and scored vectors	Practice sensitivity includes reader trial counts. Evaluator masks unavailable
+Result	Recomputed / retained	Answer labels	Missing records or qualification
+Primary matched-budget policies	Recomputed ROAMM article-page selection. Retained ZuCo and the ROAMM gaze-only scores.	Corrected ZuCo; released ROAMM	Retrospective use of all held-out scores; no intervention or delivered prompt.
+Threshold-transfer policies	Recomputed ROAMM material and combined policies. Retained the other policy summaries.	Corrected ZuCo; released ROAMM	Reader cutoffs and counts are available for the two recomputed policies. Each precision uses the readers flagged by that policy.
+Older gaze-only tuning	Retained aggregate summaries	Corrected ZuCo; released ROAMM	Tuned-fold records absent; ZuCo fixed mean differs from the current gaze-only reference.
+Latent-model diagnostics	Retained means and checkpoint ranges	Corrected-label configurations	Individual checkpoint measurements unavailable for full regeneration.
+ZuCo 16-reader AUC and policy sensitivities	Recomputed reporting statistics from saved reader values	Corrected	Excludes YMS/YRH from reporting only; training folds and fitted scores unchanged.
+ROAMM combined absolute AUC	Refitted with article-page difficulty and calculated the interval from held-out reader AUCs.	Released	The standalone interval uses seed 0. The control table uses seed 42.
+One-class counts and paired sets	Aggregate eligible counts from saved labels/reader vectors	Corrected ZuCo; released ROAMM; official OneStop	Original OneStop exclusions inferred from complete scoring. Individual evaluator masks are unavailable.

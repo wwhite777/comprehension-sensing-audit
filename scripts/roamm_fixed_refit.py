@@ -9,7 +9,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-from archive_paths import RESULTS, read_result, write_result
+from archive_paths import RESULTS, read_archived_result, read_result, write_result
 
 
 def main():
@@ -17,7 +17,7 @@ def main():
         rows = list(csv.DictReader(f))
     reader = np.array([r["sub"] for r in rows])
     labels = np.array([int(r["label"]) for r in rows])
-    features = read_result("roamm/controls.json")["feature_sets"]
+    features = read_archived_result("roamm/controls.json")["feature_sets"]
     saved = read_result("roamm/roamm_loso_results.json")["models"]
     result = {}
     with threadpool_limits(limits=1):

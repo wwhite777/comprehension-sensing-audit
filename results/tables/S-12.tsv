@@ -1,4 +1,4 @@
-fold	training	held_out	full_key_overlap	level_pooled_overlap
+Fold	Training trials	Held-out trials	Same full key	Same key without level
 1	9058	1020	0	0
 2	9058	1020	0	0
 3	9058	1020	0	0
@@ -9,4 +9,4 @@ fold	training	held_out	full_key_overlap	level_pooled_overlap
 8	9058	1020	0	0
 9	9118	960	0	0
 10	9118	960	0	0
-all		10078	0	0
+Total	—	10078	0	0

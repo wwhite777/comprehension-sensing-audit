@@ -1,0 +1,4 @@
+Model	Training specification in the public code
+ZuCo word GRU	WordGRU in audit_e6_wordgru.py defines the recurrent width and output layer. Its train_loso routine sets the AdamW learning rate and fixed epoch count and scores the final epoch.
+Masked MLP	MaskedMLPBaseline specifies the hidden layers, masked inputs and prediction heads. audit_r1_neural.py sets the learning rate, batch size and epoch limit for the corrected-label fit.
+PoE-VAE	The same script selects the vanilla or tempered model, the latent width and the regularization setting. Both these models and the masked MLP use AdamW, validation-loss early stopping and the best validation checkpoint in trainer.py.

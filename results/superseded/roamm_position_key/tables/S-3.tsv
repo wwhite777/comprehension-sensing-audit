@@ -1,0 +1,9 @@
+result	record	qualification
+Census and labels	Corpus-specific response checks	ZuCo reconstruction, ROAMM run agreement, OneStop release field
+ZuCo classification	Retained reader scores from corrected fits	YMS gaze LR trial scores unavailable
+Material and item holdout	Retained ZuCo and ROAMM. Corrected OneStop key recomputation	No ROAMM word-count feature or comparable OneStop unseen-item material model
+Fixed ROAMM models and temporal probes	Saved reader results	Coarse temporal probes use a single seed. OneStop partitions differ
+ROAMM controls	Refit from page features with released outcomes	Nested or fixed as indicated
+Learned workload ladder	Earlier jointly trained answer and workload heads	Earlier answer labels influenced training. No corrected-label ladder
+Corrected multitask workload	Training-fold errors and correlations	Later deterministic evaluations contain answer AUC only
+Arithmetic and linear workload controls	Stored aggregate arithmetic and reader-level linear fits	Matching disjoint arithmetic reader correlations unavailable

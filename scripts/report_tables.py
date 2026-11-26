@@ -9,7 +9,7 @@ from collections import Counter
 from statistics import mean
 import sys
 
-from archive_paths import read_result
+from archive_paths import read_archived_result as read_result
 
 
 def record(name):
@@ -240,5 +240,17 @@ def tabulate(number):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("table", help="main table number, supplement identifier such as S-6, or cohorts")
+    parser.add_argument('--historical', action='store_true', help='use the earlier table numbering and estimates')
+    args = parser.parse_args()
     output = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
-    output.writerows(tabulate(parser.parse_args().table))
+    if args.historical:
+        output.writerows(tabulate(args.table))
+    else:
+        from archive_paths import RESULTS
+        number = "1" if args.table == "cohorts" else args.table
+        tables = RESULTS / "tables"
+        files = {path.stem: path for path in tables.glob("*.tsv")}
+        if number not in files:
+            parser.error("unknown table " + number)
+        with files[number].open(newline="") as table:
+            output.writerows(csv.reader(table, delimiter="\t"))

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate corrected figures from local recorded plot values; no inference."""
 import argparse
+import csv
 from copy import deepcopy
 import hashlib
 import json
@@ -29,7 +30,10 @@ plt.rcParams.update({
     'xtick.major.width':.6, 'ytick.major.width':.6, 'savefig.dpi':300, 'figure.dpi':300})
 COLORS = {'content':'#E69F00','gaze':'#009E73','eeg':'#CC79A7',
           'fusion':'#0072B2','temporal':'#D55E00','neutral':'#666666'}
-VALUES = json.loads((WORK / 'results/plots/figure_values.json').read_text())
+HISTORY = WORK / 'results/superseded/roamm_position_key/plots'
+PLOT_DATA = WORK / 'results/plots/roamm_rekey'
+VALUES = json.loads((HISTORY / 'figure_values.json').read_text())
+PROMPT = json.loads((HISTORY / 'prompting_values.json').read_text())
 PLOTS, LOG = [], []
 def log(message):
     LOG.append(message)
@@ -226,7 +230,7 @@ def fig3():
 
 
 def get(file, key):
-    value = json.loads((WORK / 'results/plots/prompting_values.json').read_text())
+    value = PROMPT
     for part in key.split('.'):
         value = value[part]
     return value
@@ -300,13 +304,67 @@ def fig4():
     return f
 
 
+def current_fig2(data_dir):
+    for panel, groups in [('2a', ['zuco', 'roamm', 'onestop']), ('2b', ['effects'])]:
+        for group in groups:
+            VALUES[group] = []
+        with (data_dir / f'figure_{panel}.csv').open(newline='') as f:
+            for row in csv.DictReader(f):
+                VALUES[row['group']].append(dict(label=row['label'], kind=row['kind'], source=row['source'],
+                    mean=float(row['mean']), ci95=[float(row['ci_low']), float(row['ci_high'])]))
+    fig = fig2()
+    note = next(t for t in fig.texts if t.get_text().startswith('Without practice trials'))
+    note.set_text(note.get_text().replace('Additional file 1', 'Supplementary Information 1, Table S-13'))
+    note.set_fontsize(7.7)
+    return fig
+
+
+def current_fig4(data_dir):
+    with (data_dir / 'figure_4.csv').open(newline='') as f:
+        matched = {}
+        for row in csv.DictReader(f):
+            m = float(row['mean'])
+            by_policy = matched.setdefault(row['corpus'], {})
+            policy = by_policy.setdefault(row['policy'], dict(precision_mean=m,
+                precision_ci=[float(row['ci_low']), float(row['ci_high'])],
+                lift_vs_base_mean=m-float(row['failure_base']), per_reader_precision={}))
+            policy['per_reader_precision'][row['reader']] = float(row['reader_precision'])
+    for corpus, policies in matched.items():
+        PROMPT[corpus]['matched']['budget_10'] = policies
+    fig = fig4()
+    ax = fig.axes[0]
+    ax.set_ylim(0, .86)
+    ax.set_yticks([0, .2, .4, .6, .8])
+    for text in ax.texts:
+        if text.get_text().startswith('Base '):
+            text.set_y(.805)
+    return fig
+
+
+def published_master(name, stem):
+    import fitz
+    with fitz.open(WORK / 'figures' / (name+'.pdf')) as doc:
+        doc.save(SCRATCH / (stem+'.pdf'), deflate=True, no_new_id=True)
+        doc[0].get_pixmap(dpi=240).save(SCRATCH / (stem+'.png'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('figure', choices=['fig1','fig2','fig3','fig4'])
+    parser.add_argument('--historical', action='store_true', help='use the position-key data and earlier layout')
+    parser.add_argument('--plot-data', type=Path, default=PLOT_DATA, help='directory of article-page plotting CSVs')
     args = parser.parse_args()
     names = dict(fig1='fig1_overview',fig2='fig2_evidence',fig3='fig3_ladder',fig4='fig4_prompting')
-    fig = globals()[args.figure]()
     name = names[args.figure]
+    if args.historical:
+        fig = globals()[args.figure]()
+    elif args.figure == 'fig2':
+        fig = current_fig2(args.plot_data)
+    elif args.figure == 'fig4':
+        fig = current_fig4(args.plot_data)
+    else:
+        published_master(name, 'fig1' if args.figure == 'fig1' else name)
+        return 0
     folder = SCRATCH
     for ext in ['pdf','png']:
         dest = folder / (('fig1' if args.figure == 'fig1' else name)+'.'+ext)

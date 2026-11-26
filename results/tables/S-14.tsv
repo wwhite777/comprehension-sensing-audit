@@ -1,8 +1,8 @@
-metric	shift	same_ci_sign	same_threshold_class	same_raw_decision
-pooled_lr	-0.0038952186009031387	True	True	True
-pooled_gb	-0.00037588772060037634	True	True	True
-temporal_gru				
-difficulty_baseline_readerCV	-0.00234087917891046	True	True	True
-gaze_readerCV	-0.0038952186009031387	True	True	True
-gaze_vs_difficulty_paired	-0.0015543394219926093	True	True	True
-gaze_itemgrouped	-0.010270117574630255	False	True	False
+Analysis	Shift	CI sign	0.60 class	Raw decision
+Pooled LR, reader grouped	-0.004	unchanged	unchanged	unchanged
+Pooled GB, reader grouped	-0.0004	unchanged	unchanged	unchanged
+Temporal GRU (single seed)	not recomputed	N/A	N/A	N/A
+Difficulty, reader grouped	-0.002	unchanged	unchanged	unchanged
+Gaze LR, reader grouped	-0.004	unchanged	unchanged	unchanged
+Paired gaze minus difficulty	-0.002	unchanged	unchanged	unchanged
+Gaze LR, item grouped	-0.010	changed	unchanged	changed

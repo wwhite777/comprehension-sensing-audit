@@ -1,0 +1,16 @@
+quantity	measure	C0	C1	C2	C3	C4
+Fixed gaze + difficulty − difficulty	Difference	-0.00226	-0.00212	-0.00176	-0.00222	-0.00268
+Fixed gaze + difficulty − difficulty	Lower limit	-0.01436	-0.01442	-0.01383	-0.01419	-0.01473
+Fixed gaze + difficulty − difficulty	Upper limit	0.00796	0.00843	0.00845	0.00780	0.00741
+Fixed residual gaze + difficulty − difficulty	Difference	-0.00348	-0.00371	-0.00348	-0.00391	-0.00409
+Fixed residual gaze + difficulty − difficulty	Lower limit	-0.01592	-0.01630	-0.01603	-0.01634	-0.01658
+Fixed residual gaze + difficulty − difficulty	Upper limit	0.00717	0.00727	0.00703	0.00652	0.00637
+Tuned residual gaze + difficulty − difficulty	Difference	-0.00261	-0.00208	-0.00236	-0.00252	-0.00318
+Tuned residual gaze + difficulty − difficulty	Lower limit	-0.01471	-0.01468	-0.01471	-0.01465	-0.01577
+Tuned residual gaze + difficulty − difficulty	Upper limit	0.00774	0.00871	0.00792	0.00781	0.00740
+Gaze precision minus material	Estimate	-0.13636	-0.13636	-0.13636	-0.13636	-0.13636
+Gaze precision minus material	Lower limit	-0.21818	-0.21818	-0.21818	-0.21818	-0.21818
+Gaze precision minus material	Upper limit	-0.04989	-0.04989	-0.04989	-0.04989	-0.04989
+Gaze + difficulty precision minus material	Estimate	0.04091	0.04545	0.04091	0.04091	0.04091
+Gaze + difficulty precision minus material	Lower limit	-0.00909	-0.00455	-0.00909	-0.00909	-0.00909
+Gaze + difficulty precision minus material	Upper limit	0.09091	0.10000	0.09091	0.09091	0.09091

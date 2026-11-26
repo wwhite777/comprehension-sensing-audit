@@ -1,4 +1,5 @@
-corpus	unit	readers	items	trials	percent_correct	validation
-ZuCo	sentence	18	46	828	86.35265700483092	leave one reader out
-ROAMM	page	44	50	2200	61.81818181818181	leave one reader out
-OneStop	paragraph version	180	330	10078	80.72038102798174	ten reader groups
+Cohort	Age and gender	Language and other available characteristics
+ZuCo 2.0: 18 shared; 19 recorded, 1 discarded for eye-tracking calibration	Mean age 34 years (SD 8.3), range 23–52; 10 female, 8 male	Native English speakers; mean LexTALE vocabulary-test score 88.54%; 3 wear reading glasses; 2 left-handed. Sound-attenuated dark room, chin rest.
+ROAMM: 44 of 58 recruited	Age 18–64 years, mean 22.6 (SD 7.8); self-reported gender: 30 female, 9 male, 5 non-binary	Fluent English-speaking; 37 right-handed, 7 left-handed; self-reported ADHD: 8; self-reported reading disability: 1 (released participant metadata). University of Vermont recruits; soundproof booth. Gender and handedness aggregates use the released participant metadata.
+OneStop: full release, 360	Mean age 22.8 years; 238 female, 117 male, 5 other	First-language English speakers; 29 balanced bilinguals; 289 university-affiliated, 264 students. Corrected-vision participants were asked to wear contacts; recording in an acoustically shielded room with the experimenter present.
+OneStop: ordinary-reading subset, 180 (derived)	Age 18–52 years, mean 23.44 (SD 6.40), median 21; 120 female, 56 male, 4 other	All self-report native English; 5 acquired English after age 4. Boston/Massachusetts Institute of Technology: 146; Haifa/Technion: 34. Students: 127; university-affiliated: 138. Self-reported eye conditions: 22; dyslexia: 1; language impairment: 1.

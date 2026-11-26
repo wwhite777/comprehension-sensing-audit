@@ -1,0 +1,104 @@
+quantity	position key
+Difficulty AUC / raw chance p (Table 4)	0.531 / 0.078
+Gaze AUC / raw chance p, saved comparator	0.579 / <.001
+Fixed combined AUC, Table 4 interval (bootstrap seed 0)	0.570 [0.541, 0.601]
+Fixed combined minus difficulty / raw paired p (Table 4)	+0.039 / 0.002
+Gaze alone minus difficulty / raw paired p	+0.048 [0.004, 0.094] / 0.056
+Material difficulty	0.5308 [0.5009, 0.5620]
+Fixed gaze + difficulty LR	0.5698 [0.5406, 0.6008]
+Fixed residual gaze + difficulty LR	0.5734 [0.5446, 0.6038]
+Fixed residual gaze LR	0.5749 [0.5445, 0.6060]
+Tuned residual gaze + difficulty LR	0.5668 [0.5388, 0.5952]
+Tuned high-dimensional fusion LR - gaze LR	-0.036 [-0.063, -0.010] / 0.0026081* / 0.0104
+Tuned high-dimensional fusion GB - gaze GB	-0.045 [-0.069, -0.020] / 0.0007884* / 0.0055
+Tuned compact fusion LR - gaze LR	-0.002 [-0.014, +0.009] / 0.80706* / 1.0000
+Fixed compact fusion LR - gaze LR	-0.001 [-0.014, +0.010] / 0.91536* / 1.0000
+Fixed gaze + difficulty - difficulty	+0.039 [+0.014, +0.064] / 0.0017729* / 0.0089
+Fixed residual gaze + difficulty - difficulty	+0.043 [+0.017, +0.068] / 0.00094178* / 0.0057
+Tuned residual gaze + difficulty - difficulty	+0.036 [+0.002, +0.070] / 0.040878* / 0.1226
+Fixed residual gaze - chance	+0.075 [+0.045, +0.106] / 3.4286e-05* / 0.0003
+Tuned high-dimensional fusion LR - gaze LR (frozen)	-0.035880 [-0.062665, -0.010107] / 0.0026080977 / 0.010432391
+Tuned high-dimensional fusion LR - gaze LR (unfloored)	-0.032912 [-0.058942, -0.007745] / 0.0068347717 / 0.027339087
+Tuned high-dimensional fusion GB - gaze GB (frozen)	-0.044927 [-0.069100, -0.019840] / 0.00078839641 / 0.0055187748
+Tuned high-dimensional fusion GB - gaze GB (unfloored)	-0.041606 [-0.067509, -0.014708] / 0.0016967596 / 0.010180558
+Tuned compact fusion LR - gaze LR (frozen)	-0.002058 [-0.014457, 0.009153] / 0.80706397 / 1
+Tuned compact fusion LR - gaze LR (unfloored)	-0.000312 [-0.010713, 0.009823] / 0.82906539 / 1
+Fixed compact fusion LR - gaze LR (frozen)	-0.001109 [-0.013640, 0.010176] / 0.91535847 / 1
+Fixed compact fusion LR - gaze LR (unfloored)	0.001070 [-0.009704, 0.011339] / 0.61629013 / 1
+Fixed gaze + difficulty - difficulty (frozen)	0.038943 [0.014276, 0.063555] / 0.0017728529 / 0.0088642646
+Fixed gaze + difficulty - difficulty (unfloored)	0.038943 [0.014276, 0.063555] / 0.0017728529 / 0.010180558
+Fixed residual gaze + difficulty - difficulty (frozen)	0.042565 [0.017159, 0.067887] / 0.00094178105 / 0.0056506863
+Fixed residual gaze + difficulty - difficulty (unfloored)	0.042565 [0.017159, 0.067887] / 0.00094178105 / 0.0065924674
+Tuned residual gaze + difficulty - difficulty (frozen)	0.035957 [0.001951, 0.070168] / 0.040878038 / 0.12263411
+Tuned residual gaze + difficulty - difficulty (unfloored)	0.035957 [0.001951, 0.070168] / 0.040878038 / 0.12263411
+Fixed residual gaze - chance (frozen)	0.074919 [0.044530, 0.105952] / 3.4286129e-05 / 0.00027428903
+Fixed residual gaze - chance (unfloored)	0.074919 [0.044530, 0.105952] / 3.4286129e-05 / 0.00027428903
+Same interval-sign class and Holm decision across ratio definitions	8/8
+Material precision	0.345 [0.273, 0.418]
+Material coverage	0.089 [0.072, 0.106]*
+Material precision minus reader prevalence	-0.036 [-0.095, 0.021]
+Gaze precision	0.518 [0.455, 0.586]
+Gaze coverage	0.144 [0.125, 0.166]*
+Gaze precision minus reader prevalence	+0.136 [0.075, 0.199]
+Gaze precision minus material	+0.173 [0.091, 0.259]
+Gaze + difficulty precision	0.505 [0.445, 0.568]
+Gaze + difficulty coverage	0.137 [0.121, 0.153]*
+Gaze + difficulty precision minus reader prevalence	+0.123 [0.073, 0.174]
+Gaze + difficulty precision minus material	+0.159 [0.109, 0.214]
+Largest independent vs shared-stream interval endpoint difference across both corpora	0.011
+Decision-relevant classifications differing on independent resampling	0
+Material achieved fraction / prompted readers	0.066 / 44/44
+Material precision among prompted readers	0.415 [0.317, 0.513]*
+Material same-population prevalence	0.382
+Material precision minus same-population prevalence	0.033 [-0.050, 0.118]
+Gaze achieved fraction / prompted readers	0.098 / 33/44
+Gaze precision among prompted readers	0.520 [0.428, 0.613]*
+Gaze same-population prevalence	0.387
+Gaze + difficulty achieved fraction / prompted readers	0.099 / 40/44
+Gaze + difficulty precision among prompted readers	0.482 [0.384, 0.585]*
+Gaze + difficulty same-population prevalence	0.392
+Achieved budget range across both corpora (%)	6.6–9.9
+s10014	0.4 / 0.4
+s10052	0.2 / 0.4
+s10059	0.4 / 0.6
+s10073	0.4 / 0.4
+s10081	0.2 / 0.4
+s10084	0.4 / 0.4
+s10085	0.4 / 0.4
+s10089	0.2 / 0.4
+s10094	0.2 / 0.2
+s10100	0.4 / 0.4
+s10103	0.2 / 0.2
+s10110	0.4 / 0.6
+s10111	0.6 / 0.6
+s10115	0.4 / 0.4
+s10117	0.8 / 0.8
+s10121	0.8 / 0.6
+s10125	0.0 / 0.6
+s10138	0.6 / 0.6
+s10139	0.0 / 0.2
+s10141	0.0 / 0.2
+s10144	0.0 / 0.4
+s10145	0.2 / 0.4
+s10148	0.4 / 0.6
+s10153	0.2 / 0.6
+s10156	0.2 / 0.4
+s10158	0.0 / 0.4
+s10159	0.8 / 0.8
+s10160	0.0 / 0.2
+s10165	0.6 / 0.6
+s10173	0.6 / 0.8
+s10177	0.2 / 0.8
+s10178	0.6 / 0.6
+s10180	0.6 / 1.0
+s10181	0.6 / 0.6
+s10183	0.2 / 0.4
+s10185	0.2 / 0.4
+s10186	0.0 / 0.0
+s10188	0.4 / 0.6
+s10192	0.4 / 0.6
+s10195	0.8 / 1.0
+s10196	0.4 / 0.6
+s10197	0.0 / 0.6
+s10200	0.4 / 0.4
+s10202	0.4 / 0.6

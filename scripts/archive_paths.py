@@ -9,6 +9,16 @@ DATA = Path(os.environ.get("DATA_ROOT", ROOT / "data")).resolve()
 OUTPUT = Path(os.environ.get("ANALYSIS_OUTPUT", ROOT / "recomputed")).resolve()
 
 
+HISTORICAL = RESULTS / "superseded/roamm_position_key"
+
+
+def read_archived_result(name):
+    """Resolve a record in the earlier index, including unchanged shared files."""
+    archived = HISTORICAL / name
+    path = archived if archived.is_file() else RESULTS / name
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def read_result(name):
     return json.loads((RESULTS / name).read_text(encoding="utf-8"))
 
