@@ -1,0 +1,38 @@
+{
+  "zuco": {
+    "source": "https://aclanthology.org/2020.lrec-1.18/",
+    "recorded": 19,
+    "calibration_exclusions": 1,
+    "n": 18,
+    "mean_age": 34,
+    "sd_age": 8.3,
+    "age_range": [
+      23,
+      52
+    ],
+    "female": 10,
+    "male": 8,
+    "left_handed": 2,
+    "reading_glasses": 3,
+    "mean_lextale_pct": 88.54
+  },
+  "roamm": {
+    "source": "https://proceedings.mlr.press/v306/sun26ag.html",
+    "recruited": 58
+  },
+  "onestop_full": {
+    "source": "https://doi.org/10.1038/s41597-025-06272-2",
+    "n": 360,
+    "mean_age": 22.8,
+    "female": 238,
+    "male": 117,
+    "other": 5,
+    "balanced_bilinguals": 29,
+    "university_affiliated": 289,
+    "students": 264,
+    "batches": 3,
+    "paragraphs_per_batch": 54,
+    "paragraphs": 162
+  },
+  "onestop_metadata": "https://osf.io/jbd24/"
+}

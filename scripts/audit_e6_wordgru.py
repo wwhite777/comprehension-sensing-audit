@@ -1,10 +1,9 @@
-"""E6: word-level temporal probe (meta-review: "pooling discards temporal dynamics").
+"""E6: word-level temporal probe.
 
 Question: does word-by-word reading-time structure predict comprehension where
 sentence-level pooled features do not? Deliberately simple probe: GRU over
 per-word gaze features -> mean-pool -> QA logit. Gaze-only (word-aligned EEG
-exists in the mats too but is out of scope for the time-boxed probe; noted in
-the paper's limitations).
+exists in the mats too but is out of scope for the gaze-only analysis).
 
 Per-word features (7 + valid flag):
   FFD, GD, TRT, SFD, GPT (ms), nFixations, meanPupilSize
@@ -13,7 +12,7 @@ Skipped words (empty MATLAB refs) -> zeros with valid=0.
 Stages (run individually):
   python audit_e6_wordgru.py parse             # mats -> per-subject npz cache
   python audit_e6_wordgru.py train <cuda:N>    # LOSO GRU, results json
-Output: result/audit/e6_wordgru/
+Output: results/e6_wordgru_corrected/
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -24,7 +23,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------
@@ -44,7 +43,7 @@ from audit_common import RESULT_ROOT
 MAT_DIR = Path(f"{DATA_ROOT}/raw/zuco_raw/NR")
 ANSWER_DIR = Path(f"{DATA_ROOT}/raw/zuco_raw/answers")
 CACHE_DIR = Path(f"{DATA_ROOT}/processed/word_seq_cache")
-OUT = RESULT_ROOT / "e6_wordgru_corrected"  # P0 fix: old e6_wordgru/ = invalid labels
+OUT = RESULT_ROOT / "e6_wordgru_corrected"
 WORD_FIELDS = ['FFD', 'GD', 'TRT', 'SFD', 'GPT', 'nFixations', 'meanPupilSize']
 SEED = 42
 

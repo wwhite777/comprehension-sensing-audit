@@ -12,7 +12,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------

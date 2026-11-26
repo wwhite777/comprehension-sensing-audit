@@ -1,23 +1,9 @@
-"""N-E7b: ROAMM page-level LOSO — the external multimodal replication.
+"""Compute leave-one-reader-out AUCs for the six fixed ROAMM page classifiers.
 
-Reads result/audit/roamm/roamm_page_features.csv (from audit_roamm_assemble).
-44-subject LOSO, LR + GB, feature sets:
-  eeg128   per-channel theta+alpha (64x2)
-  eeg3     mean_theta, mean_alpha, theta_alpha_ratio (compact)
-  gaze9    the 9 gaze features
-  both     eeg128 + gaze9
-Positive event for AUC = page comprehension FAILURE? No — match ZuCo convention:
-label = 1 if question answered correctly; AUC over 'correct'. Symmetric anyway.
-
-Leakage companion (cross-dataset replication of RQ3):
-  trivial arithmetic r between theta_alpha_ratio (input) and itself = 1 by
-  construction (L0 analogue); LOSO 2-param linreg mean_theta/mean_alpha ->
-  ratio target (L1 analogue). Reported alongside any learned workload-style
-  probe — here we only report the trivial ceilings (no workload head exists).
-
-Also: paired one-sample vs chance per model (Wilcoxon over 44 folds), Holm.
-Output: result/audit/roamm/roamm_loso_results.json
-RUN IN the ROAMM venv.
+The spectral column selector also includes theta_alpha_ratio because its
+name starts with theta_. The compact EEG set uses the two band means and
+their floored ratio. Each model scores correct answers. The reader-level
+two-sided Wilcoxon tests use Holm adjustment over the six fixed models.
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -28,20 +14,19 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import wilcoxon, pearsonr
+from scipy.stats import wilcoxon
 from sklearn.ensemble import GradientBoostingClassifier
-from sklearn.linear_model import LogisticRegression, LinearRegression
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
@@ -120,23 +105,11 @@ def main():
     for k in res['models']:
         res['models'][k]['p_vs_chance_holm'] = hp[k]
 
-    # leakage companion (trivial ceilings, cross-dataset RQ3 replication)
-    subs = sorted(df['sub'].unique())
-    lin_rs = []
-    for held in subs:
-        tr, te = df[df['sub'] != held], df[df['sub'] == held]
-        m = LinearRegression().fit(tr[['mean_theta', 'mean_alpha']],
-                                   tr['theta_alpha_ratio'])
-        pred = m.predict(te[['mean_theta', 'mean_alpha']])
-        if np.std(pred) > 1e-12 and np.std(te['theta_alpha_ratio']) > 1e-12:
-            r = pearsonr(pred, te['theta_alpha_ratio'])[0]
-            lin_rs.append(float(r) if np.isfinite(r) else 0.0)
-    res['leakage_companion'] = {
-        'L0_copy_r': 1.0,
-        'L1_linreg2param_loso_r_mean': float(np.mean(lin_rs)),
-        'note': 'trivial no-learning ceilings; replicates ZuCo RQ3 pattern '
-                'cross-dataset (no workload head trained here)'}
-    json.dump(res, open(OUT, 'w'), indent=2)
+    if OUT.is_file():
+        previous = json.loads(OUT.read_text())
+        if 'temporal_gru' in previous:
+            res['temporal_gru'] = previous['temporal_gru']
+    OUT.write_text(json.dumps(res, indent=2) + '\n')
     print(f"-> {OUT}", flush=True)
 
 

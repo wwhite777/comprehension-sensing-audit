@@ -8,7 +8,7 @@ Stages (RUN IN the ROAMM venv for extract; train uses main venv):
   python audit_roamm_temporal.py extract     # pickles -> per-subject npz
   python audit_roamm_temporal.py train       # LOSO GRU -> results json
 Extraction is resumable per subject; skips subjects with missing pickles.
-Output: result/audit/roamm/roamm_fixseq_cache/*.npz, roamm_temporal_results.json
+Output: results/roamm/roamm_fixseq_cache/*.npz, roamm_temporal_results.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -19,7 +19,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------

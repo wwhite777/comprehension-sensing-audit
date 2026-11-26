@@ -598,11 +598,6 @@
       "p_vs_chance_holm": 0.46862443955998595
     }
   },
-  "leakage_companion": {
-    "L0_copy_r": 1.0,
-    "L1_linreg2param_loso_r_mean": 0.8795606374616493,
-    "note": "trivial no-learning ceilings; replicates ZuCo RQ3 pattern cross-dataset (no workload head trained here)"
-  },
   "temporal_gru": {
     "auc_mean": 0.5582922307369658,
     "auc_std": 0.10113946323340059,

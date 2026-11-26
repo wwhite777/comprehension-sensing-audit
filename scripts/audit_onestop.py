@@ -1,22 +1,9 @@
-"""S1: OneStop 360-participant gaze replication (pooled + temporal).
+"""Compare pooled and word-sequence scores in the OneStop ordinary-reading sample.
 
-Data: OneStop Ordinary Reading IA report (lacclab, OSF 2prdq/zn9sq, v1.0.3;
-CC-checked at download; 1.1M word rows). One comprehension question per
-paragraph trial; label = is_correct (constant within trial).
-
-Protocol (subject-independent, mirrors the paper's disciplines):
-  - participant-grouped 10-fold CV (360-fold LOSO adds nothing but cost);
-  - per-PARTICIPANT AUC computed from held-out predictions -> 360 paired
-    units for one-sample inference + cluster bootstrap;
-  - pooled features per trial (9 gaze aggregates, no linguistic features);
-  - temporal probe: word-ordered sequence (7 dims) -> 1-layer GRU (CPU).
-
-Stages:  python audit_onestop.py assemble
-         python audit_onestop.py pooled
-         python audit_onestop.py temporal
-Outputs: result/audit/onestop/{onestop_trials.parquet, onestop_seqs.npz,
-         onestop_results.json}
-"""
+Run the assemble, pooled and temporal stages in that order. The ordinary-reading
+interest-area report supplies 180 readers. Each evaluation averages within-reader
+AUCs. The pooled features include word count and reading speed. The pooled and
+sequence protocols use different reader partitions."""
 
 # --- repository-relative paths -------------------------------------------
 # Override either with an environment variable, e.g.
@@ -26,7 +13,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------

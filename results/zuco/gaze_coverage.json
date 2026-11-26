@@ -1,0 +1,112 @@
+{
+  "subject_coverage": {
+    "YAC": {
+      "n_sentences": 349,
+      "gaze_coverage": 0.7449856733524355,
+      "n_labeled": 46,
+      "n_incorrect": 8
+    },
+    "YAG": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 4
+    },
+    "YAK": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 12
+    },
+    "YDG": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 4
+    },
+    "YDR": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 10
+    },
+    "YFR": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 5
+    },
+    "YFS": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 4
+    },
+    "YHS": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 10
+    },
+    "YIS": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 5
+    },
+    "YLS": {
+      "n_sentences": 349,
+      "gaze_coverage": 0.8710601719197708,
+      "n_labeled": 46,
+      "n_incorrect": 4
+    },
+    "YMD": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 6
+    },
+    "YMS": {
+      "n_sentences": 349,
+      "gaze_coverage": 0.0,
+      "n_labeled": 46,
+      "n_incorrect": 5
+    },
+    "YRH": {
+      "n_sentences": 349,
+      "gaze_coverage": 0.0,
+      "n_labeled": 46,
+      "n_incorrect": 6
+    },
+    "YRK": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 1
+    },
+    "YRP": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 10
+    },
+    "YSD": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 3
+    },
+    "YSL": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 7
+    },
+    "YTL": {
+      "n_sentences": 349,
+      "gaze_coverage": 1.0,
+      "n_labeled": 46,
+      "n_incorrect": 9
+    }
+  }
+}

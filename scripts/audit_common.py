@@ -1,9 +1,4 @@
-"""Shared helpers for the target venue experiment scripts (E1–E7).
-
-Every experiment script loads the sentence cache written by audit_repro_gate.py
-(single h5 parse), uses the same LOSO protocol as rerun_v5_corrected.py, and
-writes one json result file under result/audit/<exp>/.
-"""
+"""Shared ZuCo dataset, modality masking and leave-one-reader-out evaluation helpers."""
 
 # --- repository-relative paths -------------------------------------------
 # Override either with an environment variable, e.g.
@@ -13,7 +8,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------
@@ -45,7 +40,7 @@ NO_RATIO_DIM = 210
 def load_sentences():
     if not CACHE.exists():
         raise FileNotFoundError(
-            f"{CACHE} missing — run audit_repro_gate.py first (gate before experiments)")
+            f"{CACHE} missing — run cache_zuco.py first (gate before experiments)")
     with open(CACHE, 'rb') as f:
         return pickle.load(f)
 
@@ -130,8 +125,7 @@ class ChannelDisjointDataset(ZuCoDataset):
     """L3: input features from channels 0-52 only; workload target recomputed
     as the mean theta/alpha ratio over channels 53-104 only.
 
-    Tests physiological cross-channel generalization with zero feature overlap
-    with the target's channels (removes direct AND functional leakage)."""
+    Measures cross-channel association for a target defined on separate channels."""
 
     def __getitem__(self, idx):
         item = super().__getitem__(idx)

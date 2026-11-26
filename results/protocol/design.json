@@ -1,0 +1,149 @@
+{
+  "corpora": {
+    "zuco": "2.0",
+    "roamm": "ds007629 1.3.0",
+    "onestop": "ordinary reading"
+  },
+  "eligibility": {
+    "policy_min_labeled_trials": 4,
+    "policy_required_classes": 2,
+    "auc_chance": 0.5,
+    "correct": 1,
+    "incorrect": 0
+  },
+  "zuco": {
+    "eeg_channels": 105,
+    "full_features": 315,
+    "no_ratio_features": 210,
+    "gaze_columns": 9,
+    "gaze_unknown_column": 9,
+    "full_input_bands": [
+      "theta",
+      "alpha",
+      "theta/alpha"
+    ],
+    "alpha_floor": 1e-10,
+    "arithmetic_abs_alpha_guard": 1e-10,
+    "nonfinite_ratio_replacement": 0,
+    "first_input_channels": [
+      0,
+      52
+    ],
+    "target_channels": [
+      53,
+      104
+    ],
+    "disjoint_input_features": 159,
+    "latent_dimensions": 64,
+    "active_dimension_mean_kl_min": 0.01,
+    "tempered_partial_kl": 0.1,
+    "anneal_epochs": 10,
+    "training_seeds": [
+      42,
+      123,
+      7,
+      2026,
+      31415
+    ],
+    "classical_lr_C": 1,
+    "classical_lr_max_iter": 1000,
+    "classical_gb_estimators": 100,
+    "classical_gb_depth": 3
+  },
+  "roamm": {
+    "shared_item": [
+      "run",
+      "page"
+    ],
+    "runs_per_reader": 5,
+    "pages_per_run": 10,
+    "gaze_features": 9,
+    "eeg_band_power_columns": 128,
+    "eeg_columns_with_ratio": 129,
+    "combined_columns": 138,
+    "compact_eeg_columns": 3,
+    "compact_combined_columns": 12,
+    "theta_alpha_floor": 1e-12,
+    "welch_maximum_samples": 512,
+    "theta_hz": [
+      4,
+      8
+    ],
+    "alpha_hz": [
+      8,
+      12
+    ],
+    "both_bands_upper_endpoint_excluded": true,
+    "fixed_C": 1,
+    "fixed_lr_max_iter": 1000,
+    "sampling_hz": 256,
+    "channels": 64
+  },
+  "onestop": {
+    "reader_group_folds": 10,
+    "paragraph_version_group_folds": 10,
+    "practice_article": 0,
+    "item_key": [
+      "article_batch",
+      "article_id",
+      "paragraph_id",
+      "difficulty_level"
+    ]
+  },
+  "prompting": {
+    "budget": 0.1,
+    "tie_seed": 42,
+    "tie_noise_upper": 1e-09,
+    "min_selected": 1,
+    "policy": "Rank risk within reader, select max(1, round(n * budget)).",
+    "transfer": "Threshold from training readers. Precision and base are conditional on receiving at least one selection."
+  },
+  "thresholds": {
+    "auc": 0.6,
+    "auc_increment": 0.03,
+    "precision_difference": 0.1,
+    "pointwise_confidence": 0.95,
+    "family_alpha": 0.05,
+    "record": "Analysis conventions. No external time-stamped registration."
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "sensitivity_seed": 0,
+    "controls_seed": 42,
+    "quantiles_pct": [
+      2.5,
+      97.5
+    ]
+  },
+  "scope": {
+    "question_groups": 4,
+    "datasets": 3,
+    "rq1": "Shared sentence responses",
+    "rq2": "Incremental signal by corpus",
+    "rq3": "Dependence of an EEG-derived workload target on its inputs",
+    "rq4": "Retrospective error selection"
+  },
+  "data_licences": {
+    "zuco": "CC BY 4.0",
+    "roamm": "CC0",
+    "onestop": "CC BY 4.0",
+    "roamm_metadata_date": "2026-10-30"
+  },
+  "worked_examples": {
+    "material_training_errors": 4,
+    "training_readers": 17,
+    "demeaning_train_mean": 20,
+    "observed_fixations": 25,
+    "residual": 5,
+    "score_correct": 0.8,
+    "score_error": 0.2,
+    "risk_rank": 6,
+    "n_trials": 46,
+    "n_selected": 5,
+    "n_errors": 6,
+    "selected_errors": 2,
+    "precision": 0.4,
+    "coverage": 0.3333333333333333,
+    "status": "Hypothetical arithmetic examples."
+  }
+}

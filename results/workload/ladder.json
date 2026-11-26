@@ -1,0 +1,28 @@
+{
+  "learned_per_reader": {
+    "tempered": [
+      0.8111425188167033,
+      0.5449226312339306,
+      0.6282439066304101
+    ],
+    "vanilla": [
+      0.8267439501069014,
+      0.5208455874688096
+    ],
+    "masked_mlp": [
+      0.9464489520341038,
+      0.6132803439266152,
+      0.7947902315192752
+    ]
+  },
+  "arithmetic_stored_pooled": {
+    "L0_copy": 0.9999998807907104,
+    "L1_from_theta_alpha": 0.9999998807907104,
+    "L3_cross_channel": 0.9190175533294678
+  },
+  "linear_per_reader": {
+    "L1_meantheta_meanalpha_to_target": 0.8157279160287645,
+    "L3_inputch_to_disjoint_target": 0.6401083651516173
+  },
+  "pooled_arithmetic_raw_arrays": "UNAVAILABLE; no raw regeneration claimed"
+}

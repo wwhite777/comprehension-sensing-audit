@@ -1,0 +1,4 @@
+corpus	unit	readers	items	trials	percent_correct	validation
+ZuCo	sentence	18	46	828	86.35265700483092	leave one reader out
+ROAMM	page	44	50	2200	61.81818181818181	leave one reader out
+OneStop	paragraph version	180	330	10078	80.72038102798174	ten reader groups

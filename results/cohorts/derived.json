@@ -1,0 +1,54 @@
+{
+  "onestop_ordinary": {
+    "n": 180,
+    "mean_age": 23.44,
+    "sd_age": 6.4,
+    "median_age": 21.0,
+    "age_range": [
+      18.0,
+      52.0
+    ],
+    "gender": {
+      "female": 120,
+      "male": 56,
+      "other": 4
+    },
+    "native_english": 180,
+    "english_acquired_after_four": 5,
+    "site": {
+      "MIT": 146,
+      "Technion": 34
+    },
+    "students": 127,
+    "university_affiliated": 138,
+    "eye_conditions": 22,
+    "dyslexia": 1,
+    "language_impairments": 1
+  },
+  "roamm": {
+    "n": 44,
+    "mean_age": 22.6,
+    "sd_age": 7.8,
+    "age_range": [
+      18,
+      64
+    ],
+    "sex": {
+      "F": 30,
+      "NB": 5,
+      "M": 9
+    },
+    "hand": {
+      "R": 37,
+      "L": 7
+    },
+    "adhd": {
+      "N": 36,
+      "Y": 8
+    },
+    "reading_disability": {
+      "N": 43,
+      "Y": 1
+    }
+  }
+}

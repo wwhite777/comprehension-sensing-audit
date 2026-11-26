@@ -1,0 +1,57 @@
+{
+  "folds": [
+    {
+      "fold": 1,
+      "held_out_trials": 1020,
+      "other_level_in_training": 840
+    },
+    {
+      "fold": 2,
+      "held_out_trials": 1020,
+      "other_level_in_training": 780
+    },
+    {
+      "fold": 3,
+      "held_out_trials": 1020,
+      "other_level_in_training": 900
+    },
+    {
+      "fold": 4,
+      "held_out_trials": 1020,
+      "other_level_in_training": 900
+    },
+    {
+      "fold": 5,
+      "held_out_trials": 1019,
+      "other_level_in_training": 959
+    },
+    {
+      "fold": 6,
+      "held_out_trials": 1019,
+      "other_level_in_training": 900
+    },
+    {
+      "fold": 7,
+      "held_out_trials": 990,
+      "other_level_in_training": 990
+    },
+    {
+      "fold": 8,
+      "held_out_trials": 990,
+      "other_level_in_training": 990
+    },
+    {
+      "fold": 9,
+      "held_out_trials": 990,
+      "other_level_in_training": 870
+    },
+    {
+      "fold": 10,
+      "held_out_trials": 990,
+      "other_level_in_training": 810
+    }
+  ],
+  "overlap": 8939,
+  "n": 10078,
+  "percent": 88.69815439571343
+}

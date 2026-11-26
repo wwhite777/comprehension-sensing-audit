@@ -1,9 +1,4 @@
 {
-  "predeclared_thresholds": {
-    "T1_auto_trigger_auc": 0.6,
-    "T2_modality_gain": 0.03,
-    "T3_precision_lift": 0.1
-  },
   "zuco_upper_bounds": {
     "tempered": {
       "mean": 0.5357257431182098,
@@ -185,5 +180,9 @@
     "tuned_mean": 0.5018174209634361,
     "delta": -0.01839099044969683
   },
-  "eeg_claim_decision": "NARROW per the external audit minimum option: claims restricted to the evaluated pooled spectral-feature representations; temporal-EEG probe deferred (requires 33 GB raw re-download + word-EEG parse; stated as untested in limitations)."
+  "analysis_thresholds": {
+    "T1_auto_trigger_auc": 0.6,
+    "T2_modality_gain": 0.03,
+    "T3_precision_lift": 0.1
+  }
 }

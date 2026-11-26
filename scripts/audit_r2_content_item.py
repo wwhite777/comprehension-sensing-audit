@@ -1,21 +1,7 @@
-"""R2: content/item-difficulty baselines + unseen-item contracts.
+"""Estimate shared-item difficulty from training readers for ZuCo and ROAMM.
 
-The audit question: is apparent "sensing" just item-difficulty
-ranking? With ZuCo now fully negative, this matters most for the surviving
-positives (ROAMM, OneStop), where items are shared across readers.
-
-Analyses (all CPU):
-  ZUCO   item inventory (46 questions × 18 readers, corrected labels);
-         baseline: training-readers' per-item error rate → held-out reader
-         (LOSO); plus sentence-length baseline.
-  ROAMM  per-page difficulty baseline (other readers' page error rate),
-         44-fold LOSO; paired comparison gaze-model vs difficulty baseline
-         (does gaze add anything beyond item difficulty?).
-  ONESTOP paragraph-difficulty baseline under reader-grouped CV; AND the
-         gaze LR under ITEM-GROUPED (unseen-paragraph) CV — the strongest
-         generalization contract for the one solid signal.
-Output: result/audit/r2/r2_results.json
-"""
+Compare the held-out reader's AUC for sentence length or gaze with the
+corresponding item baseline. OneStop key variants are in onestop_item_keys.py."""
 
 # --- repository-relative paths -------------------------------------------
 # Override either with an environment variable, e.g.
@@ -25,7 +11,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------
@@ -146,79 +132,6 @@ def roamm():
     return res
 
 
-def onestop():
-    tr_df = pd.read_parquet(RESULT_ROOT / "onestop/onestop_trials.parquet")
-    # rebuild item id from the raw IA report is expensive; TRIAL_INDEX is not
-    # an item id. Use (article/paragraph) via the ia report's usecols quickly:
-    ia = pd.read_csv(
-        f'{DATA_ROOT}/raw/onestop/ia_Paragraph_ordinary.csv',
-        usecols=['participant_id', 'TRIAL_INDEX', 'article_id', 'paragraph_id'],
-        low_memory=False).drop_duplicates()
-    ia['item'] = ia['article_id'].astype(str) + '_' + ia['paragraph_id'].astype(str)
-    df = tr_df.merge(ia, left_on=['participant_id', 'TRIAL_INDEX'],
-                     right_on=['participant_id', 'TRIAL_INDEX'], how='left')
-    print(f"ONESTOP items: {df['item'].nunique()} unique paragraphs, "
-          f"{len(df)} trials", flush=True)
-
-    res = {'n_items': int(df['item'].nunique())}
-    # (a) difficulty baseline under reader-grouped 10-fold
-    gkf = GroupKFold(n_splits=10)
-    X = df[GAZE].to_numpy()
-    y = df['label'].to_numpy().astype(int)
-    readers = df['participant_id'].to_numpy()
-    items = df['item'].to_numpy()
-    p_diff = np.zeros(len(df))
-    p_gaze = np.zeros(len(df))
-    for tr_i, te_i in gkf.split(X, y, readers):
-        trd = pd.DataFrame({'item': items[tr_i], 'y': y[tr_i]})
-        diff = trd.groupby('item')['y'].mean()
-        p_diff[te_i] = pd.Series(items[te_i]).map(diff).fillna(y[tr_i].mean())
-        sc = StandardScaler().fit(X[tr_i])
-        clf = LogisticRegression(max_iter=1000).fit(sc.transform(X[tr_i]), y[tr_i])
-        p_gaze[te_i] = clf.predict_proba(sc.transform(X[te_i]))[:, 1]
-    def per_reader_auc(probs):
-        out = []
-        for r in np.unique(readers):
-            m = readers == r
-            if len(set(y[m])) < 2 or m.sum() < 4:
-                continue
-            out.append(float(roc_auc_score(y[m], probs[m])))
-        return np.array(out)
-    a_diff, a_gaze = per_reader_auc(p_diff), per_reader_auc(p_gaze)
-    res['difficulty_baseline_readerCV'] = {
-        'auc_mean': float(a_diff.mean()), 'p_vs_chance': wilcox_p(a_diff),
-        'per_reader': a_diff.tolist()}
-    res['gaze_readerCV'] = {
-        'auc_mean': float(a_gaze.mean()), 'p_vs_chance': wilcox_p(a_gaze),
-        'per_reader': a_gaze.tolist()}
-    d = a_gaze - a_diff
-    res['gaze_vs_difficulty_paired'] = {'delta_mean': float(d.mean()),
-                                        'p': wilcox_p(d + 0.5),
-                                        'per_reader_delta': d.tolist()}
-    # (b) ITEM-GROUPED (unseen paragraphs) for the gaze LR
-    p_item = np.zeros(len(df))
-    for tr_i, te_i in GroupKFold(n_splits=10).split(X, y, items):
-        sc = StandardScaler().fit(X[tr_i])
-        clf = LogisticRegression(max_iter=1000).fit(sc.transform(X[tr_i]), y[tr_i])
-        p_item[te_i] = clf.predict_proba(sc.transform(X[te_i]))[:, 1]
-    a_item = per_reader_auc(p_item)
-    res['gaze_itemgrouped'] = {'auc_mean': float(a_item.mean()),
-                               'p_vs_chance': wilcox_p(a_item),
-                               'per_reader': a_item.tolist()}
-    print(f"ONESTOP diff-baseline {a_diff.mean():.4f} "
-          f"(p={res['difficulty_baseline_readerCV']['p_vs_chance']:.2e}) | "
-          f"gaze readerCV {a_gaze.mean():.4f} | gaze-diff Δ={d.mean():+.4f} "
-          f"(p={res['gaze_vs_difficulty_paired']['p']:.4f}) | "
-          f"gaze UNSEEN-ITEM {a_item.mean():.4f} "
-          f"(p={res['gaze_itemgrouped']['p_vs_chance']:.2e})", flush=True)
-    return res
-
-
-def main():
-    res = {'zuco': zuco(), 'roamm': roamm(), 'onestop': onestop()}
-    json.dump(res, open(OUT / "r2_results.json", 'w'), indent=2)
-    print(f"-> {OUT/'r2_results.json'}", flush=True)
-
-
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    result = {"zuco": zuco(), "roamm": roamm()}
+    (OUT / "r2_results.json").write_text(json.dumps(result, indent=2))

@@ -1,10 +1,10 @@
 """N6: β + KL/active-dims diagnostics on CORRECTED-ERA checkpoints
-(result/audit/r1/neural/<config>_seed<seed>/model_*.pt — 5 seeds × 18 folds
+(results/r1/neural/<config>_seed<seed>/model_*.pt — 5 seeds × 18 folds
 per config; VAE configs only, Masked MLP has no PoE).
 
 β is read from state dicts (no data). KL/active-dims use a forward pass over
 each held-out fold with corrected labels irrelevant (posterior stats are
-label-free). Output: result/audit/diagnostics_corrected/diagnostics.json
+label-free). Output: results/diagnostics_corrected/diagnostics.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -15,7 +15,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------

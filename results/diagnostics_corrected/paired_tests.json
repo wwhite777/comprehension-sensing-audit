@@ -1,0 +1,17 @@
+{
+  "vanilla minus vanilla_kl0": 0.5783501625850043,
+  "tempered minus vanilla_kl0": 1,
+  "vanilla_kl0 minus tempered_klanneal": 1,
+  "tempered_kl0 minus vanilla_kl0": 1,
+  "vanilla minus tempered_kl01": 1,
+  "vanilla_kl0 minus tempered_kl01": 1,
+  "tempered_kl01 minus tempered_klanneal": 1,
+  "tempered_kl0 minus tempered_klanneal": 1,
+  "tempered_kl0 minus tempered_kl01": 1,
+  "tempered minus tempered_kl01": 1,
+  "vanilla minus tempered_kl0": 1,
+  "tempered minus vanilla": 1,
+  "tempered minus tempered_klanneal": 1,
+  "tempered minus tempered_kl0": 1,
+  "vanilla minus tempered_klanneal": 1
+}

@@ -1,0 +1,60 @@
+corpus	comparison	readers	one_class	n_below_3	n_below_4
+ZuCo	lr_both	18	0	0	0
+ZuCo	gb_both	18	0	0	0
+ZuCo	lr_eeg	18	0	0	0
+ZuCo	gb_eeg	18	0	0	0
+ZuCo	lr_gaze	18	0	0	0
+ZuCo	gb_gaze	18	0	0	0
+ZuCo	tempered	18	0	0	0
+ZuCo	vanilla	18	0	0	0
+ZuCo	masked_mlp	18	0	0	0
+ZuCo	tempered_kl0	18	0	0	0
+ZuCo	vanilla_kl0	18	0	0	0
+ZuCo	tempered_kl01	18	0	0	0
+ZuCo	tempered_klanneal	18	0	0	0
+ZuCo	word_gru	18	0	0	0
+ZuCo	item_difficulty_baseline	18	0	0	0
+ZuCo	sentence_length_baseline	18	0	0	0
+ZuCo	matched_budget_10/difficulty	18	0	0	0
+ZuCo	matched_budget_10/gaze	18	0	0	0
+ZuCo	matched_budget_10/gaze_plus_difficulty	18	0	0	0
+ROAMM	gaze9_lr	44	0	0	0
+ROAMM	gaze9_gb	44	0	0	0
+ROAMM	eeg128_lr	44	0	0	0
+ROAMM	eeg3_lr	44	0	0	0
+ROAMM	both_lr	44	0	0	0
+ROAMM	both_gb	44	0	0	0
+ROAMM	temporal_gru	44	0	0	0
+ROAMM	R2/difficulty_baseline	44	0	0	0
+ROAMM	R2/gaze_lr	44	0	0	0
+ROAMM	R2/gaze_plus_difficulty	44	0	0	0
+ROAMM	control/gaze9_lr	44	0	0	0
+ROAMM	control/both_lr	44	0	0	0
+ROAMM	control/eeg3gaze9_lr	44	0	0	0
+ROAMM	control/difficulty	44	0	0	0
+ROAMM	control/gaze9_difficulty_lr	44	0	0	0
+ROAMM	control/demeaned_gaze9_difficulty_lr	44	0	0	0
+ROAMM	control/demeaned_gaze9_lr	44	0	0	0
+ROAMM	control/tuned_gaze9_lr	44	0	0	0
+ROAMM	control/tuned_both_lr	44	0	0	0
+ROAMM	control/tuned_eeg3gaze9_lr	44	0	0	0
+ROAMM	control/tuned_eeg128_lr	44	0	0	0
+ROAMM	control/tuned_demeaned_gaze9_difficulty_lr	44	0	0	0
+ROAMM	control/tuned_gaze9_gb	44	0	0	0
+ROAMM	control/tuned_both_gb	44	0	0	0
+ROAMM	matched_budget_10/difficulty	44	0	0	0
+ROAMM	matched_budget_10/gaze	44	0	0	0
+ROAMM	matched_budget_10/gaze_plus_difficulty	44	0	0	0
+OneStop	difficulty_baseline_readerCV	180	0	0	0
+OneStop	gaze_readerCV	180	0	0	0
+OneStop	gaze_itemgrouped	180	0	0	0
+OneStop	pooled_lr	180	0	0	0
+OneStop	pooled_gb	180	0	0	0
+OneStop	temporal_gru	180	0	0	0
+ZuCo	reduced reporting set	16	0	0	0
+zuco	transfer difficulty	18	0	0	0
+zuco	transfer gaze	18	0	0	0
+zuco	transfer gaze_plus_difficulty	18	0	0	0
+roamm	transfer difficulty	44	0	0	0
+roamm	transfer gaze	44	0	0	0
+roamm	transfer gaze_plus_difficulty	44	0	0	0

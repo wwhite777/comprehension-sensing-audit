@@ -16,7 +16,7 @@ Analyses (frozen artifacts only, no new training except the tuning check):
   D. LR/GB nested-tuning check on ZuCo (corrected labels) + ROAMM: inner
      3-fold training-only grid (LR C in {.01,.1,1,10}; GB depth {2,3},
      n_est {50,100,200}) — does tuning move any conclusion?
-Output: result/audit/r4/equivalence.json
+Output: results/r4/equivalence.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -27,7 +27,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------
@@ -68,7 +68,7 @@ def boot_ci_vec(v, n=10000):
 
 
 def main():
-    res = {'predeclared_thresholds': THRESH}
+    res = {'analysis_thresholds': THRESH}
 
     # ---------- A: ZuCo upper bounds ----------
     D = RESULT_ROOT / "r1/neural"
@@ -99,16 +99,13 @@ def main():
           f"max CI-hi = {max(v['ci95'][1] for v in a.values()):.3f}", flush=True)
 
     # ---------- B: ROAMM increments ----------
-    r2 = json.load(open(RESULT_ROOT / "r2/r2_results.json"))
     ro = pd.read_csv(RESULT_ROOT / "roamm/roamm_page_features.csv")
     ro['item'] = ro['run'].astype(str) + '_' + ro['page'].astype(str)
     gaze_cols = ['n_fix', 'mean_fix_dur', 'mean_pupil', 'n_sacc',
                  'mean_sacc_amp', 'mean_sacc_vpeak', 'n_blink', 'page_dur',
                  'fix_per_sec']
-    d_gd, d_ed = [], []
+    d_gd = []
     lo_res = json.load(open(RESULT_ROOT / "roamm/roamm_loso_results.json"))
-    both = dict(zip(sorted(ro['sub'].unique()),
-                    []))  # placeholder if needed
     # paired per-reader deltas: gaze-vs-difficulty (recompute quickly)
     for held in sorted(ro['sub'].unique()):
         tr, te = ro[ro['sub'] != held], ro[ro['sub'] == held]
@@ -220,12 +217,6 @@ def main():
     print(f"D: tuning deltas — ROAMM {res['tuning_check_roamm_gaze']['delta']:+.4f}, "
           f"ZuCo {res['tuning_check_zuco_gaze']['delta']:+.4f}", flush=True)
 
-    # ---------- EEG-claim scope decision ----------
-    res['eeg_claim_decision'] = (
-        'NARROW per the external audit minimum option: claims restricted to the '
-        'evaluated pooled spectral-feature representations; temporal-EEG '
-        'probe deferred (requires 33 GB raw re-download + word-EEG parse; '
-        'stated as untested in limitations).')
     json.dump(res, open(OUT / "equivalence.json", 'w'), indent=2)
     print(f"-> {OUT/'equivalence.json'}", flush=True)
 

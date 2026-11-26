@@ -1,0 +1,49 @@
+population	field	value
+zuco	source	https://aclanthology.org/2020.lrec-1.18/
+zuco	recorded	19
+zuco	calibration_exclusions	1
+zuco	n	18
+zuco	mean_age	34
+zuco	sd_age	8.3
+zuco	age_range	[23, 52]
+zuco	female	10
+zuco	male	8
+zuco	left_handed	2
+zuco	reading_glasses	3
+zuco	mean_lextale_pct	88.54
+roamm	source	https://proceedings.mlr.press/v306/sun26ag.html
+roamm	recruited	58
+onestop_full	source	https://doi.org/10.1038/s41597-025-06272-2
+onestop_full	n	360
+onestop_full	mean_age	22.8
+onestop_full	female	238
+onestop_full	male	117
+onestop_full	other	5
+onestop_full	balanced_bilinguals	29
+onestop_full	university_affiliated	289
+onestop_full	students	264
+onestop_full	batches	3
+onestop_full	paragraphs_per_batch	54
+onestop_full	paragraphs	162
+onestop_ordinary	n	180
+onestop_ordinary	mean_age	23.44
+onestop_ordinary	sd_age	6.4
+onestop_ordinary	median_age	21.0
+onestop_ordinary	age_range	[18.0, 52.0]
+onestop_ordinary	gender	{'female': 120, 'male': 56, 'other': 4}
+onestop_ordinary	native_english	180
+onestop_ordinary	english_acquired_after_four	5
+onestop_ordinary	site	{'MIT': 146, 'Technion': 34}
+onestop_ordinary	students	127
+onestop_ordinary	university_affiliated	138
+onestop_ordinary	eye_conditions	22
+onestop_ordinary	dyslexia	1
+onestop_ordinary	language_impairments	1
+roamm	n	44
+roamm	mean_age	22.6
+roamm	sd_age	7.8
+roamm	age_range	[18, 64]
+roamm	sex	{'F': 30, 'NB': 5, 'M': 9}
+roamm	hand	{'R': 37, 'L': 7}
+roamm	adhd	{'N': 36, 'Y': 8}
+roamm	reading_disability	{'N': 43, 'Y': 1}

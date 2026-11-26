@@ -1,0 +1,18 @@
+{
+  "rows": [
+    {
+      "mean_auc": 0.5762282414246606,
+      "mean_auc_delta_from_saved": 0.0005895143562982402,
+      "max_abs_auc_delta_from_saved": 0.012882447665056307,
+      "model": "gaze9_gb",
+      "saved_mean": 0.5756387270683623
+    },
+    {
+      "mean_auc": 0.5212010188324135,
+      "mean_auc_delta_from_saved": -0.00107497370458735,
+      "max_abs_auc_delta_from_saved": 0.050595238095238027,
+      "model": "both_gb",
+      "saved_mean": 0.5222759925370009
+    }
+  ]
+}

@@ -1,13 +1,11 @@
-"""L3: channel-disjoint leakage test (gt ladder; cl-v2 factor B).
+"""Fit the ZuCo workload probes with separate input and target channels.
 
-Input = theta/alpha/ratio of channels 0-52 (159-dim); workload target = mean
-theta/alpha ratio over channels 53-104 ONLY. Zero feature overlap with the
-target's channels: removes direct AND functional leakage. The resulting
-EEG-only workload r is the honest "physiological generalization" number.
+Inputs use theta, alpha and their ratios on channels 0–52. The target averages
+theta/alpha on channels 53–104. Evaluation uses the EEG-only workload correlation
+computed separately for each held-out reader. Historical joint training used
+the initial answer extraction.
 
-Usage: python audit_l3_channel_disjoint.py <tempered|masked_mlp> <cuda:N>
-Output: result/audit/l3_channel_disjoint/<model>/
-"""
+Usage: python audit_l3_channel_disjoint.py tempered cpu"""
 
 # --- repository-relative paths -------------------------------------------
 # Override either with an environment variable, e.g.
@@ -17,7 +15,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------
@@ -65,30 +63,17 @@ def main():
 
     dev = torch.device(device)
     subjects = sorted(set(s.subject_id for s in sents))
-    unified = {c: {'auc': [], 'wl_r': []} for c in ['both', 'eeg_only']}
+    correlations = []
     for subj in subjects:
         model = cls(**kwargs)
-        model.load_state_dict(torch.load(out / f"model_{subj}.pt",
-                                         map_location=dev, weights_only=True))
+        model.load_state_dict(torch.load(out / f"model_{subj}.pt", map_location=dev, weights_only=True))
         model = deterministic(model.to(dev).eval())
-        te = ChannelDisjointDataset(sents, include_subjects=[subj],
-                                    gaze_feat_dir=GAZE_FEAT_DIR)
+        te = ChannelDisjointDataset(sents, include_subjects=[subj], gaze_feat_dir=GAZE_FEAT_DIR)
         loader = DataLoader(te, batch_size=64, num_workers=0)
-        for c in unified:
-            auc, r = eval_fold_unified(model, loader, dev, c)
-            unified[c]['auc'].append(auc)
-            unified[c]['wl_r'].append(r)
-    summary = {c: {'auc_mean': float(np.mean(v['auc'])),
-                   'wl_r_mean': float(np.mean(v['wl_r'])),
-                   'auc_per_fold': v['auc'], 'wl_r_per_fold': v['wl_r']}
-               for c, v in unified.items()}
-    summary['design'] = {'input_channels': '0-52', 'target_channels': '53-104',
-                         'input_dim': L3_DIM}
-    json.dump(summary, open(out / "l3_unified_eval.json", 'w'), indent=2)
-    for c in unified:
-        print(f"  {c}: AUC {summary[c]['auc_mean']:.4f} "
-              f"wl_r {summary[c]['wl_r_mean']:.4f}", flush=True)
-    print(f"-> {out/'l3_unified_eval.json'}", flush=True)
+        _, r = eval_fold_unified(model, loader, dev, "eeg_only")
+        correlations.append(r)
+    result = {"wl_r_mean": float(np.mean(correlations)), "wl_r_per_fold": correlations}
+    (out / "workload.json").write_text(json.dumps(result, indent=2) + "\n")
 
 
 if __name__ == "__main__":

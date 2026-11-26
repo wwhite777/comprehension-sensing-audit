@@ -14,7 +14,7 @@ Per page (44 subj x 5 runs x 10 pages ~ 2,200):
         per-run accuracy must equal the metadata's story_accuracy column.
 
 Resumable: skips (sub, run) already in the output CSV.
-Output: result/audit/roamm/roamm_page_features.csv
+Output: results/roamm/roamm_page_features.csv
 Usage: python audit_roamm_assemble.py [--subjects sub-10014 ...]
 """
 
@@ -26,7 +26,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------

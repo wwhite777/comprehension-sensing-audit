@@ -1,0 +1,8 @@
+metric	shift	same_ci_sign	same_threshold_class	same_raw_decision
+pooled_lr	-0.0038952186009031387	True	True	True
+pooled_gb	-0.00037588772060037634	True	True	True
+temporal_gru				
+difficulty_baseline_readerCV	-0.00234087917891046	True	True	True
+gaze_readerCV	-0.0038952186009031387	True	True	True
+gaze_vs_difficulty_paired	-0.0015543394219926093	True	True	True
+gaze_itemgrouped	-0.010270117574630255	False	True	False

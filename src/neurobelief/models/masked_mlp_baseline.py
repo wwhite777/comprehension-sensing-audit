@@ -161,7 +161,7 @@ class MaskedMLPBaseline(nn.Module):
 
 
 if __name__ == "__main__":
-    model = GRUDBaseline(eeg_input_dim=315, gaze_input_dim=6, latent_dim=64)
+    model = MaskedMLPBaseline(eeg_input_dim=315, gaze_input_dim=6, latent_dim=64)
     print(f"Masked MLP params: {sum(p.numel() for p in model.parameters()):,}")
 
     batch = 8

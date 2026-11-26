@@ -1,6 +1,6 @@
-"""P0 FIX: build CORRECTED ZuCo QA labels from primary sources, with gates.
+"""Reconstruct ZuCo answer labels from task materials and individual responses.
 
-Ground truth (validated 2026-08-22, reproduces ZuCo 2.0 Table 1 exactly):
+Answer coding checked against per-reader accuracy in ZuCo 2.0 Table 1:
   - answers mats 'answers' (n,3): col1 = paragraph_id (per block),
     col2 = fixed per-question attribute (NOT a response), col3 = participant
     response in canonical option numbering.
@@ -16,7 +16,7 @@ GATES (all must pass or the script exits nonzero):
   G2 per-subject accuracy == published Table 1 within 0.5pp.
   G3 every question maps to exactly one global sentence.
 
-Output: result/audit/labels_corrected/corrected_labels.json
+Output: results/labels_corrected/corrected_labels.json
         {subject: {global_idx(str): 0|1}} + audit metadata.
 """
 
@@ -28,7 +28,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------

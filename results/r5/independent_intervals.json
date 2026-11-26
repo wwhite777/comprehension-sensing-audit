@@ -1,0 +1,188 @@
+{
+  "roamm/selection/budget_10/difficulty": {
+    "precision": {
+      "mean": 0.34545454545454546,
+      "ci95_independent_seed7": [
+        0.2772727272727273,
+        0.41818181818181815
+      ]
+    },
+    "failure_coverage": {
+      "mean": 0.08856163909282824,
+      "ci95_independent_seed7": [
+        0.0717884977575742,
+        0.10513013284560768
+      ]
+    },
+    "lift_over_base": {
+      "mean": -0.036363636363636355,
+      "ci95_independent_seed7": [
+        -0.0940909090909091,
+        0.020454545454545458
+      ]
+    },
+    "lift_over_material": {
+      "mean": 0.0,
+      "ci95_independent_seed7": [
+        0.0,
+        0.0
+      ]
+    },
+    "pooled_achieved_budget": 0.1
+  },
+  "roamm/selection/budget_10/gaze": {
+    "precision": {
+      "mean": 0.5181818181818182,
+      "ci95_independent_seed7": [
+        0.45454545454545453,
+        0.5863636363636364
+      ]
+    },
+    "failure_coverage": {
+      "mean": 0.14445100643900233,
+      "ci95_independent_seed7": [
+        0.1251029931968381,
+        0.16574215283364344
+      ]
+    },
+    "lift_over_base": {
+      "mean": 0.13636363636363635,
+      "ci95_independent_seed7": [
+        0.07636363636363637,
+        0.19773863636363623
+      ]
+    },
+    "lift_over_material": {
+      "mean": 0.17272727272727273,
+      "ci95_independent_seed7": [
+        0.0909090909090909,
+        0.2590909090909091
+      ]
+    },
+    "pooled_achieved_budget": 0.1
+  },
+  "roamm/selection/budget_10/gaze_plus_difficulty": {
+    "precision": {
+      "mean": 0.5045454545454546,
+      "ci95_independent_seed7": [
+        0.4454545454545453,
+        0.5681818181818182
+      ]
+    },
+    "failure_coverage": {
+      "mean": 0.13670777404503465,
+      "ci95_independent_seed7": [
+        0.12042083928241964,
+        0.15321063574260144
+      ]
+    },
+    "lift_over_base": {
+      "mean": 0.12272727272727274,
+      "ci95_independent_seed7": [
+        0.07227272727272727,
+        0.17318181818181821
+      ]
+    },
+    "lift_over_material": {
+      "mean": 0.1590909090909091,
+      "ci95_independent_seed7": [
+        0.10909090909090909,
+        0.2136363636363636
+      ]
+    },
+    "pooled_achieved_budget": 0.1
+  },
+  "zuco/selection/budget_10/difficulty": {
+    "precision": {
+      "mean": 0.33333333333333337,
+      "ci95_independent_seed7": [
+        0.2222222222222222,
+        0.4555555555555555
+      ]
+    },
+    "failure_coverage": {
+      "mean": 0.24442239858906525,
+      "ci95_independent_seed7": [
+        0.17731481481481481,
+        0.307716049382716
+      ]
+    },
+    "lift_over_base": {
+      "mean": 0.19685990338164253,
+      "ci95_independent_seed7": [
+        0.10265700483091789,
+        0.2937198067632851
+      ]
+    },
+    "lift_over_material": {
+      "mean": 0.0,
+      "ci95_independent_seed7": [
+        0.0,
+        0.0
+      ]
+    },
+    "pooled_achieved_budget": 0.10869565217391304
+  },
+  "zuco/selection/budget_10/gaze": {
+    "precision": {
+      "mean": 0.07777777777777778,
+      "ci95_independent_seed7": [
+        0.03333333333333334,
+        0.13333333333333336
+      ]
+    },
+    "failure_coverage": {
+      "mean": 0.0539241622574956,
+      "ci95_independent_seed7": [
+        0.019444444444444445,
+        0.093342151675485
+      ]
+    },
+    "lift_over_base": {
+      "mean": -0.05869565217391305,
+      "ci95_independent_seed7": [
+        -0.10772946859903382,
+        -0.006038647342995165
+      ]
+    },
+    "lift_over_material": {
+      "mean": -0.2555555555555556,
+      "ci95_independent_seed7": [
+        -0.37777777777777777,
+        -0.14444444444444446
+      ]
+    },
+    "pooled_achieved_budget": 0.10869565217391304
+  },
+  "zuco/selection/budget_10/gaze_plus_difficulty": {
+    "precision": {
+      "mean": 0.2888888888888889,
+      "ci95_independent_seed7": [
+        0.17777777777777778,
+        0.4000000000000001
+      ]
+    },
+    "failure_coverage": {
+      "mean": 0.21071428571428572,
+      "ci95_independent_seed7": [
+        0.13664021164021165,
+        0.28518518518518515
+      ]
+    },
+    "lift_over_base": {
+      "mean": 0.15241545893719807,
+      "ci95_independent_seed7": [
+        0.06038043478260868,
+        0.2490338164251208
+      ]
+    },
+    "lift_over_material": {
+      "mean": -0.044444444444444446,
+      "ci95_independent_seed7": [
+        -0.1,
+        0.011111111111111108
+      ]
+    },
+    "pooled_achieved_budget": 0.10869565217391304
+  }
+}

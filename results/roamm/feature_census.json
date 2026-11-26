@@ -1,0 +1,33 @@
+{
+  "ratio_floor": {
+    "n_pages": 2200,
+    "n_readers": 44,
+    "n_bound_pages": 1372,
+    "all_pages_bound_readers": [
+      "s10059",
+      "s10085",
+      "s10100",
+      "s10115",
+      "s10117",
+      "s10121",
+      "s10125",
+      "s10138",
+      "s10141",
+      "s10156",
+      "s10159",
+      "s10165",
+      "s10177",
+      "s10178",
+      "s10183",
+      "s10196",
+      "s10202"
+    ],
+    "n_all_pages_bound_readers": 17,
+    "source_sha256": "acaff395af37ae5a83b4a93d13e9b2406d3c143e69a75a7f626118bc11863dd0"
+  },
+  "fixation_probe": {
+    "reader": "s10160",
+    "pages_used": 49,
+    "minimum_fixations": 5
+  }
+}

@@ -9,7 +9,7 @@ regime, predict the target with plain arithmetic or a 2-parameter linear fit:
        channels 53-104 (cross-channel redundancy ceiling, no learning)
 
 Also 2-param linear regression mean(theta),mean(alpha) -> w, fit per LOSO fold.
-Zero GPU. Output: result/audit/l5_trivial/l5_results.json
+Zero GPU. Output: results/l5_trivial/l5_results.json
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -20,7 +20,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------

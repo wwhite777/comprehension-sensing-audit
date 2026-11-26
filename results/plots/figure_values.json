@@ -1,0 +1,444 @@
+{
+  "counts": [
+    {
+      "label": "ZuCo",
+      "unit_modalities": "Sentence \u00b7 gaze + EEG",
+      "readers": 18,
+      "items": 46,
+      "trials": 828
+    },
+    {
+      "label": "ROAMM",
+      "unit_modalities": "Page \u00b7 gaze + EEG",
+      "readers": 44,
+      "items": 50,
+      "trials": 2200
+    },
+    {
+      "label": "OneStop",
+      "unit_modalities": "Paragraph \u00b7 gaze",
+      "readers": 180,
+      "items": 330,
+      "trials": 10078
+    }
+  ],
+  "zuco": [
+    {
+      "label": "Difficulty",
+      "mean": 0.6992957429226251,
+      "ci95": [
+        0.6483654913045754,
+        0.7480755486378354
+      ],
+      "kind": "content",
+      "source": "r2/r2_results.json::zuco.item_difficulty_baseline"
+    },
+    {
+      "label": "Length",
+      "mean": 0.6174798055849136,
+      "ci95": [
+        0.5398201030286304,
+        0.6967160251602967
+      ],
+      "kind": "content",
+      "source": "r2/r2_results.json::zuco.sentence_length_baseline"
+    },
+    {
+      "label": "Gaze LR",
+      "mean": 0.5215634249632686,
+      "ci95": [
+        0.49077669730670204,
+        0.5550700193817729
+      ],
+      "kind": "gaze",
+      "source": "r1/sklearn.json::lr_gaze; r4/equivalence.json::zuco_upper_bounds"
+    },
+    {
+      "label": "EEG LR",
+      "mean": 0.5243876287149734,
+      "ci95": [
+        0.43744112734920526,
+        0.6228664765732855
+      ],
+      "kind": "eeg",
+      "source": "r1/sklearn.json::lr_eeg; r4/equivalence.json::zuco_upper_bounds"
+    },
+    {
+      "label": "Fusion LR",
+      "mean": 0.5217983113195854,
+      "ci95": [
+        0.4298850246314414,
+        0.616048073914018
+      ],
+      "kind": "fusion",
+      "source": "r1/sklearn.json::lr_both; r4/equivalence.json::zuco_upper_bounds"
+    },
+    {
+      "label": "Fusion GB",
+      "mean": 0.5489083726078829,
+      "ci95": [
+        0.4879985733051493,
+        0.6097240323090103
+      ],
+      "kind": "fusion",
+      "source": "r1/sklearn.json::gb_both; r4/equivalence.json::zuco_upper_bounds"
+    },
+    {
+      "label": "Gaze GRU (5 seeds)",
+      "mean": 0.5629686156144642,
+      "ci95": [
+        0.49859328464205177,
+        0.6304090660182575
+      ],
+      "kind": "temporal",
+      "source": "e6_wordgru_corrected/five_seed_summary.json"
+    }
+  ],
+  "roamm": [
+    {
+      "label": "Difficulty",
+      "mean": 0.530843644561532,
+      "ci95": [
+        0.5009070883857584,
+        0.5619614826207557
+      ],
+      "kind": "content",
+      "source": "roamm/controls.json::models.difficulty"
+    },
+    {
+      "label": "Gaze LR",
+      "mean": 0.579248769930704,
+      "ci95": [
+        0.5506054327799981,
+        0.6086968823756835
+      ],
+      "kind": "gaze",
+      "source": "roamm/controls.json::models.gaze9_lr"
+    },
+    {
+      "label": "EEG LR",
+      "mean": 0.49743139443507084,
+      "ci95": [
+        0.4700651133927278,
+        0.5244601344749312
+      ],
+      "kind": "eeg",
+      "source": "roamm/roamm_loso_results.json::models.eeg128_lr"
+    },
+    {
+      "label": "Fusion LR",
+      "mean": 0.5333005273323885,
+      "ci95": [
+        0.5043453885508796,
+        0.5622719067572626
+      ],
+      "kind": "fusion",
+      "source": "roamm/controls.json::models.both_lr"
+    },
+    {
+      "label": "Tuned gaze LR",
+      "mean": 0.5791584845251195,
+      "ci95": [
+        0.5501272619127329,
+        0.6090037801651527
+      ],
+      "kind": "gaze",
+      "source": "roamm/controls.json::models.tuned_gaze9_lr"
+    },
+    {
+      "label": "Tuned fusion LR",
+      "mean": 0.5432789310085588,
+      "ci95": [
+        0.5085824943510165,
+        0.5779937760434478
+      ],
+      "kind": "fusion",
+      "source": "roamm/controls.json::models.tuned_both_lr"
+    },
+    {
+      "label": "Low-dim. fusion",
+      "mean": 0.5781395806022912,
+      "ci95": [
+        0.5463757238390696,
+        0.60949470742607
+      ],
+      "kind": "fusion",
+      "source": "roamm/controls.json::models.eeg3gaze9_lr"
+    },
+    {
+      "label": "Tuned low-dim.",
+      "mean": 0.5771005161537551,
+      "ci95": [
+        0.5451483281594177,
+        0.6087163348005984
+      ],
+      "kind": "fusion",
+      "source": "roamm/controls.json::models.tuned_eeg3gaze9_lr"
+    },
+    {
+      "label": "Tuned gaze GB",
+      "mean": 0.581831349395546,
+      "ci95": [
+        0.5542433887720202,
+        0.6105945765644127
+      ],
+      "kind": "gaze",
+      "source": "roamm/controls.json::models.tuned_gaze9_gb"
+    },
+    {
+      "label": "Tuned fusion GB",
+      "mean": 0.5369041316026745,
+      "ci95": [
+        0.506591070411987,
+        0.5669516909639093
+      ],
+      "kind": "fusion",
+      "source": "roamm/controls.json::models.tuned_both_gb"
+    },
+    {
+      "label": "Gaze GRU\u2020",
+      "mean": 0.5582922307369658,
+      "ci95": [
+        0.5279536187531677,
+        0.5879183343126825
+      ],
+      "kind": "temporal",
+      "source": "roamm/roamm_loso_results.json::temporal_gru"
+    }
+  ],
+  "onestop": [
+    {
+      "label": "Difficulty",
+      "mean": 0.6441012258891636,
+      "ci95": [
+        0.6284202022542353,
+        0.6599402261319909
+      ],
+      "kind": "content",
+      "source": "onestop/item_keys.json::inferences.unique_with_level.difficulty_baseline_readerCV"
+    },
+    {
+      "label": "Gaze LR",
+      "mean": 0.533485802827951,
+      "ci95": [
+        0.5178426750943795,
+        0.5487403439386067
+      ],
+      "kind": "gaze",
+      "source": "onestop/onestop_results.json::pooled_lr"
+    },
+    {
+      "label": "Full-key item gaze\u2021",
+      "mean": 0.5264244633455192,
+      "ci95": [
+        0.5106988066551769,
+        0.5419098937059718
+      ],
+      "kind": "gaze",
+      "source": "onestop/item_keys.json::inferences.unique_with_level.gaze_itemgrouped"
+    },
+    {
+      "label": "Gaze GRU\u2020",
+      "mean": 0.5276945875598013,
+      "ci95": [
+        0.5119881466209407,
+        0.5432613815187862
+      ],
+      "kind": "temporal",
+      "source": "onestop/onestop_results.json::temporal_gru"
+    }
+  ],
+  "effects": [
+    {
+      "label": "ROAMM: gaze + difficulty \u2212 difficulty",
+      "mean": 0.03894284098615466,
+      "ci95": [
+        0.014275790723991382,
+        0.06355520527221022
+      ],
+      "kind": "gaze",
+      "source": "roamm/controls.json::contrasts.gaze9_difficulty_lr_minus_difficulty"
+    },
+    {
+      "label": "ROAMM: gaze \u2212 difficulty",
+      "mean": 0.04840512536917201,
+      "ci95": [
+        0.003904040662264468,
+        0.09399991502884215
+      ],
+      "kind": "gaze",
+      "source": "r4/equivalence.json::roamm_gaze_minus_difficulty"
+    },
+    {
+      "label": "ROAMM: fixed fusion LR \u2212 gaze LR",
+      "mean": -0.04594824259831534,
+      "ci95": [
+        -0.06877101345667821,
+        -0.02306683064711197
+      ],
+      "kind": "eeg",
+      "source": "r4/equivalence.json::roamm_eeg_increment_over_gaze"
+    },
+    {
+      "label": "ROAMM: tuned fusion LR \u2212 tuned gaze LR",
+      "mean": -0.03587955351656055,
+      "ci95": [
+        -0.06266467944350086,
+        -0.01010695009699656
+      ],
+      "kind": "fusion",
+      "source": "roamm/controls.json::contrasts.tuned_both_lr_minus_tuned_gaze9_lr"
+    },
+    {
+      "label": "ROAMM: tuned fusion GB \u2212 tuned gaze GB",
+      "mean": -0.0449272177928715,
+      "ci95": [
+        -0.06910020235975443,
+        -0.019839967859158706
+      ],
+      "kind": "fusion",
+      "source": "roamm/controls.json::contrasts.tuned_both_gb_minus_tuned_gaze9_gb"
+    },
+    {
+      "label": "ROAMM: low-dim. fusion \u2212 gaze",
+      "mean": -0.0011091893284127532,
+      "ci95": [
+        -0.013640105206811356,
+        0.010176459138300382
+      ],
+      "kind": "fusion",
+      "source": "roamm/controls.json::contrasts.eeg3gaze9_lr_minus_gaze9_lr"
+    },
+    {
+      "label": "ROAMM: tuned low-dim. \u2212 tuned gaze LR",
+      "mean": -0.002057968371364363,
+      "ci95": [
+        -0.01445683183397528,
+        0.009153121942324831
+      ],
+      "kind": "fusion",
+      "source": "roamm/controls.json::contrasts.tuned_eeg3gaze9_lr_minus_tuned_gaze9_lr"
+    },
+    {
+      "label": "ROAMM: demeaned gaze + difficulty \u2212 difficulty",
+      "mean": 0.04256484446349729,
+      "ci95": [
+        0.017159395929010036,
+        0.06788701567492086
+      ],
+      "kind": "gaze",
+      "source": "roamm/controls.json::contrasts.demeaned_gaze9_difficulty_lr_minus_difficulty"
+    },
+    {
+      "label": "OneStop: gaze \u2212 difficulty",
+      "mean": -0.11061542306121268,
+      "ci95": [
+        -0.1321014024430814,
+        -0.0898203141282809
+      ],
+      "kind": "gaze",
+      "source": "onestop/item_keys.json::inferences.unique_with_level.gaze_vs_difficulty_paired"
+    },
+    {
+      "label": "ZuCo: best sensing (gaze GRU) \u2212 difficulty",
+      "mean": -0.1363271273081608,
+      "ci95": [
+        -0.19309562945650446,
+        -0.08225086827892696
+      ],
+      "kind": "temporal",
+      "source": "e6_wordgru_corrected/e6_results*.json + r2/r2_results.json::zuco.item_difficulty_baseline.per_fold (original plotted interval)"
+    }
+  ],
+  "workload": [
+    {
+      "label": "Tempered PoE",
+      "r_mean_by_rung": [
+        0.8111425188167033,
+        0.5449226312339306,
+        0.6282439066304101
+      ]
+    },
+    {
+      "label": "Vanilla PoE",
+      "r_mean_by_rung": [
+        0.8267439501069014,
+        0.5208455874688096
+      ]
+    },
+    {
+      "label": "Masked MLP",
+      "r_mean_by_rung": [
+        0.9464489520341038,
+        0.6132803439266152,
+        0.7947902315192752
+      ]
+    },
+    {
+      "label": "Reconstruction references",
+      "r_reference_by_rung": [
+        0.9999998807907104,
+        0.9999998807907104,
+        0.6401083651516173
+      ],
+      "pooled_footnote_only": 0.9190175533294678
+    }
+  ],
+  "practice_excluded": {
+    "estimate": 0.5161543457708889,
+    "ci95": [
+      0.4986864424573695,
+      0.5334381383642486
+    ],
+    "null": 0.5,
+    "effect_ci95": [
+      -0.0013135575426305168,
+      0.03343813836424858
+    ],
+    "ci_sign": "includes_zero",
+    "threshold_class_0_60": "below_0.60",
+    "p_raw": 0.11461919681552453,
+    "reject_raw_0_05": false,
+    "p_holm": null,
+    "holm_decision": "not_applicable_frozen_block_has_no_adjustment"
+  },
+  "primary_item": {
+    "estimate": 0.5264244633455192,
+    "ci95": [
+      0.5106988066551769,
+      0.5419098937059718
+    ],
+    "null": 0.5,
+    "effect_ci95": [
+      0.010698806655176862,
+      0.04190989370597176
+    ],
+    "ci_sign": "positive",
+    "threshold_class_0_60": "below_0.60",
+    "p_raw": 0.0006382761623281779,
+    "reject_raw_0_05": true,
+    "p_holm": null,
+    "holm_decision": "not_applicable_frozen_block_has_no_adjustment"
+  },
+  "primary_difficulty": {
+    "estimate": 0.6441012258891636,
+    "ci95": [
+      0.6284202022542353,
+      0.6599402261319909
+    ],
+    "null": 0.5,
+    "effect_ci95": [
+      0.12842020225423534,
+      0.15994022613199088
+    ],
+    "ci_sign": "positive",
+    "threshold_class_0_60": "at_or_above_0.60",
+    "p_raw": 1.3686317695254976e-28,
+    "reject_raw_0_05": true,
+    "p_holm": null,
+    "holm_decision": "not_applicable_frozen_block_has_no_adjustment"
+  },
+  "practice_trials": 360,
+  "threshold": 0.6,
+  "increment_threshold": 0.03
+}

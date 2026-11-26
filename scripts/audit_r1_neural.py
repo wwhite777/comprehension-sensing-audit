@@ -6,7 +6,7 @@ Usage: python audit_r1_neural.py <config> <seed> <device>
 Training protocol identical to the frozen runs (epochs 50, batch 32, patience
 10, warmup 100, lr 3e-4, modality dropout .3); only labels + seed differ.
 Deterministic unified eval ('both'). Output:
-result/audit/r1/neural/<config>_seed<seed>/
+results/r1/neural/<config>_seed<seed>/
 """
 
 # --- repository-relative paths -------------------------------------------
@@ -17,7 +17,7 @@ from pathlib import Path as _Path
 
 REPO_ROOT = _os.environ.get("REPO_ROOT", str(_Path(__file__).resolve().parents[1]))
 DATA_ROOT = _os.environ.get("DATA_ROOT", f"{REPO_ROOT}/data")
-RESULTS_ROOT = f"{REPO_ROOT}/results"
+RESULTS_ROOT = _os.environ.get("RESULTS_ROOT", f"{REPO_ROOT}/results")
 FIGURES_ROOT = f"{REPO_ROOT}/figures"
 SCRIPTS_ROOT = f"{REPO_ROOT}/scripts"
 # -------------------------------------------------------------------------

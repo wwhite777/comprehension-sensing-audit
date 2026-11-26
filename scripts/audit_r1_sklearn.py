@@ -2,7 +2,7 @@
 
 LR/GB x {eeg+gaze, eeg-only, gaze-only}, 18-fold LOSO, per-fold AUCs,
 one-sample Wilcoxon vs chance (Holm within this 6-model family).
-Output: result/audit/r1/sklearn.json
+Output: results/r1/sklearn.json
 """
 import json
 from pathlib import Path
